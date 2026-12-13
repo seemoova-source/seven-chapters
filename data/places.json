@@ -235,6 +235,11 @@
     "hits": 8
    },
    {
+    "slug": "71-rasael",
+    "title": "مكتب الرسائل الميتة",
+    "hits": 8
+   },
+   {
     "slug": "70-mowajjih",
     "title": "من يُوجّه ولا يجدّف",
     "hits": 6
@@ -408,6 +413,11 @@
   ],
   "الدقهلية": [
    {
+    "slug": "71-rasael",
+    "title": "مكتب الرسائل الميتة",
+    "hits": 10
+   },
+   {
     "slug": "20-shaft",
     "title": "شِفت يوم الخميس",
     "hits": 1
@@ -513,6 +523,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 71,
- "novels_placed": 65
+ "novels_total": 72,
+ "novels_placed": 66
 }

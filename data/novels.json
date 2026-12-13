@@ -4778,6 +4778,76 @@
    ],
    "back": "covers/76-shehada-back.webp",
    "quote": "قال لي أحد الزملاء مرة، وهو يمزح وليس يمزح: أنت لا تكتب المحضر، أنت تكتب عنوانه."
+  },
+  {
+   "slug": "71-rasael",
+   "title": "مكتب الرسائل الميتة",
+   "tagline": "موظفة بريد تُرجع خطابًا، فيبدأ مراسلة سنة كاملة",
+   "genre": "رواية رسائلية",
+   "cover": "covers/71-rasael-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 72,
+   "source": "sources/71-rasael.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/71-rasael/lesson.txt"
+   },
+   "closing": {
+    "title": "ما بعد العنوان",
+    "file": "data/texts/71-rasael/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الخطاب الأول: عنوان ناقص",
+     "subtitle": "",
+     "file": "data/texts/71-rasael/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الخطاب الرابع: عن البريد الذي يعود",
+     "subtitle": "",
+     "file": "data/texts/71-rasael/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الخطاب الحادي عشر: عن أخي",
+     "subtitle": "",
+     "file": "data/texts/71-rasael/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الخطاب العشرون: عن المدينة التي رحلت",
+     "subtitle": "",
+     "file": "data/texts/71-rasael/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الخطاب الثلاثون: عن الحقيبة",
+     "subtitle": "",
+     "file": "data/texts/71-rasael/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الخطاب الأربعون: عن الاعتذار المتأخر",
+     "subtitle": "",
+     "file": "data/texts/71-rasael/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الخطاب الأخير: عن الطريق",
+     "subtitle": "",
+     "file": "data/texts/71-rasael/ch07.txt"
+    }
+   ],
+   "back": "covers/71-rasael-back.webp",
+   "quote": "الخطاب الذي لا يجد صاحبه لا يكون ميتًا، يكون مؤجلًا.",
+   "place": "الدقهلية",
+   "place_hits": 10
   }
  ]
 }
