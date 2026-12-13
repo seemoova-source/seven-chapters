@@ -6311,6 +6311,80 @@
    ],
    "back": "covers/96-kota-back.webp",
    "quote": "قبل ذلك بأسبوع، كنت قد جلست مع أبي في غرفته، وكان قد سمع صوت الباب، وقال: كم قفصًا في الأسبوع؟"
+  },
+  {
+   "slug": "98-rasif",
+   "title": "الرصيف الثالث",
+   "tagline": "ناظر محطة في آخر أسبوع له، ورجل اختفى من قطار، وحادثة لم تُكتب",
+   "genre": "رواية بوليسية",
+   "cover": "covers/98-rasif-front.webp",
+   "dedication": [
+    "إلى كل من عمل في محطة أربعين سنة، ولم يكتب اسمه في حادثة.",
+    "وإلى من كتب الحقيقة في آخر يوم، وكان ثمنها مكافأة معاشه.",
+    "وإلى الرصيف الذي يبقى نضيفًا، ولو لم يعرف أحد من نظّفه."
+   ],
+   "added": "2026-12-14",
+   "order": 93,
+   "source": "sources/98-rasif.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/98-rasif/lesson.txt"
+   },
+   "closing": {
+    "title": "الخامسة والربع",
+    "file": "data/texts/98-rasif/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "أربعون سنة بلا حادثة",
+     "subtitle": "",
+     "file": "data/texts/98-rasif/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الحقيبة التي وقفت وحدها",
+     "subtitle": "",
+     "file": "data/texts/98-rasif/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "بائع الشاي الذي رأى",
+     "subtitle": "",
+     "file": "data/texts/98-rasif/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الرجل الذي صعد الحائط",
+     "subtitle": "",
+     "file": "data/texts/98-rasif/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "غرفة الإشارات",
+     "subtitle": "",
+     "file": "data/texts/98-rasif/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الرصيف المقفول",
+     "subtitle": "",
+     "file": "data/texts/98-rasif/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "التوقيع الأخير",
+     "subtitle": "",
+     "file": "data/texts/98-rasif/ch07.txt"
+    }
+   ],
+   "back": "covers/98-rasif-back.webp",
+   "quote": "في محطة المنصورة ثلاثة أرصفة، وثلاث ساعات، ولم يتغيّر فيها شيء منذ سنة ١٩٨٧ إلا اللافتات.",
+   "place": "الدقهلية",
+   "place_hits": 22
   }
  ]
 }

@@ -27,6 +27,11 @@
     "hits": 8
    },
    {
+    "slug": "98-rasif",
+    "title": "الرصيف الثالث",
+    "hits": 7
+   },
+   {
     "slug": "87-kheima",
     "title": "خيمة في الحقل",
     "hits": 5
@@ -498,6 +503,11 @@
   ],
   "الدقهلية": [
    {
+    "slug": "98-rasif",
+    "title": "الرصيف الثالث",
+    "hits": 22
+   },
+   {
     "slug": "71-rasael",
     "title": "مكتب الرسائل الميتة",
     "hits": 10
@@ -685,6 +695,6 @@
    "title": "الكوتة"
   }
  ],
- "novels_total": 92,
- "novels_placed": 83
+ "novels_total": 93,
+ "novels_placed": 84
 }
