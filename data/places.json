@@ -254,6 +254,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "63-sheraa",
+    "title": "شراع مرقّع",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "57-arabet",
     "title": "عربة البطيخ",
     "hits": 0,
@@ -454,6 +460,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 64,
- "novels_placed": 58
+ "novels_total": 65,
+ "novels_placed": 59
 }

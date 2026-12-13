@@ -4298,6 +4298,74 @@
    "quote": "أنا واقف على رصيف ثالث في محطة مصر، والساعة خمسة وأربعون دقيقة، والقطار متأخر.",
    "place": "القاهرة",
    "place_hits": 17
+  },
+  {
+   "slug": "63-sheraa",
+   "title": "شراع مرقّع",
+   "tagline": "رئيس مركب يرفض أن يبيع، وابن يريد أن يسافر",
+   "genre": "رواية بحرية",
+   "cover": "covers/63-sheraa-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 65,
+   "source": "sources/63-sheraa.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/63-sheraa/lesson.txt"
+   },
+   "closing": {
+    "title": "أول رحلة",
+    "file": "data/texts/63-sheraa/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "مركب اسمه أمينة",
+     "subtitle": "",
+     "file": "data/texts/63-sheraa/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "دين المرسى",
+     "subtitle": "",
+     "file": "data/texts/63-sheraa/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "شبكة ممزّقة",
+     "subtitle": "",
+     "file": "data/texts/63-sheraa/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "عرض الرجل في البدلة",
+     "subtitle": "",
+     "file": "data/texts/63-sheraa/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "إصلاح في الليل",
+     "subtitle": "",
+     "file": "data/texts/63-sheraa/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "موسم متأخر",
+     "subtitle": "",
+     "file": "data/texts/63-sheraa/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما تبقّى من الأمينة",
+     "subtitle": "",
+     "file": "data/texts/63-sheraa/ch07.txt"
+    }
+   ],
+   "back": "covers/63-sheraa-back.webp",
+   "quote": "عمره ستون سنة، وله أربعون سنة في هذا الميناء، وثلاثون سنة رئيسًا لهذا المركب."
   }
  ]
 }
