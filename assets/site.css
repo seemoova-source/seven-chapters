@@ -944,3 +944,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .chap .say-copy{border:1px solid var(--line-2);background:transparent;color:var(--gold-hi);
   font-family:var(--ui);font-size:.62rem;padding:4px 10px;border-radius:999px;cursor:pointer}
 .chap .say-copy:hover{border-color:var(--gold)}
+
+/* إضافة للشاشة الرئيسية + قراءة من غير نت */
+.foot .install{margin:0 auto 16px;display:block}
+.foot .offline{margin:10px 0 0;font-size:.72rem;letter-spacing:.04em;color:var(--gold);opacity:.85}

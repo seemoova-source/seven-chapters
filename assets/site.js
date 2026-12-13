@@ -286,6 +286,39 @@
     } catch (e) {}
   }
 
+  /* ---------------- إضافة للشاشة الرئيسية ---------------- */
+  var instBtn = document.querySelector('[data-install]');
+  var deferred = null;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (instBtn && !standalone) instBtn.hidden = false;
+  });
+  if (instBtn && !standalone && isIOS) instBtn.hidden = false;
+  if (instBtn) {
+    instBtn.addEventListener('click', function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; instBtn.hidden = true; });
+      } else if (isIOS) {
+        toast('من زرار المشاركة في سفاري: «إضافة إلى الشاشة الرئيسية»');
+      } else {
+        toast('من قائمة المتصفح اختار «تثبيت» أو «إضافة للشاشة الرئيسية»');
+      }
+    });
+  }
+  window.addEventListener('appinstalled', function () { if (instBtn) instBtn.hidden = true; });
+
+  /* ---------------- قراءة من غير نت ---------------- */
+  var offNote = document.getElementById('offline-note');
+  var setOff = function () { if (offNote) offNote.hidden = navigator.onLine; };
+  setOff();
+  window.addEventListener('online', setOff);
+  window.addEventListener('offline', setOff);
+
   /* ---------------- مشاركة / PDF ---------------- */
   var shareBtn = document.querySelector('[data-share]');
   if (shareBtn) shareBtn.addEventListener('click', function () {

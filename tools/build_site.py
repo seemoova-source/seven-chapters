@@ -232,6 +232,7 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 
 def foot(prefix=""):
     return ('<footer class="foot">'
+            '<button class="act install" type="button" data-install hidden>أضف الموقع للشاشة الرئيسية</button>'
             '<span class="orn">✦</span>'
             '<nav class="foot-nav">'
             '<a href="%sindex.html">الروايات</a>'
@@ -240,6 +241,7 @@ def foot(prefix=""):
             '<a href="%ssuggest.html">اقترح فكرة رواية</a>'
             '</nav>'
             '<p>%s — تأليف حمدي خالد</p>'
+            '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
             '</footer>' % (prefix, prefix, prefix, prefix, SITE_TITLE))
 
 
