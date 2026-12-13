@@ -769,3 +769,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .ideas{margin-top:34px;padding-inline:2px}
   .ideas li{padding-inline-start:26px;line-height:1.95}
 }
+
+/* ---------- صفحة الاقتباسات ---------- */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));
+  gap:clamp(16px,2.4vw,28px);margin-top:clamp(26px,4vw,48px)}
+.qcard{margin:0;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.6vw,30px);
+  border:1px solid rgba(201,164,76,.24);background:linear-gradient(180deg,rgba(26,21,16,.72),rgba(12,10,8,.72));
+  border-radius:4px;position:relative;overflow:hidden}
+.qcard::before{content:"❝";position:absolute;inset-inline-end:16px;top:2px;font-size:56px;
+  color:var(--gold);opacity:.16;line-height:1;pointer-events:none}
+.qtext{margin:0;font-size:clamp(1.02rem,1.1vw+.9rem,1.16rem);line-height:2;color:var(--ink)}
+.qmeta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px;
+  border-top:1px solid rgba(201,164,76,.16)}
+.qnovel{font-family:var(--display);color:var(--gold-hi);text-decoration:none;font-size:1.02rem}
+.qnovel:hover{color:var(--gold)}
+.qgenre{font-family:var(--ui);font-size:.7rem;letter-spacing:.14em;color:var(--muted)}
+.qacts{display:flex;gap:8px;flex-wrap:wrap}
+.qacts .act{flex:1 1 auto;justify-content:center;text-align:center;font-size:.82rem}

@@ -449,6 +449,7 @@
   }
 
 
+
   /* ---------------- كارت المشاركة ---------------- */
   var cardBtn = document.querySelector('[data-card]');
   var cardModal = document.getElementById('cardmodal');
@@ -493,6 +494,30 @@
           go();
         }).catch(go);
       } else { go(); }
+    });
+  }
+
+  /* ---------------- كروت الاقتباسات ---------------- */
+  var qBtns = document.querySelectorAll('[data-qcard]');
+  if (qBtns.length && cardModal) {
+    var mImg = cardModal.querySelector('img');
+    var mDl = cardModal.querySelector('[data-card-dl]');
+    var mWa = cardModal.querySelector('[data-card-wa]');
+    Array.prototype.forEach.call(qBtns, function (b) {
+      b.addEventListener('click', function () {
+        var slug = b.getAttribute('data-qcard');
+        var title = b.getAttribute('data-qtitle') || document.title;
+        var url = 'assets/share/' + slug + '.jpg';
+        if (mImg) { mImg.src = url; mImg.alt = 'كارت مشاركة رواية ' + title; }
+        if (mDl) { mDl.href = url; mDl.setAttribute('download', slug + '-card.jpg'); }
+        if (mWa) {
+          mWa.href = 'https://wa.me/?text=' + encodeURIComponent(title + ' — رواية قصيرة لـحمدي خالد\n' + location.origin + location.pathname.replace(/quotes\.html$/, '') + 'n/' + slug + '.html');
+        }
+        cardModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        var x = cardModal.querySelector('[data-card-close]');
+        if (x) x.focus();
+      });
     });
   }
 

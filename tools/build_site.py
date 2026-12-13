@@ -148,6 +148,7 @@ def display_order(novels):
 # ---------------------------------------------------------------- chrome
 
 NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
+       ("quotes.html", "اقتباسات", "quotes"),
        ("index.html#most-read", "الأكثر قراءة", ""), ("about.html", "عن الكاتب", "about"),
        ("suggest.html", "اقترح فكرة", "suggest")]
 
@@ -487,6 +488,53 @@ def page_genres(data):
                 active="genres", canonical="genres.html")
 
 
+# ---------------------------------------------------------------- quotes
+
+def page_quotes(data):
+    novels = [n for n in display_order(data["novels"]) if (n.get("quote") or "").strip()]
+    cards = []
+    for i, n in enumerate(novels):
+        cards.append("""<figure class="qcard reveal" style="--i:%d">
+      <blockquote class="qtext">%s</blockquote>
+      <figcaption class="qmeta">
+        <a class="qnovel" href="n/%s.html">%s</a>
+        <span class="qgenre">%s</span>
+      </figcaption>
+      <div class="qacts">
+        <button class="act" type="button" data-qcard="%s" data-qtitle="%s">كارت المشاركة</button>
+        <a class="act" href="n/%s.html">اقرأ الرواية</a>
+      </div>
+    </figure>""" % (i, esc(n["quote"]), n["slug"], esc(n["title"]),
+                    esc(n.get("genre") or ""), n["slug"], esc(n["title"]), n["slug"]))
+    modal = """  <div class="cardmodal" id="cardmodal" hidden>
+    <div class="cm-box" role="dialog" aria-modal="true" aria-label="كارت المشاركة">
+      <button class="cm-x" type="button" data-card-close aria-label="إغلاق">✕</button>
+      <img src="" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+      <div class="cm-actions">
+        <button class="act primary" type="button" data-card-share>مشاركة الكارت</button>
+        <a class="act" href="" data-card-dl download>تنزيل الصورة</a>
+        <a class="act" href="" data-card-wa target="_blank" rel="noopener">واتساب</a>
+      </div>
+    </div>
+  </div>"""
+    body = """  <header class="page-head">
+    <p class="kicker">من داخل الروايات</p>
+    <h1 class="page-title">اقتباسات</h1>
+    <p class="page-sub">%s، جملة من كل رواية بنصها. اضغط «كارت المشاركة» يطلع لك الكارت جاهز.</p>
+  </header>
+
+  <div class="qgrid">
+    %s
+  </div>
+%s
+
+  %s
+""" % (novel_count(len(cards)), "\n    ".join(cards), modal, foot(""))
+    return page("اقتباسات — %s" % SITE_TITLE,
+                "اقتباسات من روايات %s، جملة من كل رواية بنصها." % data["site"]["author"],
+                body, active="quotes", canonical="quotes.html")
+
+
 # ---------------------------------------------------------------- about
 
 def bio_blocks():
@@ -637,7 +685,7 @@ def write_qr(novels):
 
 def write_meta(data):
     novels = data["novels"]
-    urls = ["index.html", "genres.html", "about.html", "suggest.html"] + \
+    urls = ["index.html", "genres.html", "quotes.html", "about.html", "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -746,6 +794,7 @@ def build():
         "genres.html": page_genres(data),
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),
+        "quotes.html": page_quotes(data),
     }
     for name, html_text in pages.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
