@@ -1,0 +1,65 @@
+{
+ "note": "أغلفة روايات مستنية ملف الوورد — تضاف بـ tools/add_novel.py --slug <slug> --cover <cover>",
+ "pending": [
+  {
+   "title": "قبل ما الحجر ينشف",
+   "slug": "15-hagar",
+   "cover": "covers/15-hagar-front.webp",
+   "source": "قبل ما الحجر ينشف-c9fc9319.png"
+  },
+  {
+   "title": "سبع دقائق من المطر",
+   "slug": "16-matar",
+   "cover": "covers/16-matar-front.webp",
+   "source": "سبع دقائق من المطر-bf5a8562.png"
+  },
+  {
+   "title": "آخر وصلة",
+   "slug": "17-wasla",
+   "cover": "covers/17-wasla-front.webp",
+   "source": "آخر وصلة-6497f573.png"
+  },
+  {
+   "title": "سبعة أيام من غير أسماء",
+   "slug": "18-ayyam",
+   "cover": "covers/18-ayyam-front.webp",
+   "source": "سبعة أيام من غير أسماء-5e4cbee4.png"
+  },
+  {
+   "title": "أول عربية",
+   "slug": "19-arabiya",
+   "cover": "covers/19-arabiya-front.webp",
+   "source": "أول عربية-fc211780.png"
+  },
+  {
+   "title": "شفت يوم الخميس",
+   "slug": "20-shaft",
+   "cover": "covers/20-shaft-front.webp",
+   "source": "شفت يوم الخميس-854a0525.png"
+  },
+  {
+   "title": "خطاب من غير بريد",
+   "slug": "21-khetab",
+   "cover": "covers/21-khetab-front.webp",
+   "source": "خطاب من غير بريد-5805dfce.png"
+  },
+  {
+   "title": "الشتا اللي نزل جوه",
+   "slug": "22-sheta",
+   "cover": "covers/22-sheta-front.webp",
+   "source": "الشتا اللي نزل جوه-1bf5b823.png"
+  },
+  {
+   "title": "التمن بعد الاستعمال",
+   "slug": "23-taman",
+   "cover": "covers/23-taman-front.webp",
+   "source": "التمن بعد الاستعمال-dbc1445e.png"
+  },
+  {
+   "title": "من الدور السابع للأرضي",
+   "slug": "24-dawr",
+   "cover": "covers/24-dawr-front.webp",
+   "source": "من الدور السابع للأرضي-e3e25c8b.png"
+  }
+ ]
+}
