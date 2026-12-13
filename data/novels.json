@@ -2098,6 +2098,76 @@
    ],
    "back": "covers/46-raseed-back.webp",
    "quote": "وحين يصير الخير مكلفًا، لا يصير الناس أشرارًا، بل يصيرون مدينين."
+  },
+  {
+   "slug": "47-nahr",
+   "title": "النهر يرجع لوحده",
+   "tagline": "يقف حمزة على رصيف الترعة في الخامسة صباحًا، وفي يده ورقة، وعلى الورقة جدول،…",
+   "genre": "مغامرة",
+   "cover": "covers/47-nahr-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 33,
+   "source": "sources/47-nahr.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/47-nahr/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "النافذة أربعة أيام",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "الرصيف الذي لا يرحل",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "المكتبة على الماء",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "ليلة في الجزيرة الغارقة",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "مروة تحسب المنسوب",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "ما قاله الريّس صابر",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "من يعرف الطريق لا يعود",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "الكتب التي وصلت",
+     "subtitle": "",
+     "file": "data/texts/47-nahr/ch08.txt"
+    }
+   ],
+   "back": "covers/47-nahr-back.webp",
+   "quote": "الدفتر هو الذي يُغيّرها، لأن من يكتب اسمه بيده لا يعود كما كان."
   }
  ]
 }
