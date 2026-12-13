@@ -2,33 +2,30 @@
 # -*- coding: utf-8 -*-
 """يضيف رواية واحدة إلى الموقع من ملفها، ثم يعيد بناء الصفحات.
 
-الاستخدام المعتاد:
-
-    python3 tools/add_novel.py --docx "/downloads/اسم الرواية.docx"
-
-    # مع خيارات
-    python3 tools/add_novel.py --docx "/downloads/اسم الرواية.docx" \
-        --cover covers/اسم-الغلاف.png --tagline "سطر تعريفي قصير" --publish
+    python3 tools/add_novel.py --docx "/downloads/اسم الرواية.docx" --genre درامية
+    python3 tools/add_novel.py --docx "/downloads/اسم الرواية.docx" --update
 
 ما يفعله:
-  1. يقرأ ملف الوورد ويستخرج: العنوان، الإهداء، الفصول السبعة ونصوصها بالحرف.
+  1. يقرأ ملف الوورد ويستخرج: العنوان، النوع، سطر التعريف، الإهداء، الفصول
+     ونصوصها بالحرف، وقسم «الدرس المستفاد» لو موجود.
   2. يكتب نص كل فصل في data/texts/<slug>/chNN.txt (سطر لكل فقرة).
-  3. يضيف عنصرًا واحدًا في data/novels.json.
-  4. يعيد بناء كل الصفحات عبر tools/build_site.py.
-  5. مع --publish: يعمل commit ويدفع إلى GitHub.
-
-يدعم أيضًا --txt (ملف نصي: سطر «الفصل الأول» ثم سطر العنوان، وهكذا) و --data
-(إضافة الرواية إلى الملف فقط بدون بناء).
+  3. يضيف عنصرًا واحدًا في data/novels.json (أو يحدّث الموجود مع --update).
+  4. يحفظ نسخة من الملف في sources/.
+  5. يعيد بناء كل الصفحات عبر tools/build_site.py.
+  6. يتحقق إن النص المكتوب مطابق لملف الوورد سطرًا بسطر.
 """
-import argparse, datetime, json, os, re, subprocess, sys, unicodedata
+import argparse, datetime, json, os, re, shutil, subprocess, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "novels.json")
 TEXTS = os.path.join(ROOT, "data", "texts")
+AUTHOR = "حمدي خالد"
 
 CHAPTER_RE = re.compile(r"^\s*الفصل\s+\S+\s*$")
 TOC_RE = re.compile(r"^\s*\d+\.\s+")
-ORNAMENT_RE = re.compile(r"^[\s✦✧*•]+$")
+ORNAMENT_RE = re.compile(r"^[\s✦✧✶✷✸★☆❖❖◆◇◈*•]+$")
+LESSON_RE = re.compile(r"^\s*(الدرس المستفاد|الدرس|الخاتمة)\s*$")
+GENRE_RE = re.compile(r"^\s*رواية\s+\S{2,20}\s*$")
 
 TRANSLIT = {
     "ا": "a", "أ": "a", "إ": "a", "آ": "a", "ٱ": "a", "ب": "b", "ت": "t", "ث": "th",
@@ -50,7 +47,7 @@ def load_data():
     if os.path.exists(DATA):
         with open(DATA, encoding="utf-8") as f:
             return json.load(f)
-    return {"site": {"title": "رواية الـ٧ فصول", "author": "حمدي خالد",
+    return {"site": {"title": "رواية الـ٧ فصول", "author": AUTHOR,
                      "intro": "روايات جديدة، كل واحدة سبعة فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد."},
             "novels": []}
 
@@ -64,13 +61,36 @@ def save_data(data):
 
 def paragraphs_from_docx(path):
     import docx
-    d = docx.Document(path)
-    return [p.text for p in d.paragraphs]
+    return [p.text for p in docx.Document(path).paragraphs]
 
 
 def paragraphs_from_txt(path):
     with open(path, encoding="utf-8") as f:
         return [ln.rstrip("\n") for ln in f]
+
+
+def is_subtitle(t):
+    """سطر قصير بلا علامة نهاية يقع أول الفصل بعد الزخرفة: عنوان فرعي."""
+    s = t.strip()
+    if not s or len(s) > 45:
+        return False
+    if s[-1] in ".؟!:»…":
+        return False
+    if s[0] in "«–—-":
+        return False
+    return True
+
+
+def short_line(text, limit=108):
+    t = text.strip()
+    m = re.match(r"(.{12,%d}?[.؟!])(?=\s|$)" % limit, t)
+    if m:
+        return m.group(1)
+    cut = t[:limit]
+    i = max(cut.rfind("،"), cut.rfind("؛"), cut.rfind(","))
+    if i > 45:
+        return t[:i + 1] + "…"
+    return t[:limit].rsplit(" ", 1)[0] + "…"
 
 
 def parse(path):
@@ -80,46 +100,68 @@ def parse(path):
     if not ne:
         raise SystemExit("الملف فاضي: " + path)
 
-    # العنوان: أول سطر ليس زخرفة وليس «رواية»
-    title_i, title = None, None
-    for i, t in ne:
+    # العنوان: أول سطر ليس زخرفة وليس كلمة «رواية» (المؤشرات كلها في نفس القائمة المضغوطة)
+    title_k, title = None, None
+    for k, (i, t) in enumerate(ne):
         s = t.strip()
         if ORNAMENT_RE.match(s) or s == "رواية":
             continue
-        title_i, title = i, s
+        title_k, title = k, s
         break
     if not title:
         raise SystemExit("مش لاقي عنوان الرواية في الملف")
 
-    toc_i = next((i for i, t in ne if t.strip() == "الفهرس"), None)
-    stop = toc_i if toc_i is not None else len(ne)
-    head = [t.strip() for i, t in ne if i > title_i and i < stop]
-    dedication = [t for t in head if t not in ("رواية", "تأليف حمدي خالد")]
-
+    # بدايات الفصول
     starts = []
     for k, (i, t) in enumerate(ne):
         if CHAPTER_RE.match(t):
-            ttl = ne[k + 1][1].strip()
+            ttl = ne[k + 1][1].strip() if k + 1 < len(ne) else ""
             orn = ne[k + 2][1].strip() if k + 2 < len(ne) else ""
             if ORNAMENT_RE.match(orn):
                 starts.append((k, t.strip(), ttl))
     if not starts:
         raise SystemExit("مش لاقي أي «الفصل الأول» في الملف")
 
-    chapters, end = [], []
+    # المقدمة بين العنوان وأول فصل: النوع، سطر التعريف، الإهداء
+    first_ch = starts[0][0]
+    head = [t.strip() for k, (i, t) in enumerate(ne) if title_k < k < first_ch and not ORNAMENT_RE.match(t.strip())]
+    dedication = [t for t in head if t.startswith("إلى") or t.startswith("وإلى")]
+    genre, tagline = "", ""
+    for t in head:
+        if t in ("تأليف", AUTHOR, "رواية") or t in dedication:
+            continue
+        if GENRE_RE.match(t):
+            genre = re.sub(r"^رواية\s+", "", t).strip()
+        elif len(t) <= 70 and not tagline:
+            tagline = t
+
+    chapters, lesson = [], None
     for n, (k, label, ttl) in enumerate(starts):
         stop_k = starts[n + 1][0] if n + 1 < len(starts) else len(ne)
         body = [t for i, t in ne[k + 3:stop_k] if t.strip()]
+
+        # «الدرس المستفاد» / «الخاتمة» في آخر الرواية: قسم لوحده
         if n + 1 == len(starts):
-            while body and body[-1].strip() in ("تمت", "تأليف حمدي خالد"):
-                end.insert(0, body.pop().strip())
+            cut = next((j for j, t in enumerate(body) if LESSON_RE.match(t)), None)
+            if cut is not None:
+                rest = [t for t in body[cut + 1:] if t.strip() and not ORNAMENT_RE.match(t.strip())]
+                rest = [t for t in rest if t.strip() not in ("تمت", "تأليف", AUTHOR, title)]
+                lesson = {"title": body[cut].strip(), "paras": rest}
+                body = body[:cut]
+
+        # آخر سطرين «تمت» و«تأليف حمدي خالد»
+        end = []
+        while body and body[-1].strip() in ("تمت", "تأليف", AUTHOR, title):
+            end.insert(0, body.pop().strip())
+
         sub = ""
         if body and is_subtitle(body[0]):
             sub = body.pop(0).strip()
         chapters.append({"label": label, "title": ttl, "subtitle": sub, "paras": body})
 
     return {"title": title, "dedication": dedication, "chapters": chapters,
-            "end": end or ["تمت"], "all": [t for i, t in ne]}
+            "lesson": lesson, "genre": genre, "tagline": tagline,
+            "end": [e for e in (end or ["تمت"]) if e != title], "all": [t for i, t in ne]}
 
 
 def optimize_cover(rel):
@@ -143,30 +185,6 @@ def optimize_cover(rel):
     return out
 
 
-def is_subtitle(t):
-    """سطر قصير بلا علامة نهاية، يقع أول الفصل بعد الزخرفة: عنوان فرعي."""
-    s = t.strip()
-    if not s or len(s) > 45:
-        return False
-    if s[-1] in ".؟!:»…":
-        return False
-    if s[0] in "«–—-":
-        return False
-    return True
-
-
-def short_line(text, limit=108):
-    t = text.strip()
-    m = re.match(r"(.{12,%d}?[.؟!])(?=\s|$)" % limit, t)
-    if m:
-        return m.group(1)
-    cut = t[:limit]
-    i = max(cut.rfind("،"), cut.rfind("؛"), cut.rfind(","))
-    if i > 45:
-        return t[:i + 1] + "…"
-    return t[:limit].rsplit(" ", 1)[0] + "…"
-
-
 def add(args):
     data = load_data()
     parsed = parse(args.docx)
@@ -179,20 +197,12 @@ def add(args):
         raise SystemExit("الرواية موجودة بالفعل: %s  (استخدم --update لتحديث نسختها)" % title)
 
     if existing:
-        order = existing["order"]
-        slug = existing["slug"]
+        order, slug = existing["order"], existing["slug"]
     else:
         order = max([n.get("order", 0) for n in data["novels"]] + [0]) + 1
         slug = args.slug or "%02d-%s" % (order, slugify(title))
         if any(n["slug"] == slug for n in data["novels"]):
             raise SystemExit("الـ slug مستخدم بالفعل: " + slug)
-
-    # نحفظ نسخة من ملف المصدر جوه المستودع (للمراجعة والتحديث بعدين)
-    os.makedirs(os.path.join(ROOT, "sources"), exist_ok=True)
-    ext = os.path.splitext(args.docx)[1].lower()
-    source_rel = "sources/%s%s" % (slug, ext)
-    import shutil
-    shutil.copyfile(args.docx, os.path.join(ROOT, source_rel))
 
     total = sum(len(c["paras"]) for c in parsed["chapters"])
 
@@ -204,7 +214,6 @@ def add(args):
         rel = "data/texts/%s/ch%02d.txt" % (slug, i)
         with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
             f.write("\n".join(c["paras"]) + "\n")
-        # تحقّق: النص في الملف مطابق لما في الوورد
         with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
             back = [ln.rstrip("\n") for ln in f if ln.strip()]
         if back != [p for p in c["paras"] if p.strip()]:
@@ -212,37 +221,47 @@ def add(args):
         chapters.append({"label": c["label"], "title": c["title"],
                          "subtitle": c.get("subtitle", ""), "file": rel})
 
+    lesson = None
+    if parsed["lesson"]:
+        rel = "data/texts/%s/lesson.txt" % slug
+        with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
+            f.write("\n".join(parsed["lesson"]["paras"]) + "\n")
+        lesson = {"title": parsed["lesson"]["title"], "file": rel}
+
+    # نحفظ نسخة من ملف المصدر جوه المستودع
+    os.makedirs(os.path.join(ROOT, "sources"), exist_ok=True)
+    ext = os.path.splitext(args.docx)[1].lower()
+    source_rel = "sources/%s%s" % (slug, ext)
+    shutil.copyfile(args.docx, os.path.join(ROOT, source_rel))
+
     cover = args.cover or (existing["cover"] if existing else "covers/%s-front.png" % slug)
     cover = optimize_cover(cover)
 
+    genre = args.genre or parsed["genre"] or (existing or {}).get("genre", "")
+    tagline = args.tagline or parsed["tagline"] or short_line(parsed["chapters"][0]["paras"][0])
+
     if existing:
-        existing["chapters"] = chapters
-        existing["source"] = source_rel
-        existing["dedication"] = parsed["dedication"]
-        existing["end"] = parsed["end"]
-        existing["tagline"] = args.tagline or short_line(parsed["chapters"][0]["paras"][0])
+        existing.update({"chapters": chapters, "dedication": parsed["dedication"],
+                         "end": parsed["end"], "lesson": lesson, "source": source_rel,
+                         "genre": genre, "tagline": tagline})
         if args.cover:
             existing["cover"] = cover
         novel = existing
         print("تم تحديث: %s  (%s)  %d فصل / %d فقرة" % (title, slug, len(chapters), total))
     else:
-        novel = {
-        "slug": slug,
-        "title": title,
-        "tagline": args.tagline or short_line(parsed["chapters"][0]["paras"][0]),
-        "genre": args.genre or "",
-        "cover": cover,
-        "dedication": parsed["dedication"],
-        "added": args.date or datetime.date.today().isoformat(),
-        "order": order,
-        "source": source_rel,
-        "end": parsed["end"],
-        "chapters": chapters,
-        }
+        novel = {"slug": slug, "title": title, "tagline": tagline, "genre": genre,
+                 "cover": cover, "dedication": parsed["dedication"],
+                 "added": args.date or datetime.date.today().isoformat(),
+                 "order": order, "source": source_rel, "end": parsed["end"],
+                 "lesson": lesson, "chapters": chapters}
         data["novels"].append(novel)
         print("تمت إضافة: %s  (%s)  %d فصل / %d فقرة" % (title, slug, len(chapters), total))
     save_data(data)
-    print("الغلاف المتوقع:", novel["cover"], "→", "موجود" if os.path.exists(os.path.join(ROOT, novel["cover"])) else "ناقص (هيظهر إطار مؤقت)")
+
+    print("النوع:", genre or "—", "| الغلاف:", novel["cover"],
+          "→", "موجود" if os.path.exists(os.path.join(ROOT, novel["cover"])) else "ناقص (إطار مؤقت)")
+    if lesson:
+        print("قسم الدرس المستفاد:", lesson["title"], len(parsed["lesson"]["paras"]), "فقرة")
 
     if not args.data_only:
         sys.path.insert(0, os.path.join(ROOT, "tools"))

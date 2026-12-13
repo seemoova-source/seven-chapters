@@ -8,8 +8,8 @@
   {
    "slug": "11-bayt",
    "title": "البيت الذي قيس مرتين",
-   "tagline": "في صباح يوم الأحد، كان عادل حسن يجلس في مكتب المساحة في الدور الثاني، أمامه خريطة كبيرة لحيّ قديم،…",
-   "cover": "covers/11-bayt-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/11-bayt-front.webp",
    "dedication": [
     "إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.",
     "وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق."
@@ -17,14 +17,13 @@
    "added": "2026-12-13",
    "order": 1,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
      "label": "الفصل الأول",
      "title": "ورقة من المحكمة",
-     "subtitle": "الطلب",
+     "subtitle": "",
      "file": "data/texts/11-bayt/ch01.txt"
     },
     {
@@ -60,18 +59,19 @@
     {
      "label": "الفصل السابع",
      "title": "الهامش",
-     "subtitle": "البيت الذي قيس مرتين",
+     "subtitle": "",
      "file": "data/texts/11-bayt/ch07.txt"
     }
    ],
    "source": "sources/11-bayt.docx",
-   "genre": "درامية"
+   "genre": "عائلية",
+   "lesson": null
   },
   {
    "slug": "10-suwar",
    "title": "سنة بلا صور",
-   "tagline": "كان استوديو كمال في أول شارع النصر، بين محلّ لبيع الأقمشة ومخبز، وكانت واجهته زجاجًا أزرق قديمًا،…",
-   "cover": "covers/10-suwar-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/10-suwar-front.webp",
    "dedication": [
     "إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.",
     "وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق."
@@ -79,8 +79,7 @@
    "added": "2026-12-13",
    "order": 2,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -92,7 +91,7 @@
     {
      "label": "الفصل الثاني",
      "title": "سبعة أيام",
-     "subtitle": "الأسبوع الأول",
+     "subtitle": "",
      "file": "data/texts/10-suwar/ch02.txt"
     },
     {
@@ -110,7 +109,7 @@
     {
      "label": "الفصل الخامس",
      "title": "دفتر الوصف",
-     "subtitle": "الدفتر الثاني",
+     "subtitle": "",
      "file": "data/texts/10-suwar/ch05.txt"
     },
     {
@@ -122,18 +121,19 @@
     {
      "label": "الفصل السابع",
      "title": "الاستوديو يفتح",
-     "subtitle": "سنة بلا صور",
+     "subtitle": "",
      "file": "data/texts/10-suwar/ch07.txt"
     }
    ],
    "source": "sources/10-suwar.docx",
-   "genre": "درامية"
+   "genre": "نفسية",
+   "lesson": null
   },
   {
    "slug": "09-mandoub",
    "title": "مندوب آخر دور",
-   "tagline": "في السابعة والنصف من صباح الأحد، وقف سالم عبد العال في ردهة الشركة،…",
-   "cover": "covers/09-mandoub-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/09-mandoub-front.webp",
    "dedication": [
     "إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.",
     "وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق."
@@ -141,20 +141,19 @@
    "added": "2026-12-13",
    "order": 3,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
      "label": "الفصل الأول",
      "title": "أول يوم في آخر دور",
-     "subtitle": "الدور الأول",
+     "subtitle": "",
      "file": "data/texts/09-mandoub/ch01.txt"
     },
     {
      "label": "الفصل الثاني",
      "title": "أسماء في الطريق",
-     "subtitle": "دفتر الأدوار",
+     "subtitle": "",
      "file": "data/texts/09-mandoub/ch02.txt"
     },
     {
@@ -178,24 +177,25 @@
     {
      "label": "الفصل السادس",
      "title": "قرار الإدارة",
-     "subtitle": "الدور الأخير",
+     "subtitle": "",
      "file": "data/texts/09-mandoub/ch06.txt"
     },
     {
      "label": "الفصل السابع",
      "title": "آخر دور يبقى",
-     "subtitle": "مندوب آخر دور",
+     "subtitle": "",
      "file": "data/texts/09-mandoub/ch07.txt"
     }
    ],
    "source": "sources/09-mandoub.docx",
-   "genre": "درامية"
+   "genre": "درامية",
+   "lesson": null
   },
   {
    "slug": "08-tarabeza",
    "title": "طاولة على الرصيف",
-   "tagline": "في كل يوم خميس، في العاشرة صباحًا، كان رجل في الخمسين يجلس على رصيف شارع مزدحم، خلف طاولة خشبية صغيرة،…",
-   "cover": "covers/08-tarabeza-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/08-tarabeza-front.webp",
    "dedication": [
     "إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.",
     "وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق."
@@ -203,8 +203,7 @@
    "added": "2026-12-13",
    "order": 4,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -222,7 +221,7 @@
     {
      "label": "الفصل الثالث",
      "title": "ورقة وقلم",
-     "subtitle": "الدفتر",
+     "subtitle": "",
      "file": "data/texts/08-tarabeza/ch03.txt"
     },
     {
@@ -246,18 +245,19 @@
     {
      "label": "الفصل السابع",
      "title": "الطاولة التي بقيت",
-     "subtitle": "طاولة على الرصيف",
+     "subtitle": "",
      "file": "data/texts/08-tarabeza/ch07.txt"
     }
    ],
    "source": "sources/08-tarabeza.docx",
-   "genre": "درامية"
+   "genre": "اجتماعية",
+   "lesson": null
   },
   {
    "slug": "07-bard",
    "title": "برد على الدور",
-   "tagline": "في صباح شتوي، وقفت في أول الشارع صيدلية اسمها «صيدلية النور».",
-   "cover": "covers/07-bard-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/07-bard-front.webp",
    "dedication": [
     "إلى كل من وقف في آخر طابور، ولم يعرف أحد اسمه.",
     "وإلى من كتب اسمًا لا يخصه، فحفظ به حق غيره."
@@ -265,8 +265,7 @@
    "added": "2026-12-13",
    "order": 5,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -278,7 +277,7 @@
     {
      "label": "الفصل الثاني",
      "title": "الطابور يمتد",
-     "subtitle": "الدور الأول",
+     "subtitle": "",
      "file": "data/texts/07-bard/ch02.txt"
     },
     {
@@ -308,18 +307,19 @@
     {
      "label": "الفصل السابع",
      "title": "من جاء أولًا",
-     "subtitle": "برد على الدور",
+     "subtitle": "",
      "file": "data/texts/07-bard/ch07.txt"
     }
    ],
    "source": "sources/07-bard.docx",
-   "genre": "درامية"
+   "genre": "عائلية",
+   "lesson": null
   },
   {
    "slug": "06-mizan",
    "title": "بعد الميزان",
-   "tagline": "في أول الشارع، بين محل عطارة ومكتبة صغيرة، كان مخبز قديم، وعلى بابه لافتة خشبية باهتة،…",
-   "cover": "covers/06-mizan-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/06-mizan-front.webp",
    "dedication": [
     "إلى كل من وزن لغيره ما لا يقبل أن يوزن له.",
     "وإلى من أصلح ميزانًا صغيرًا، فبدأ من نفسه."
@@ -327,8 +327,7 @@
    "added": "2026-12-13",
    "order": 6,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -370,18 +369,19 @@
     {
      "label": "الفصل السابع",
      "title": "الرغيف الذي زاد",
-     "subtitle": "بعد الميزان",
+     "subtitle": "",
      "file": "data/texts/06-mizan/ch07.txt"
     }
    ],
    "source": "sources/06-mizan.docx",
-   "genre": "درامية"
+   "genre": "درامية",
+   "lesson": null
   },
   {
    "slug": "05-tasfeeq",
    "title": "محدش يصفّق",
-   "tagline": "مسرح السلام الصغير كان في آخر شارع ضيق، بين محل أحذية ومخزن أقمشة.",
-   "cover": "covers/05-tasfeeq-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/05-tasfeeq-front.webp",
    "dedication": [
     "إلى كل من كتب رأيه ولم يجد من يقرأه.",
     "وإلى من صفق وهو يعرف أن التصفيق لا يكفي."
@@ -389,14 +389,13 @@
    "added": "2026-12-13",
    "order": 7,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
      "label": "الفصل الأول",
      "title": "خشبة بلا أحد",
-     "subtitle": "القاعة الفارغة",
+     "subtitle": "",
      "file": "data/texts/05-tasfeeq/ch01.txt"
     },
     {
@@ -408,7 +407,7 @@
     {
      "label": "الفصل الثالث",
      "title": "أول ليلة بلا تصفيق",
-     "subtitle": "الليلة الأولى",
+     "subtitle": "",
      "file": "data/texts/05-tasfeeq/ch03.txt"
     },
     {
@@ -426,24 +425,25 @@
     {
      "label": "الفصل السادس",
      "title": "آخر ليلة بلا تصفيق",
-     "subtitle": "الليلة الأخيرة",
+     "subtitle": "",
      "file": "data/texts/05-tasfeeq/ch06.txt"
     },
     {
      "label": "الفصل السابع",
      "title": "الجمهور الذي عاد",
-     "subtitle": "تصفيق",
+     "subtitle": "",
      "file": "data/texts/05-tasfeeq/ch07.txt"
     }
    ],
    "source": "sources/05-tasfeeq.docx",
-   "genre": "درامية"
+   "genre": "ساخرة",
+   "lesson": null
   },
   {
    "slug": "04-miqas",
    "title": "المدينة على المقاس",
-   "tagline": "في غرفة في الطابق الثالث من مبنى قديم في وسط المدينة، كانت آمنة صبري تقف على كرسي.",
-   "cover": "covers/04-miqas-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/04-miqas-front.webp",
    "dedication": [
     "إلى كل من رأى فراغًا في صورة، فلم يسكت عنه.",
     "وإلى من جلس على الأرض، فمنع هدم بيته."
@@ -451,8 +451,7 @@
    "added": "2026-12-13",
    "order": 8,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -482,7 +481,7 @@
     {
      "label": "الفصل الخامس",
      "title": "سكان الماكيت",
-     "subtitle": "من يعيش في الماكيت",
+     "subtitle": "",
      "file": "data/texts/04-miqas/ch05.txt"
     },
     {
@@ -494,18 +493,19 @@
     {
      "label": "الفصل السابع",
      "title": "ما بُني مكانه",
-     "subtitle": "على المقاس",
+     "subtitle": "",
      "file": "data/texts/04-miqas/ch07.txt"
     }
    ],
    "source": "sources/04-miqas.docx",
-   "genre": "درامية"
+   "genre": "واقعية",
+   "lesson": null
   },
   {
    "slug": "03-jumhur",
    "title": "من غير جمهور",
-   "tagline": "في آخر الشارع، بين دكان عطار ومخبز قديم، باب خشبي لا يزيد عرضه على متر، وفوقه لوحة صغيرة صدئت حوافها،…",
-   "cover": "covers/03-jumhur-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/03-jumhur-front.webp",
    "dedication": [
     "إلى كل من شرح شيئًا لمن لا يعرف، فصار يعرف.",
     "وإلى الذي أعاد سؤالًا خسر به نقلة، ولم يخسر نفسه."
@@ -513,8 +513,7 @@
    "added": "2026-12-13",
    "order": 9,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -550,24 +549,25 @@
     {
      "label": "الفصل السادس",
      "title": "من يحكم",
-     "subtitle": "اللجنة",
+     "subtitle": "",
      "file": "data/texts/03-jumhur/ch06.txt"
     },
     {
      "label": "الفصل السابع",
      "title": "تصفيق لم يحدث",
-     "subtitle": "من غير جمهور",
+     "subtitle": "",
      "file": "data/texts/03-jumhur/ch07.txt"
     }
    ],
    "source": "sources/03-jumhur.docx",
-   "genre": "درامية"
+   "genre": "نفسية",
+   "lesson": null
   },
   {
    "slug": "02-tabaq",
    "title": "آخر طبق قبل الفجر",
-   "tagline": "في السادسة مساءً كان مطبخ قاعة الأفراح في شارع الترعة يغلي.",
-   "cover": "covers/02-tabaq-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/02-tabaq-front.webp",
    "dedication": [
     "إلى كل من طبخ للناس ولم يعرف من أكل.",
     "وإلى الذي جلس على طبلية واحدة مع من يخالفه، فأكلوا."
@@ -575,8 +575,7 @@
    "added": "2026-12-13",
    "order": 10,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -618,18 +617,19 @@
     {
      "label": "الفصل السابع",
      "title": "قبل الفجر",
-     "subtitle": "آخر طبق",
+     "subtitle": "",
      "file": "data/texts/02-tabaq/ch07.txt"
     }
    ],
    "source": "sources/02-tabaq.docx",
-   "genre": "درامية"
+   "genre": "إنسانية",
+   "lesson": null
   },
   {
    "slug": "01-sawt",
    "title": "صوت واحد معترض",
-   "tagline": "في الساعة العاشرة إلا ربعًا من صباح يوم الأحد، فتح فتحي الشيمي نافذة غرفة الاجتماعات،…",
-   "cover": "covers/01-sawt-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/01-sawt-front.webp",
    "dedication": [
     "إلى كل من كتب اسمه على ورقة، ولم يجد من يقرأها.",
     "وإلى الذي قال كلمة واحدة في مجلس، فحفظت الشارع كله."
@@ -637,8 +637,7 @@
    "added": "2026-12-13",
    "order": 11,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -668,7 +667,7 @@
     {
      "label": "الفصل الخامس",
      "title": "العريضة الثانية عشرة",
-     "subtitle": "الاعتراض",
+     "subtitle": "",
      "file": "data/texts/01-sawt/ch05.txt"
     },
     {
@@ -685,13 +684,14 @@
     }
    ],
    "source": "sources/01-sawt.docx",
-   "genre": "درامية"
+   "genre": "اجتماعية",
+   "lesson": null
   },
   {
    "slug": "12-maqad",
    "title": "مقعد للاعتراض",
-   "tagline": "كان في قاعة المجلس البلدي ثمانية وأربعون كرسيًا، وكان في طرفها الأيمن، عند النافذة التي تطل على الحديقة،…",
-   "cover": "covers/12-maqad-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/12-maqad-front.webp",
    "dedication": [
     "إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.",
     "وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق."
@@ -699,8 +699,7 @@
    "added": "2026-12-13",
    "order": 12,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -724,7 +723,7 @@
     {
      "label": "الفصل الرابع",
      "title": "أربعة وستون اعتراضًا",
-     "subtitle": "الاعتراضات",
+     "subtitle": "",
      "file": "data/texts/12-maqad/ch04.txt"
     },
     {
@@ -742,18 +741,19 @@
     {
      "label": "الفصل السابع",
      "title": "اللوحة النحاسية",
-     "subtitle": "مقعد للاعتراض",
+     "subtitle": "",
      "file": "data/texts/12-maqad/ch07.txt"
     }
    ],
    "source": "sources/12-maqad.docx",
-   "genre": "درامية"
+   "genre": "اجتماعية",
+   "lesson": null
   },
   {
    "slug": "13-shaqqa",
    "title": "الشقة اللي بتمشي",
-   "tagline": "كان نادر يعمل في شركة نقل أثاث، وكان في السادسة والعشرين، وكان يعرف المدينة من صناديقها.",
-   "cover": "covers/13-shaqqa-front.png",
+   "tagline": "تأليف حمدي خالد",
+   "cover": "covers/13-shaqqa-front.webp",
    "dedication": [
     "إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.",
     "وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق."
@@ -761,8 +761,7 @@
    "added": "2026-12-13",
    "order": 13,
    "end": [
-    "تمت",
-    "تأليف حمدي خالد"
+    "تمت"
    ],
    "chapters": [
     {
@@ -792,7 +791,7 @@
     {
      "label": "الفصل الخامس",
      "title": "الأوراق التي جمعها",
-     "subtitle": "الطريق إلى الملف",
+     "subtitle": "",
      "file": "data/texts/13-shaqqa/ch05.txt"
     },
     {
@@ -804,12 +803,75 @@
     {
      "label": "الفصل السابع",
      "title": "الساكن الحادي عشر",
-     "subtitle": "الشقة التي تمشي",
+     "subtitle": "",
      "file": "data/texts/13-shaqqa/ch07.txt"
     }
    ],
    "source": "sources/13-shaqqa.docx",
-   "genre": "درامية"
+   "genre": "تشويقية",
+   "lesson": null
+  },
+  {
+   "slug": "14-athr",
+   "title": "اللي ما سابش أثر",
+   "tagline": "حكاية معطف على خشبة مسرح",
+   "genre": "تاريخية",
+   "cover": "covers/14-athr-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 14,
+   "source": "sources/14-athr.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/14-athr/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "بقعةُ ضوءٍ في ياقةٍ سوداء",
+     "subtitle": "",
+     "file": "data/texts/14-athr/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "خيطٌ أحمر في جيب الدور",
+     "subtitle": "",
+     "file": "data/texts/14-athr/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "دبوسان في كتف من عاد بعد ثلاثين سنة",
+     "subtitle": "",
+     "file": "data/texts/14-athr/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "صناديق تُباع في نهاية الموسم",
+     "subtitle": "",
+     "file": "data/texts/14-athr/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "شمعةٌ في ليلة انقطاع الكهرباء",
+     "subtitle": "",
+     "file": "data/texts/14-athr/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "أصغر من وقف على الخشبة",
+     "subtitle": "",
+     "file": "data/texts/14-athr/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الدولاب الأخير يُفرَّغ",
+     "subtitle": "",
+     "file": "data/texts/14-athr/ch07.txt"
+    }
+   ]
   }
  ]
 }

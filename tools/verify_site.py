@@ -11,6 +11,7 @@ import argparse, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOC_RE = re.compile(r"^\s*\d+\.\s+")
+ORNAMENT_RE = re.compile(r"^[\s✦✧✶✷✸★☆❖◆◇◈*•]+$")
 
 
 def paragraphs(path):
@@ -26,7 +27,7 @@ def check(docx_path, novel):
     with open(page_path, encoding="utf-8") as f:
         page = html.unescape(f.read())
     ps = [p.strip() for p in paragraphs(docx_path)]
-    ps = [p for p in ps if p and not TOC_RE.match(p)]
+    ps = [p for p in ps if p and not TOC_RE.match(p) and not ORNAMENT_RE.match(p)]
     missing = [p for p in ps if p not in page]
     return len(ps), missing
 

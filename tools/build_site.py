@@ -112,13 +112,14 @@ def has_cover(novel):
     return cover_path(novel) is not None
 
 
-def cover_block(novel, prefix="", cls="", eager=False):
+def cover_block(novel, prefix="", cls="", eager=False, vt=None):
+    vt_attr = ' style="view-transition-name:vt-%s"' % novel["slug"] if vt else ""
     if has_cover(novel):
-        return ('<div class="cover %s"><img src="%s%s" alt="غلاف رواية %s" loading="%s" decoding="async"></div>'
-                % (cls, prefix, cover_path(novel), esc(novel["title"]), "eager" if eager else "lazy"))
-    return ('<div class="cover ph %s" role="img" aria-label="غلاف رواية %s">'
+        return ('<div class="cover %s"%s><img src="%s%s" alt="غلاف رواية %s" loading="%s" decoding="async"></div>'
+                % (cls, vt_attr, prefix, cover_path(novel), esc(novel["title"]), "eager" if eager else "lazy"))
+    return ('<div class="cover ph %s"%s role="img" aria-label="غلاف رواية %s">'
             '<div class="ph-in"><span class="orn">✦</span><span class="ph-title">%s</span></div></div>'
-            % (cls, esc(novel["title"]), esc(novel["title"])))
+            % (cls, vt_attr, esc(novel["title"]), esc(novel["title"])))
 
 
 def display_order(novels):
@@ -131,6 +132,8 @@ def page_novel(novel, prev_n, next_n, site):
     ded = "<br>".join(esc(d) for d in novel.get("dedication", []))
     toc_items = "\n".join(
         '<li><a href="#ch%d">%s</a></li>' % (i + 1, esc(c["title"])) for i, c in enumerate(chapters))
+    if novel.get("lesson"):
+        toc_items += '\n        <li><a href="#lesson">%s</a></li>' % esc(novel["lesson"]["title"])
 
     secs = []
     for i, c in enumerate(chapters):
@@ -145,16 +148,26 @@ def page_novel(novel, prev_n, next_n, site):
         if i + 1 < len(chapters):
             nav.append('<a class="next" href="#ch%d"><span>الفصل التالي</span><b>%s</b></a>'
                        % (i + 2, esc(chapters[i + 1]["title"])))
+        elif novel.get("lesson"):
+            nav.append('<a class="next" href="#lesson"><span>وبعد الفصول</span><b>%s</b></a>'
+                       % esc(novel["lesson"]["title"]))
         else:
             nav.append('<a class="next off" href="#ch%d" aria-hidden="true"><span>الفصل التالي</span><b>—</b></a>' % (i + 1))
         sub = c.get("subtitle") or ""
         sub_html = '<p class="sub">%s</p>' % esc(sub) if sub else ""
         secs.append(
-            '<section class="chap reveal" id="ch%d">\n'
+            '<section class="chap reveal" style="--i:0" id="ch%d">\n'
             '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em></div>\n%s\n'
             '<nav class="chapnav">%s</nav>\n</section>'
             % (i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, ps, "".join(nav)))
     secs = "\n\n".join(secs)
+
+    if novel.get("lesson"):
+        lp = read_chapter(novel["lesson"]["file"])
+        lps = "\n".join('<p class="%s">%s</p>' % ("dlg" if is_dlg(p) else "", esc(p)) for p in lp)
+        secs += ('\n\n<section class="chap lesson reveal" id="lesson">\n'
+                 '<div class="h"><span>وبعد الفصول</span><h2>%s</h2><em>%s</em></div>\n%s\n</section>'
+                 % (esc(novel["lesson"]["title"]), ORNAMENT, lps))
 
     pager = ['<a class="mid" href="../index.html"><span>كل</span><b>الروايات</b></a>']
     if prev_n:
@@ -193,6 +206,8 @@ def page_novel(novel, prev_n, next_n, site):
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<div class="cursor-light" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
 <div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="../index.html">%(site)s</a>
@@ -237,7 +252,7 @@ def page_novel(novel, prev_n, next_n, site):
 """ % {
         "site": esc(site["title"]), "author": esc(site["author"]),
         "title": esc(novel["title"]), "desc": esc(desc), "og_img": og_img, "fav": FAVICON,
-        "cover": cover_block(novel, "../", "hero-cover", eager=True), "ded": ded,
+        "cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True), "ded": ded,
         "nch": chapter_count(len(chapters)), "genre": esc(genre_label(novel)), "toc": toc_items, "secs": secs,
         "end": end_html, "orn": ORNAMENT, "pager": "".join(pager),
     }
@@ -248,16 +263,27 @@ def page_index(novels, site):
     cards = []
     for idx, n in enumerate(ordered):
         cards.append(
-            '<a class="card reveal" href="n/%s.html" data-added="%s" data-order="%d" data-title="%s">\n'
+            '<a class="card reveal" style="--i:%d" href="n/%s.html" data-added="%s" data-order="%d" data-title="%s" data-genre="%s">\n'
             '  %s\n'
             '  <h3>%s</h3>\n'
             '  <p class="genre">%s</p>\n'
             '  <p class="line">%s</p>\n'
             '  <span class="meta">%s</span>\n'
-            '</a>' % (n["slug"], n.get("added", ""), n.get("order", 0), esc(n["title"]),
-                      cover_block(n, eager=idx < 4), esc(n["title"]), esc(genre_label(n)),
+            '</a>' % (idx, n["slug"], n.get("added", ""), n.get("order", 0), esc(n["title"]),
+                      esc((n.get("genre") or "").strip()),
+                      cover_block(n, eager=idx < 4, vt=True), esc(n["title"]), esc(genre_label(n)),
                       esc(n.get("tagline", "")), chapter_count(len(n["chapters"]))))
     cards = "\n".join(cards)
+
+    # التبويبات تتولّد من أنواع الروايات نفسها
+    from collections import Counter
+    genre_counts = Counter((n.get("genre") or "").strip() for n in novels if (n.get("genre") or "").strip())
+    genres = sorted(genre_counts, key=lambda g: (-genre_counts[g], g))
+    tabs = ['<button type="button" class="on" data-genre="all">الكل <i>%s</i></button>' % ar_digits(len(novels))]
+    for g in genres:
+        tabs.append('<button type="button" data-genre="%s">%s <i>%s</i></button>'
+                    % (esc(g), esc(g), ar_digits(genre_counts[g])))
+    tabs = "\n      ".join(tabs)
     og_img = ""
     first = next((n for n in ordered if has_cover(n)), None)
     if first:
@@ -287,6 +313,8 @@ def page_index(novels, site):
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<div class="cursor-light" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
 <main class="wrap">
   <header class="mast">
     <p class="kicker">تأليف %(author)s</p>
@@ -299,6 +327,10 @@ def page_index(novels, site):
   </header>
 
   <div class="rule"><i>✦</i></div>
+
+  <div class="genres" role="group" aria-label="تصفية حسب النوع">
+      %(tabs)s
+  </div>
 
   <div class="sortbar" role="group" aria-label="ترتيب الروايات">
     <button type="button" data-sort="newest" class="on">الأحدث</button>
@@ -319,6 +351,7 @@ def page_index(novels, site):
 """ % {
         "site": esc(site["title"]), "author": esc(site["author"]), "desc": esc(intro),
         "og_img": og_img, "fav": FAVICON, "intro": esc(intro), "count": esc(count), "cards": cards,
+        "tabs": tabs,
     }
 
 

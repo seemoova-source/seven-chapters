@@ -3,6 +3,8 @@
    ============================================================ */
 
 :root{
+  --mx:50%;
+  --my:30%;
   --bg:#0a0908;
   --panel:#14110e;
   --panel-2:#191510;
@@ -44,6 +46,16 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
+
+/* ضوء يتبع المؤشر */
+.cursor-light{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(420px 420px at var(--mx) var(--my), rgba(201,164,76,.10), transparent 68%);
+  transition:background .25s linear;
+  mix-blend-mode:screen;
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+.wrap,.topbar{position:relative;z-index:1}
 
 /* ملمس ورق قديم باهت جدًا خلف كل شيء */
 body::before{
@@ -93,7 +105,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   margin:0;
   font-family:var(--display);
   font-weight:700;
-  font-size:clamp(2.1rem,7.2vw,3.7rem);
+  font-size:clamp(2.4rem,9vw,5rem);
   line-height:1.45;
   background:linear-gradient(180deg,#f9ecbf 0%,var(--gold) 58%,#9d7c2b 100%);
   -webkit-background-clip:text;background-clip:text;
@@ -123,6 +135,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .nores{margin:34px 0 0;text-align:center;font-family:var(--ui);font-size:.82rem;
   letter-spacing:.1em;color:var(--muted)}
 
+/* ---------- تبويبات الأنواع ---------- */
+.genres{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin:0 auto clamp(14px,2.4vw,20px);
+}
+.genres button{
+  font-family:var(--ui);font-size:.68rem;font-weight:400;letter-spacing:.16em;
+  color:var(--ink-2);background:rgba(20,17,14,.55);
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px 9px;
+  cursor:pointer;transition:.28s;white-space:nowrap;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.genres button i{font-style:normal;font-size:.58rem;color:var(--gold-deep);margin-inline-start:6px}
+.genres button:hover{color:var(--gold-hi);border-color:var(--line-2)}
+.genres button.on{
+  color:#0b0a09;background:linear-gradient(180deg,#f0da9d,var(--gold));border-color:transparent;
+  box-shadow:0 8px 22px -12px rgba(201,164,76,.8);
+}
+.genres button.on i{color:#5c4a12}
+
 /* ---------- ترتيب ---------- */
 .sortbar{display:flex;justify-content:center;gap:8px;margin:0 auto clamp(20px,3.4vw,28px);flex-wrap:wrap}
 .sortbar button{
@@ -142,7 +174,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   margin:clamp(24px,4vw,36px) 0 0;
 }
 
-.card{display:block;text-align:center}
+.card{display:block;text-align:center;perspective:1000px}
+.shelf .card .cover{
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+  will-change:transform;
+}
+.shelf .card.tilting .cover{transition:transform .08s linear}
+.shelf .card .cover::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(104deg,transparent 34%,rgba(255,241,205,.22) 48%,rgba(255,241,205,.05) 55%,transparent 66%);
+  transform:translateX(-130%);transition:transform 1s cubic-bezier(.2,.8,.2,1);
+}
+.shelf .card:hover .cover::before{transform:translateX(130%)}
+.shelf .card:hover .cover{box-shadow:
+    0 0 0 1px rgba(240,218,157,.6),
+    0 40px 70px -30px rgba(0,0,0,1),
+    0 0 60px -18px rgba(201,164,76,.45);}
 
 .cover{
   position:relative;
@@ -209,6 +258,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 /* ---------- ترويسة صفحة الرواية ---------- */
 .topbar{
   position:sticky;top:0;z-index:50;
+  border-top:1px solid rgba(255,255,255,.06);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:11px clamp(16px,5vw,40px);
   background:linear-gradient(180deg,rgba(10,9,8,.94),rgba(10,9,8,.74));
@@ -331,6 +381,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 }
 .chap p.dlg{text-indent:0;padding-inline-start:1.15em;color:#f7eeda}
 
+/* قسم الدرس المستفاد */
+.lesson{
+  margin-top:clamp(34px,6vw,56px);
+  padding:clamp(22px,4vw,34px);
+  border:1px solid var(--line-2);
+  border-radius:5px;
+  background:linear-gradient(180deg,rgba(201,164,76,.08),rgba(11,9,7,.6));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 26px 54px -36px #000;
+}
+.lesson + .chap::before,.chap + .lesson::before{display:none}
+.lesson .h span{color:var(--gold)}
+.lesson p{color:#f4ead6}
+
 /* تنقّل بين الفصول */
 .chapnav{display:flex;justify-content:space-between;gap:10px;margin:clamp(22px,4vw,30px) 0 0}
 .chapnav a{
@@ -391,9 +455,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{border-color:var(--gold)}
 
+/* ---------- انتقال بين الصفحات (View Transitions) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .32s ease both}
+::view-transition-new(root){animation:vt-in .42s ease both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+::view-transition-group(*){animation-duration:.45s}
+
+/* دخول الفصل عند التنقل داخليًا */
+@keyframes page-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.chap.page-in{animation:page-in .45s cubic-bezier(.2,.8,.2,1) both}
+
 /* ---------- ظهور عند التمرير (بدون جافاسكربت: كل حاجة ظاهرة) ---------- */
-.js .reveal{opacity:0;transform:translateY(16px);
-  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);
+  transition-delay:calc(var(--i,0) * 55ms)}
 .js .reveal.in{opacity:1;transform:none}
 
 /* ---------- شاشة التليفون ---------- */
@@ -402,6 +479,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .hero .cover{width:min(196px,50vw)}
   .ded{border-inline-start:0;padding-inline-start:0;max-width:34ch;margin-inline:auto}
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+  .genres{
+    flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
+    margin-inline:calc(-1 * clamp(18px,5vw,40px));
+    padding:2px clamp(18px,5vw,40px) 10px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .genres::-webkit-scrollbar{display:none}
+  .genres button{flex:0 0 auto;font-size:.66rem;padding:7px 14px 8px}
   .card h3{font-size:1.02rem;margin-top:12px}
   .card .line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
     overflow:hidden;font-size:.82rem;line-height:1.85;margin-bottom:10px}
@@ -418,6 +503,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  #stars,.cursor-light{display:none}
+  .shelf .card .cover,.shelf .card:hover .cover{transform:none!important}
+  .shelf .card .cover::before{display:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
   .js .reveal{opacity:1;transform:none;transition:none}
   .cover,.cover img,.card h3{transition:none}
 }
