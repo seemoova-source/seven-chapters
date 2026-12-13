@@ -396,6 +396,14 @@
     "hits": 0,
     "by": "أجواء"
    }
+  ],
+  "البحيرة": [
+   {
+    "slug": "61-hesab",
+    "title": "حِساب الميّة",
+    "hits": 0,
+    "by": "أجواء"
+   }
   ]
  },
  "open": [
@@ -424,6 +432,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 61,
- "novels_placed": 55
+ "novels_total": 62,
+ "novels_placed": 56
 }
