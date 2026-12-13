@@ -3202,6 +3202,74 @@
    ],
    "back": "covers/50-balagh-back.webp",
    "quote": "الورقة التي تُغلق بلا شاهد تُغلق واقعة لا ملفًا."
+  },
+  {
+   "slug": "44-leqaa",
+   "title": "لقاء قابل للتعديل",
+   "tagline": "دعوتان كل جمعة، وواحدة لا تُرسل",
+   "genre": "رومانسية",
+   "cover": "covers/44-leqaa-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 49,
+   "source": "sources/44-leqaa.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/44-leqaa/lesson.txt"
+   },
+   "closing": {
+    "title": "دعوة بلا تاريخ",
+    "file": "data/texts/44-leqaa/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "حبر على ورق مقوى",
+     "subtitle": "",
+     "file": "data/texts/44-leqaa/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "ستة وثلاثون نموذجًا",
+     "subtitle": "",
+     "file": "data/texts/44-leqaa/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "دعوة إلى حياة لم أعشها",
+     "subtitle": "",
+     "file": "data/texts/44-leqaa/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الحرف الأخير في الظرف",
+     "subtitle": "",
+     "file": "data/texts/44-leqaa/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "العشاء الذي لم يُقَم",
+     "subtitle": "",
+     "file": "data/texts/44-leqaa/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "قائمة الأسعار",
+     "subtitle": "",
+     "file": "data/texts/44-leqaa/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "كل الأسماء إلا اسمينا",
+     "subtitle": "",
+     "file": "data/texts/44-leqaa/ch07.txt"
+    }
+   ],
+   "back": "covers/44-leqaa-back.webp",
+   "quote": "المسودة ليست وعدًا، إنها فقط الورقة التي نجرّب عليها الشجاعة."
   }
  ]
 }
