@@ -73,8 +73,9 @@ def main():
         print("%-12s %-30s %s" % (slug, title, " | ".join("%s:%d" % t for t in top) or "—"))
     for gov in per:
         per[gov].sort(key=lambda x: -x["hits"])
-    out = {"by_gov": per, "novels_total": len(rows),
-           "novels_placed": sum(1 for g in per.values() for _ in g) and len({n["slug"] for g in per.values() for n in g})}
+    mapped = {it["slug"] for g in per.values() for it in g}
+    opens = [{"slug": slug, "title": title} for slug, title, _ in rows if slug not in mapped]
+    out = {"by_gov": per, "open": opens, "novels_total": len(rows), "novels_placed": len(mapped)}
     json.dump(out, open(os.path.join(ROOT, "data", "places.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("\nاتحدد مكانها: %d من %d | محافظات فيها روايات: %d" % (out["novels_placed"], len(rows), len(per)))

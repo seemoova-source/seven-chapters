@@ -913,3 +913,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .chap .say:hover{border-color:var(--gold);background:rgba(201,164,76,.12)}
 .chap .say.on{background:rgba(201,164,76,.18);border-color:var(--gold)}
 [data-theme="light"] .chap .say{background:rgba(201,164,76,.1);color:#6b5210}
+.openspot{margin:clamp(20px,4vw,40px) 0;border:1px dashed var(--line-2);border-radius:16px;padding:18px 20px}
+.openspot h2{margin:0 0 6px;font-family:var(--display);font-size:1.05rem;color:var(--gold-hi);font-weight:400}
+.openspot .open-list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));display:grid;gap:8px;margin-top:12px}
+.openspot .gc-list{list-style:none;padding:0;margin:0}
+.openspot .gc-list a{font-family:var(--ui);font-size:.82rem;color:var(--ink);text-decoration:none}
+.openspot .gc-list a:hover{color:var(--gold-hi)}

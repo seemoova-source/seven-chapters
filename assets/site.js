@@ -326,7 +326,7 @@
         var v = (synth.getVoices() || []).filter(function (x) { return /^ar/i.test(x.lang); })[0];
         if (v) u.voice = v;
         u.onend = stopSay;
-        u.onerror = stopSay;
+        u.onerror = function () { stopSay(); toast('مفيش صوت عربي متاح على الجهاز ده'); };
         activeSay = btn;
         btn.classList.add('on');
         btn.textContent = '■ إيقاف';

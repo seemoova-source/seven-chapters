@@ -620,6 +620,17 @@ def page_map(data):
                      % (esc(gov), esc(gov),
                         count_phrase(len(items), "رواية واحدة", "روايتين", "%s روايات", "%s رواية"), links))
 
+    opens = places.get("open", [])
+    open_sec = ""
+    if opens:
+        lis = "".join('<li><a href="n/%s.html">%s</a></li>' % (esc(o["slug"]), esc(o["title"]))
+                      for o in opens)
+        open_sec = ('<section class="openspot" id="open">\n'
+                    '  <h2>مكان مفتوح</h2>\n'
+                    '  <p class="gc-n">%s — أحداثها مش متحددة بمحافظة معينة في النص نفسه.</p>\n'
+                    '  <ul class="gc-list open-list">%s</ul>\n</section>'
+                    % (count_phrase(len(opens), "رواية واحدة", "روايتين", "%s روايات", "%s رواية"), lis))
+
     body = """  <header class="page-head">
     <p class="kicker">الخريطة</p>
     <h1 class="page-title">مصر في الروايات</h1>
@@ -637,8 +648,7 @@ def page_map(data):
     </figure>
 
     <aside class="mapside">
-      <p class="mapnote">الأرقام دي من غير أي تخمين: بنقرا أسماء الأماكن المكتوبة جوّه النص نفسه.
-        و%(rest)s رواية ما بتذكرش أي مكان في مصر، فمش على الخريطة.</p>
+      <p class="mapnote">كل رواية متعلّمة على المحافظة اللي بتحصل فيها.</p>
       <div class="maplegend">
         <span><i class="sw g1"></i>رواية واحدة</span>
         <span><i class="sw g2"></i>٢–٣ روايات</span>
@@ -648,6 +658,7 @@ def page_map(data):
   </div>
 
   <section class="govcards">%(cards)s</section>
+  %(open_sec)s
 
   <script>
   (function(){
@@ -670,10 +681,11 @@ def page_map(data):
     });
   })();
   </script>""" % {
-        "sub": "%s رواية من %s بتذكر أماكن في مصر، على %s محافظة. دوس على المحافظة تشوف الروايات."
-               % (ar_digits(placed), ar_digits(total), ar_digits(len(order))),
+        "sub": "%s رواية على %s محافظة، والدوس على المحافظة بيوريك رواياتها."
+               % (ar_digits(total), ar_digits(len(order))),
         "w": geo["w"], "h": geo["h"], "shapes": "".join(shapes), "pins": "".join(pins),
-        "lic": esc(geo.get("license", "")), "rest": ar_digits(total - placed),
+        "lic": esc(geo.get("license", "")),
+        "open_sec": open_sec,
         "cards": "\n".join(cards),
     }
     return page("مصر في الروايات — %s" % SITE_TITLE,
