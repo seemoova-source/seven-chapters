@@ -5833,6 +5833,77 @@
    ],
    "back": "covers/86-amina-back.webp",
    "quote": "جلس على حبل ملفوف، وأخرج الورقة، ونظر إلى الرقم، ثم نظر إلى المركب."
+  },
+  {
+   "slug": "88-jalsa",
+   "title": "جلسةٌ بعد الغداء",
+   "tagline": "قضيةٌ واحدة، ومحامٍ ليس بطلًا، وشاهدٌ لا يصحّ",
+   "genre": "رواية دراما قضائية",
+   "cover": "covers/88-jalsa-front.webp",
+   "dedication": [
+    "إلى كل من وقف في قاعة، وقال ما يعرفه، وهو يعلم أنه سيخسر.",
+    "وإلى الذين يجلسون في الصفوف الخلفية، ولا يسألهم أحد عن أسمائهم.",
+    "وإلى كلمة قيلت مرة واحدة، وبقيت بعد صاحبها."
+   ],
+   "added": "2026-12-14",
+   "order": 87,
+   "source": "sources/88-jalsa.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/88-jalsa/lesson.txt"
+   },
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/88-jalsa/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "من يدفع أتعاب من لا يملك",
+     "subtitle": "",
+     "file": "data/texts/88-jalsa/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "تسع دقائق في محطة بنزين",
+     "subtitle": "",
+     "file": "data/texts/88-jalsa/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الشاهد الذي في الممر",
+     "subtitle": "",
+     "file": "data/texts/88-jalsa/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ثلاثة أيام بين الضربة والموت",
+     "subtitle": "",
+     "file": "data/texts/88-jalsa/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ذهبٌ في منديل",
+     "subtitle": "",
+     "file": "data/texts/88-jalsa/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ما بقي من الأتعاب",
+     "subtitle": "",
+     "file": "data/texts/88-jalsa/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "مرافعةٌ من غير شاهد",
+     "subtitle": "",
+     "file": "data/texts/88-jalsa/ch07.txt"
+    }
+   ],
+   "quote": "القضية لا تُبنى على كل ما حدث، بل على ما يستطيع أحد أن يثبته، وبين الاثنين مسافة يعرفها المحامون وحدهم."
   }
  ]
 }
