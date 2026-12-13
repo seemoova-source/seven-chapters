@@ -3340,6 +3340,74 @@
    "quote": "وفي السنة العشرين، صار لا ينتظره، ولكن الصندوق بقي.",
    "place": "أسوان",
    "place_hits": 15
+  },
+  {
+   "slug": "52-masna3",
+   "title": "مصنع المطر",
+   "tagline": "مهندس في مصنع يعرف أن المطر يُصنع، ويكتشف أنه يُسرق",
+   "genre": "خيال علمي",
+   "cover": "covers/52-masna3-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 51,
+   "source": "sources/52-masna3.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/52-masna3/lesson.txt"
+   },
+   "closing": {
+    "title": "أول مطر لا يُحصى",
+    "file": "data/texts/52-masna3/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "ثلاث دقائق كل خميس",
+     "subtitle": "",
+     "file": "data/texts/52-masna3/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "عداد لا ينام",
+     "subtitle": "",
+     "file": "data/texts/52-masna3/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الخزان تحت البلدة القديمة",
+     "subtitle": "",
+     "file": "data/texts/52-masna3/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "من يوقّع على الطقس",
+     "subtitle": "",
+     "file": "data/texts/52-masna3/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "سكان لا يعرفهم الجدول",
+     "subtitle": "",
+     "file": "data/texts/52-masna3/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الماء الذي لا يُشترى",
+     "subtitle": "",
+     "file": "data/texts/52-masna3/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "خميس بلا جدول",
+     "subtitle": "",
+     "file": "data/texts/52-masna3/ch07.txt"
+    }
+   ],
+   "back": "covers/52-masna3-back.webp",
+   "quote": "الرقم لا يبتسم، ولكن الرقم لا يكذب."
   }
  ]
 }
