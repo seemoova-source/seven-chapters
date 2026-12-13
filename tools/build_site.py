@@ -164,7 +164,7 @@ def topbar(prefix, active=""):
 </header>""" % {"p": prefix, "site": SITE_TITLE, "links": links}
 
 
-def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class=""):
+def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class="", overlay=""):
     og = ""
     if og_image:
         og = ('<meta property="og:image" content="%s/%s">\n'
@@ -193,6 +193,7 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 <link rel="stylesheet" href="%(p)sassets/site.css">
 %(extra)s</head>
 <body class="%(body_class)s">
+%(overlay)s
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 %(topbar)s
@@ -203,7 +204,7 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 <script src="%(p)sassets/site.js"></script>
 </body>
 </html>
-""" % {"title": esc(title), "desc": esc(desc), "og": og, "can": can, "fav": FAVICON,
+""" % {"overlay": overlay, "title": esc(title), "desc": esc(desc), "og": og, "can": can, "fav": FAVICON,
        "p": prefix, "extra": extra_head, "topbar": topbar(prefix, active), "body": body,
        "site": SITE_TITLE, "body_class": body_class}
 
@@ -270,7 +271,11 @@ def page_index(data):
     <div class="search">
       <input id="q" type="search" placeholder="ابحث باسم الرواية أو بالنوع…" aria-label="ابحث باسم الرواية أو بالنوع">
     </div>
+    <div class="hero-acts">
+      <button class="act primary" id="random-btn" type="button">رواية عشوائية <span aria-hidden="true">✦</span></button>
+    </div>
   </header>
+
 
   <div class="rule"><i>✦</i></div>
 
@@ -304,9 +309,17 @@ def page_index(data):
        "count": esc(novel_count(len(novels))), "latest": latest_cards, "tabs": tabs,
        "cards": cards, "foot": foot("")}
 
+    intro = ("""<div class="intro" id="intro" hidden aria-hidden="true">
+  <div class="intro-in">
+    <span class="intro-kicker">تأليف %s</span>
+    <span class="intro-title">%s</span>
+    <span class="intro-rule"></span>
+  </div>
+</div>""" % (esc(site["author"]), esc(site["title"])))
     return page("%s — تأليف %s" % (site["title"], site["author"]),
                 site["intro"], body, prefix="", active="home",
-                og_image=og_cover(ordered[0]) if ordered else None, canonical="index.html")
+                og_image=og_cover(ordered[0]) if ordered else None, canonical="index.html",
+                overlay=intro)
 
 
 # ---------------------------------------------------------------- novel

@@ -521,6 +521,44 @@
     });
   }
 
+
+  /* ---------------- رواية عشوائية ---------------- */
+  var rndBtn = document.getElementById('random-btn');
+  if (rndBtn) rndBtn.addEventListener('click', function () {
+    var cards = [].slice.call(document.querySelectorAll('.shelf a.card[href^="n/"]'));
+    if (!cards.length) return;
+    var fresh = cards.filter(function (a) {
+      var slug = a.getAttribute('href').replace(/^n\//, '').replace(/\.html$/, '');
+      return !(stats[slug] && stats[slug].reads);
+    });
+    var pool = fresh.length ? fresh : cards;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    rndBtn.classList.add('spin');
+    setTimeout(function () { location.href = pick.getAttribute('href'); }, 220);
+  });
+
+  /* ---------------- الافتتاحية السينمائية ---------------- */
+  var intro = document.getElementById('intro');
+  if (intro) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('sc-intro'); } catch (e) {}
+    if (!reduce && !seen) {
+      try { sessionStorage.setItem('sc-intro', '1'); } catch (e) {}
+      intro.hidden = false;
+      document.documentElement.classList.add('intro-lock');
+      var closeIntro = function () {
+        intro.classList.add('out');
+        document.documentElement.classList.remove('intro-lock');
+        setTimeout(function () { intro.hidden = true; }, 620);
+      };
+      var t1 = setTimeout(closeIntro, 2300);
+      var skip = function () { clearTimeout(t1); closeIntro(); };
+      intro.addEventListener('click', skip);
+      document.addEventListener('keydown', skip, { once: true });
+    }
+  }
+
   /* ---------------- PWA ---------------- */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {
