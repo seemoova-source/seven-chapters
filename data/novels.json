@@ -3954,6 +3954,74 @@
    ],
    "back": "covers/64-sadd-back.webp",
    "quote": "فسكتتُّ، وقلتُ: «والماء لن يأتي». فقال: «أنا أعرف، وأنا أضع الملح من سنتين، وأنا لن أتوقّف الآن»."
+  },
+  {
+   "slug": "57-arabet",
+   "title": "عربة البطيخ",
+   "tagline": "أب وابن، ورصيف واحد، وحساب لا يعرفه أحد",
+   "genre": "عائلية",
+   "cover": "covers/57-arabet-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 60,
+   "source": "sources/57-arabet.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/57-arabet/lesson.txt"
+   },
+   "closing": {
+    "title": "الكرسي الفارغ على الرصيف",
+    "file": "data/texts/57-arabet/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "ثلاثة قروش ونصف بطيخة",
+     "subtitle": "",
+     "file": "data/texts/57-arabet/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "زبون يعرف اسم أمي",
+     "subtitle": "",
+     "file": "data/texts/57-arabet/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "دفتر تحت العربة",
+     "subtitle": "",
+     "file": "data/texts/57-arabet/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "عربة واحدة لا تكفي اثنين",
+     "subtitle": "",
+     "file": "data/texts/57-arabet/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ليلة الحرّ",
+     "subtitle": "",
+     "file": "data/texts/57-arabet/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ما قاله البائع القديم",
+     "subtitle": "",
+     "file": "data/texts/57-arabet/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "آخر بطيخة في الصيف",
+     "subtitle": "",
+     "file": "data/texts/57-arabet/ch07.txt"
+    }
+   ],
+   "back": "covers/57-arabet-back.webp",
+   "quote": "— لأنهم في العشرين، ولأنهم سيذكرون هذه البطيخة. — قال الحاج سليمان. — وأنا لا أبيع بطيخة، أنا أبيع أن يتذكرني أحد."
   }
  ]
 }

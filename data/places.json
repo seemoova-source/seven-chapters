@@ -238,6 +238,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "57-arabet",
+    "title": "عربة البطيخ",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "19-nashra",
     "title": "لما النشرة تقطع",
     "hits": 0,
@@ -412,6 +418,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 59,
- "novels_placed": 53
+ "novels_total": 60,
+ "novels_placed": 54
 }
