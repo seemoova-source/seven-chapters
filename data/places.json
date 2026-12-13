@@ -287,6 +287,12 @@
     "slug": "51-mafsalat",
     "title": "مصلحة المفقودات",
     "hits": 15
+   },
+   {
+    "slug": "64-sadd",
+    "title": "لو لم تُبنَ السدّ",
+    "hits": 0,
+    "by": "أجواء"
    }
   ],
   "الغربية": [
@@ -406,6 +412,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 58,
- "novels_placed": 52
+ "novels_total": 59,
+ "novels_placed": 53
 }

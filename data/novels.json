@@ -3886,6 +3886,74 @@
    ],
    "back": "covers/62-anwar-back.webp",
    "quote": "وقال لنا صاحب المكتب، وكان رجلًا في الستين اسمه عمّ فؤاد: «البيت رخيص لسبب واحد، وأنا سأقوله قبل التوقيع». فقلنا: «قل». فقال: «البيت لا يُطفأ نوره»."
+  },
+  {
+   "slug": "64-sadd",
+   "title": "لو لم تُبنَ السدّ",
+   "tagline": "قرية كانت ستغرق، فبُنيت على غير ما قُدّر لها",
+   "genre": "تاريخ بديل",
+   "cover": "covers/64-sadd-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 59,
+   "source": "sources/64-sadd.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/64-sadd/lesson.txt"
+   },
+   "closing": {
+    "title": "الماء الذي لم يأتِ",
+    "file": "data/texts/64-sadd/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الخبر الذي وصل متأخرًا",
+     "subtitle": "",
+     "file": "data/texts/64-sadd/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الملح والأبواب",
+     "subtitle": "",
+     "file": "data/texts/64-sadd/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الرمل الذي دخل البئر",
+     "subtitle": "",
+     "file": "data/texts/64-sadd/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "أربعة عشر توقيعًا",
+     "subtitle": "",
+     "file": "data/texts/64-sadd/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "المهندسة التي قاست البئر",
+     "subtitle": "",
+     "file": "data/texts/64-sadd/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الثلاثون الذين أخذوا",
+     "subtitle": "",
+     "file": "data/texts/64-sadd/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "أوتاد في الليل",
+     "subtitle": "",
+     "file": "data/texts/64-sadd/ch07.txt"
+    }
+   ],
+   "back": "covers/64-sadd-back.webp",
+   "quote": "فسكتتُّ، وقلتُ: «والماء لن يأتي». فقال: «أنا أعرف، وأنا أضع الملح من سنتين، وأنا لن أتوقّف الآن»."
   }
  ]
 }
