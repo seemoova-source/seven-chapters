@@ -328,6 +328,12 @@
     "hits": 1
    },
    {
+    "slug": "86-amina",
+    "title": "أمينة",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "23-taman",
     "title": "التمن بعد الاستعمال",
     "hits": 0,
@@ -635,6 +641,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 85,
- "novels_placed": 79
+ "novels_total": 86,
+ "novels_placed": 80
 }

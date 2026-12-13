@@ -5761,6 +5761,78 @@
    "quote": "ثم أخذ كريم المفتاح من الخزانة، وكان المفتاح معدنيًّا، ومعه بطاقة صغيرة عليها رقم أربعتاشر، وقال: الغرفة في آخر الممر، على اليسار.",
    "place": "الغربية",
    "place_hits": 3
+  },
+  {
+   "slug": "86-amina",
+   "title": "أمينة",
+   "tagline": "مركبٌ تُباع، ورجلٌ لا يُشترى",
+   "genre": "رواية دراما بحرية",
+   "cover": "covers/86-amina-front.webp",
+   "dedication": [
+    "إلى كل من ورث شيئًا لم يختره، ثم ظن أنه هو،",
+    "وإلى البحّارة الذين يعرفون الماء ولا يملكونه،",
+    "وإلى من وقف في المقدمة مرة واحدة، وعرف أن الوقوف ليس مِلكًا."
+   ],
+   "added": "2026-12-14",
+   "order": 86,
+   "source": "sources/86-amina.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/86-amina/lesson.txt"
+   },
+   "closing": {
+    "title": "ما تعلّمه المقدمة",
+    "file": "data/texts/86-amina/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "حلقة الفجر",
+     "subtitle": "",
+     "file": "data/texts/86-amina/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "عرض في المكتب",
+     "subtitle": "",
+     "file": "data/texts/86-amina/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ما يعرفه حسن",
+     "subtitle": "",
+     "file": "data/texts/86-amina/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "زريعة",
+     "subtitle": "",
+     "file": "data/texts/86-amina/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ليلة قبل التوقيع",
+     "subtitle": "",
+     "file": "data/texts/86-amina/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "يوم يفسد فيه الصيد",
+     "subtitle": "",
+     "file": "data/texts/86-amina/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "المرسى بلا أمينة",
+     "subtitle": "",
+     "file": "data/texts/86-amina/ch07.txt"
+    }
+   ],
+   "back": "covers/86-amina-back.webp",
+   "quote": "جلس على حبل ملفوف، وأخرج الورقة، ونظر إلى الرقم، ثم نظر إلى المركب."
   }
  ]
 }
