@@ -572,6 +572,14 @@
     "hits": 0,
     "by": "أجواء"
    }
+  ],
+  "القليوبية": [
+   {
+    "slug": "85-hessa",
+    "title": "حصة الماء",
+    "hits": 0,
+    "by": "أجواء"
+   }
   ]
  },
  "open": [
@@ -600,6 +608,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 81,
- "novels_placed": 75
+ "novels_total": 82,
+ "novels_placed": 76
 }
