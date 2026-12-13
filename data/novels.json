@@ -1272,15 +1272,13 @@
      "title": "الاعتذار الذي لم يُطبع",
      "subtitle": "",
      "file": "data/texts/18-ayyam/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "بابٌ مفتوح على الشارع",
-     "subtitle": "",
-     "file": "data/texts/18-ayyam/ch08.txt"
     }
    ],
-   "quote": "والدرس أن الاعتذار الذي لا يعرف صاحبه، ولا يعرف من كُتب له، ليس اعتذارًا بل تنفيسًا."
+   "quote": "والدرس أن الاعتذار الذي لا يعرف صاحبه، ولا يعرف من كُتب له، ليس اعتذارًا بل تنفيسًا.",
+   "closing": {
+    "title": "بابٌ مفتوح على الشارع",
+    "file": "data/texts/18-ayyam/ch08.txt"
+   }
   },
   {
    "slug": "19-arabiya",
@@ -1341,17 +1339,15 @@
      "title": "ثلاث ساعات تأخير",
      "subtitle": "",
      "file": "data/texts/19-arabiya/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "صباح المنشية",
-     "subtitle": "",
-     "file": "data/texts/19-arabiya/ch08.txt"
     }
    ],
    "quote": "الدرس الذي تعلّمه فتحي في ليلة واحدة، ولم يتعلمه في تسعة عشر عامًا، أن المواعيد ليست أرقامًا في ورقة، بل وعود بين الناس.",
    "place": "الإسكندرية",
-   "place_hits": 27
+   "place_hits": 27,
+   "closing": {
+    "title": "صباح المنشية",
+    "file": "data/texts/19-arabiya/ch08.txt"
+   }
   },
   {
    "slug": "21-khetab",
@@ -1412,17 +1408,15 @@
      "title": "العدد الحادي والأربعون",
      "subtitle": "",
      "file": "data/texts/21-khetab/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "أول عدد كتبه بيده",
-     "subtitle": "",
-     "file": "data/texts/21-khetab/ch08.txt"
     }
    ],
    "quote": "والخطر عليه لا يأتي من عدوّ، بل من رجل يريد أن يبني على الأرض شيئًا جديدًا، ويظن أن القديم لا قيمة له، لأن قيمته ليست في الحديد ولا في الطوب.",
    "place": "الغربية",
-   "place_hits": 32
+   "place_hits": 32,
+   "closing": {
+    "title": "أول عدد كتبه بيده",
+    "file": "data/texts/21-khetab/ch08.txt"
+   }
   },
   {
    "slug": "22-sheta",
@@ -1483,15 +1477,13 @@
      "title": "اسم على لوحة المدرسة",
      "subtitle": "",
      "file": "data/texts/22-sheta/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "درجة واحدة في اليد اليمنى",
-     "subtitle": "",
-     "file": "data/texts/22-sheta/ch08.txt"
     }
    ],
-   "quote": "في كل مدينة أشياء تُقاس وأشياء لا تُقاس، والناس يظنون أن ما لا يُقاس غير موجود."
+   "quote": "في كل مدينة أشياء تُقاس وأشياء لا تُقاس، والناس يظنون أن ما لا يُقاس غير موجود.",
+   "closing": {
+    "title": "درجة واحدة في اليد اليمنى",
+    "file": "data/texts/22-sheta/ch08.txt"
+   }
   },
   {
    "slug": "20-shaft",
@@ -1552,17 +1544,15 @@
      "title": "اسم على طرف القماش",
      "subtitle": "",
      "file": "data/texts/20-shaft/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "ما قاله المِقصّ في الصباح",
-     "subtitle": "",
-     "file": "data/texts/20-shaft/ch08.txt"
     }
    ],
    "quote": "ومع ذلك، كاد القماش أن يخرج من المصنع ويدخل مستشفى، لأن الآلة وحدها لا تستطيع أن تفتح بوابة، ولا أن تقف في ممر سيارة، ولا أن ترفض التوقيع.",
    "place": "الجيزة",
-   "place_hits": 4
+   "place_hits": 4,
+   "closing": {
+    "title": "ما قاله المِقصّ في الصباح",
+    "file": "data/texts/20-shaft/ch08.txt"
+   }
   },
   {
    "slug": "25-riha",
@@ -1623,15 +1613,13 @@
      "title": "رائحة مدينة في معصم",
      "subtitle": "",
      "file": "data/texts/25-riha/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "ما يبقى في المعصم",
-     "subtitle": "",
-     "file": "data/texts/25-riha/ch08.txt"
     }
    ],
-   "quote": "المدن لا تُهدم بالجرافات، بل تُهدم حين يقتنع الناس أن المكان الذي عاشوا فيه لم يكن شيئًا."
+   "quote": "المدن لا تُهدم بالجرافات، بل تُهدم حين يقتنع الناس أن المكان الذي عاشوا فيه لم يكن شيئًا.",
+   "closing": {
+    "title": "ما يبقى في المعصم",
+    "file": "data/texts/25-riha/ch08.txt"
+   }
   },
   {
    "slug": "26-qat3a",
@@ -1820,15 +1808,13 @@
      "title": "شباك غرفة أمي",
      "subtitle": "",
      "file": "data/texts/28-rasm/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "الرسم الذي لم يُعلّق",
-     "subtitle": "",
-     "file": "data/texts/28-rasm/ch08.txt"
     }
    ],
-   "quote": "والمأساة ليست في الخلاف، بل في أن أحدًا لا يقول ما يريده بصراحة، فتُترك الأشياء تتلف، ثم يأتي يوم لا يبقى فيه شيء يمكن إصلاحه."
+   "quote": "والمأساة ليست في الخلاف، بل في أن أحدًا لا يقول ما يريده بصراحة، فتُترك الأشياء تتلف، ثم يأتي يوم لا يبقى فيه شيء يمكن إصلاحه.",
+   "closing": {
+    "title": "الرسم الذي لم يُعلّق",
+    "file": "data/texts/28-rasm/ch08.txt"
+   }
   },
   {
    "slug": "29-soar",
@@ -1889,17 +1875,15 @@
      "title": "ما لا تصوّره الكاميرا",
      "subtitle": "",
      "file": "data/texts/29-soar/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "الدقيقة التي بعدها",
-     "subtitle": "",
-     "file": "data/texts/29-soar/ch08.txt"
     }
    ],
    "quote": "في الدقيقة الواحدة أكثر من صورة، وكل صورة صحيحة، ولا واحدة منها كاملة.",
    "place": "الإسكندرية",
-   "place_hits": 9
+   "place_hits": 9,
+   "closing": {
+    "title": "الدقيقة التي بعدها",
+    "file": "data/texts/29-soar/ch08.txt"
+   }
   },
   {
    "slug": "45-e3zar",
@@ -1960,16 +1944,14 @@
      "title": "الرجل الذي طلب اعتذارًا لنفسه",
      "subtitle": "",
      "file": "data/texts/45-e3zar/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "ما كتبه في الدفتر الأخير",
-     "subtitle": "",
-     "file": "data/texts/45-e3zar/ch08.txt"
     }
    ],
    "back": "covers/45-e3zar-back.webp",
-   "quote": "كل نظام بيروقراطي يبدأ بحاجة حقيقية، وينتهي بأوراق تُثبت الحاجة بدلًا من أن تُقضيها."
+   "quote": "كل نظام بيروقراطي يبدأ بحاجة حقيقية، وينتهي بأوراق تُثبت الحاجة بدلًا من أن تُقضيها.",
+   "closing": {
+    "title": "ما كتبه في الدفتر الأخير",
+    "file": "data/texts/45-e3zar/ch08.txt"
+   }
   },
   {
    "slug": "22-jazeera",
@@ -2030,16 +2012,14 @@
      "title": "الفراغ في وسط الخريطة",
      "subtitle": "",
      "file": "data/texts/22-jazeera/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "العبّارة التي عادت",
-     "subtitle": "",
-     "file": "data/texts/22-jazeera/ch08.txt"
     }
    ],
    "back": "covers/22-jazeera-back.webp",
-   "quote": "وقد أزالته الإدارة لأن الورق في المدينة يريد أن يملأ كل شيء، ولأن الفراغ يبدو عيبًا، وهو في الحقيقة أمانة."
+   "quote": "وقد أزالته الإدارة لأن الورق في المدينة يريد أن يملأ كل شيء، ولأن الفراغ يبدو عيبًا، وهو في الحقيقة أمانة.",
+   "closing": {
+    "title": "العبّارة التي عادت",
+    "file": "data/texts/22-jazeera/ch08.txt"
+   }
   },
   {
    "slug": "46-raseed",
@@ -2100,16 +2080,14 @@
      "title": "من يكتب الاسم بجانب الرقم",
      "subtitle": "",
      "file": "data/texts/46-raseed/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "قراءة الأسماء",
-     "subtitle": "",
-     "file": "data/texts/46-raseed/ch08.txt"
     }
    ],
    "back": "covers/46-raseed-back.webp",
-   "quote": "وحين يصير الخير مكلفًا، لا يصير الناس أشرارًا، بل يصيرون مدينين."
+   "quote": "وحين يصير الخير مكلفًا، لا يصير الناس أشرارًا، بل يصيرون مدينين.",
+   "closing": {
+    "title": "قراءة الأسماء",
+    "file": "data/texts/46-raseed/ch08.txt"
+   }
   },
   {
    "slug": "47-nahr",
@@ -2170,16 +2148,14 @@
      "title": "من يعرف الطريق لا يعود",
      "subtitle": "",
      "file": "data/texts/47-nahr/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "الكتب التي وصلت",
-     "subtitle": "",
-     "file": "data/texts/47-nahr/ch08.txt"
     }
    ],
    "back": "covers/47-nahr-back.webp",
-   "quote": "الدفتر هو الذي يُغيّرها، لأن من يكتب اسمه بيده لا يعود كما كان."
+   "quote": "الدفتر هو الذي يُغيّرها، لأن من يكتب اسمه بيده لا يعود كما كان.",
+   "closing": {
+    "title": "الكتب التي وصلت",
+    "file": "data/texts/47-nahr/ch08.txt"
+   }
   },
   {
    "slug": "17-bronze",
@@ -2307,16 +2283,14 @@
      "title": "ما يعرفه أهل السوق",
      "subtitle": "",
      "file": "data/texts/23-kilo/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "بعد أن استقام الميزان",
-     "subtitle": "",
-     "file": "data/texts/23-kilo/ch08.txt"
     }
    ],
    "back": "covers/23-kilo-back.webp",
-   "quote": "والخيار ليس بين الكذب والصدق، بل بين أن تعرف الثمن وأنت تدفعه، وأن تدفعه وأنت لا تعرف."
+   "quote": "والخيار ليس بين الكذب والصدق، بل بين أن تعرف الثمن وأنت تدفعه، وأن تدفعه وأنت لا تعرف.",
+   "closing": {
+    "title": "بعد أن استقام الميزان",
+    "file": "data/texts/23-kilo/ch08.txt"
+   }
   },
   {
    "slug": "37-hedoom",
@@ -2510,16 +2484,143 @@
      "title": "الصافرة الأخيرة",
      "subtitle": "",
      "file": "data/texts/24-waqt/ch07.txt"
-    },
-    {
-     "label": "",
-     "title": "صالة تُطفأ أنوارها",
-     "subtitle": "",
-     "file": "data/texts/24-waqt/ch08.txt"
     }
    ],
    "back": "covers/24-waqt-back.webp",
-   "quote": "وأما الدرس الأخير، فهو أن الشجاعة ليست ألا تخاف."
+   "quote": "وأما الدرس الأخير، فهو أن الشجاعة ليست ألا تخاف.",
+   "closing": {
+    "title": "صالة تُطفأ أنوارها",
+    "file": "data/texts/24-waqt/ch08.txt"
+   }
+  },
+  {
+   "slug": "38-bayt-yom",
+   "title": "بيت اليوم الواحد",
+   "tagline": "حيٌّ يتبادل أهله البيوت يومًا في السنة، ورجلٌ واحد يرفض أن يخرج",
+   "genre": "فكرية",
+   "cover": "covers/38-bayt-yom-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 39,
+   "source": "sources/38-bayt-yom.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/38-bayt-yom/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الشارع يتبادل البيوت",
+     "subtitle": "",
+     "file": "data/texts/38-bayt-yom/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "امرأة تُرتّب مطبخًا ليس لها",
+     "subtitle": "",
+     "file": "data/texts/38-bayt-yom/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "طفل يعدّ الدرج",
+     "subtitle": "",
+     "file": "data/texts/38-bayt-yom/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ساعةٌ بلا صاحب",
+     "subtitle": "",
+     "file": "data/texts/38-bayt-yom/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "رجل يبيع بيتًا لم يسكنه",
+     "subtitle": "",
+     "file": "data/texts/38-bayt-yom/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "كل شيء في مكانه إلا واحدًا",
+     "subtitle": "",
+     "file": "data/texts/38-bayt-yom/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "يومٌ لا يحكم على أحد",
+     "subtitle": "",
+     "file": "data/texts/38-bayt-yom/ch07.txt"
+    }
+   ],
+   "quote": "الحيّ الذي يتبادل بيوته لا يفقد بيوته، لأنه يتعلّم أن البيت أكبر من صاحبه، وأن صاحبه ليس إلا أول من يستخدمه."
+  },
+  {
+   "slug": "19-nashra",
+   "title": "لما النشرة تقطع",
+   "tagline": "تأليف حمدي خالد",
+   "genre": "رعب هادئ",
+   "cover": "covers/19-nashra-front.webp",
+   "dedication": [
+    "إلى من عاد صوته إليه بعد أن غادر المذياع.",
+    "وإلى من ترك للآخر وقتًا ليتمّ الكلام."
+   ],
+   "added": "2026-12-13",
+   "order": 40,
+   "source": "sources/19-nashra.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الخاتمة",
+    "file": "data/texts/19-nashra/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "نصف النداء",
+     "subtitle": "",
+     "file": "data/texts/19-nashra/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "جرس مغمور",
+     "subtitle": "",
+     "file": "data/texts/19-nashra/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "فاصل لا ينتهي",
+     "subtitle": "",
+     "file": "data/texts/19-nashra/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "علامة على الزجاج",
+     "subtitle": "",
+     "file": "data/texts/19-nashra/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "اسم من يتنفس",
+     "subtitle": "",
+     "file": "data/texts/19-nashra/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "تسعون ثانية",
+     "subtitle": "",
+     "file": "data/texts/19-nashra/ch06.txt"
+    },
+    {
+     "title": "الموجة بعد الصفر",
+     "file": "data/texts/19-nashra/ch07.txt",
+     "label": "الفصل السابع"
+    }
+   ],
+   "back": "covers/19-nashra-back.webp",
+   "quote": "وحين ننقل شهادة، لنا أن نختصر وصف الغرفة، لا أن نحذف السؤال الذي يحدد معنى الجواب."
   }
  ]
 }

@@ -353,6 +353,8 @@ def page_novel(novel, prev_n, next_n, site):
 
     toc_items = "\n".join(
         '<li><a href="#ch%d">%s</a></li>' % (i + 1, esc(c["title"])) for i, c in enumerate(chapters))
+    if novel.get("closing"):
+        toc_items += '\n        <li><a href="#closing">الخاتمة</a></li>'
     if novel.get("lesson"):
         toc_items += '\n        <li><a href="#lesson">%s</a></li>' % esc(novel["lesson"]["title"])
 
@@ -369,6 +371,8 @@ def page_novel(novel, prev_n, next_n, site):
         if i + 1 < len(chapters):
             nav.append('<a class="next" href="#ch%d"><span>الفصل التالي</span><b>%s</b></a>'
                        % (i + 2, esc(chapters[i + 1]["title"])))
+        elif novel.get("closing"):
+            nav.append('<a class="next" href="#closing"><span>وبعد الفصول</span><b>الخاتمة</b></a>')
         elif novel.get("lesson"):
             nav.append('<a class="next" href="#lesson"><span>وبعد الفصول</span><b>%s</b></a>'
                        % esc(novel["lesson"]["title"]))
@@ -383,6 +387,18 @@ def page_novel(novel, prev_n, next_n, site):
             '<nav class="chapnav">%s</nav>\n</section>'
             % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, ps, "".join(nav)))
     secs = "\n\n".join(secs)
+
+    if novel.get("closing"):
+        cps = "\n".join('<p class="%s">%s</p>' % ("dlg" if is_dlg(p) else "", esc(p))
+                        for p in read_chapter(novel["closing"]["file"]))
+        cnav = '<a class="prev" href="#ch%d"><span>آخر فصل</span><b>%s</b></a>' % (
+            len(chapters), esc(chapters[-1]["title"]))
+        if novel.get("lesson"):
+            cnav += '<a class="next" href="#lesson"><span>وبعدها</span><b>%s</b></a>' % esc(novel["lesson"]["title"])
+        secs += ('\n\n<section class="chap closing reveal" id="closing">\n'
+                 '<div class="h"><span>الخاتمة</span><h2>%s</h2><em>%s</em></div>\n%s\n'
+                 '<nav class="chapnav">%s</nav>\n</section>'
+                 % (esc(novel["closing"]["title"]), ORNAMENT, cps, cnav))
 
     if novel.get("lesson"):
         lps = "\n".join('<p class="%s">%s</p>' % ("dlg" if is_dlg(p) else "", esc(p))
@@ -486,7 +502,7 @@ def page_novel(novel, prev_n, next_n, site):
   %(foot)s
 """ % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
-       "nch": chapter_count(len(chapters)), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
+       "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "foot": foot("../")}
 

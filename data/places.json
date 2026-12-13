@@ -73,6 +73,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "38-bayt-yom",
+    "title": "بيت اليوم الواحد",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "46-raseed",
     "title": "رصيد الغلط",
     "hits": 0,
@@ -161,6 +167,12 @@
    {
     "slug": "17-bronze",
     "title": "الوش التاني للبرونز",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
+    "slug": "19-nashra",
+    "title": "لما النشرة تقطع",
     "hits": 0,
     "by": "أجواء"
    },
@@ -293,6 +305,6 @@
   ]
  },
  "open": [],
- "novels_total": 38,
- "novels_placed": 38
+ "novels_total": 40,
+ "novels_placed": 40
 }
