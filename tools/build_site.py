@@ -8,6 +8,7 @@
 sitemap.xml، robots.txt، manifest.webmanifest، sw.js، qr/<slug>.svg، assets/icon.svg
 """
 import json, os, re, html, shutil
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "novels.json")
@@ -369,6 +370,7 @@ def page_novel(novel, prev_n, next_n, site):
     end = novel.get("end") or ["تمت"]
     end_html = "".join('<p class="word">%s</p>' % esc(e) for e in end[:1])
     url = "%s/n/%s.html" % (BASE_URL, novel["slug"])
+    watext = quote("%s — رواية %s لـ%s\n%s" % (novel["title"], (novel.get("genre") or "قصيرة"), site["author"], url))
     desc = novel.get("tagline") or ("رواية «%s» — %s ونهاية مكتملة." % (novel["title"], chapter_range([novel])))
 
     body = """  <article class="hero">
@@ -386,6 +388,7 @@ def page_novel(novel, prev_n, next_n, site):
       <div class="actions">
         <button class="act fav-btn" type="button" data-fav="%(slug)s">☆ المفضلة</button>
         <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-card>كارت مشاركة</button>
         <button class="act" type="button" data-print>حفظ PDF</button>
         <button class="act" type="button" data-done>تمت القراءة</button>
         <a class="act" href="../qr/%(slug)s.svg" target="_blank" rel="noopener">QR</a>
@@ -402,6 +405,18 @@ def page_novel(novel, prev_n, next_n, site):
   <div class="resume" id="resume" hidden>
     <span>فيه مكان وقفت عنده قبل كده.</span>
     <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
+  </div>
+
+  <div class="cardmodal" id="cardmodal" hidden>
+    <div class="cm-box" role="dialog" aria-modal="true" aria-label="كارت مشاركة الرواية">
+      <button class="cm-x" type="button" data-card-close aria-label="إغلاق">✕</button>
+      <img src="../assets/share/%(slug)s.jpg" alt="كارت مشاركة رواية %(title)s" width="1080" height="1350" loading="lazy" decoding="async">
+      <div class="cm-actions">
+        <button class="act primary" type="button" data-card-share>مشاركة الكارت</button>
+        <a class="act" href="../assets/share/%(slug)s.jpg" download="%(slug)s-card.jpg">تنزيل الصورة</a>
+        <a class="act" href="https://wa.me/?text=%(watext)s" target="_blank" rel="noopener">واتساب</a>
+      </div>
+    </div>
   </div>
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
@@ -427,13 +442,13 @@ def page_novel(novel, prev_n, next_n, site):
 """ % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
        "nch": chapter_count(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
-       "slug": novel["slug"], "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
+       "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "foot": foot("../")}
 
     extra = ('<meta property="og:type" content="book">\n'
              '<meta property="book:author" content="%s">\n' % esc(site["author"]))
     return page("%s — %s" % (novel["title"], site["title"]), desc, body, prefix="../",
-                active="", og_image=og_cover(novel), canonical="n/%s.html" % novel["slug"],
+                active="", og_image="assets/share/%s.jpg" % novel["slug"], canonical="n/%s.html" % novel["slug"],
                 extra_head=extra, body_class="novel-page")
 
 
@@ -474,37 +489,82 @@ def page_genres(data):
 
 # ---------------------------------------------------------------- about
 
+def bio_blocks():
+    """نص النبذة زي ما الكاتب بعتها بالحرف من data/bio.txt."""
+    path = os.path.join(ROOT, "data", "bio.txt")
+    if not os.path.exists(path):
+        return None
+    lines = [l.rstrip("\n") for l in open(path, encoding="utf-8")]
+    blocks = {"name": "", "role": "", "paras": [], "ideas_title": "", "ideas": []}
+    for raw in lines:
+        t = raw.strip()
+        if not t:
+            continue
+        if t.startswith("- "):
+            blocks["ideas"].append(t[2:].strip())
+            continue
+        if not blocks["paras"] and not blocks["name"] and "—" in t:
+            name, role = t.split("—", 1)
+            blocks["name"], blocks["role"] = name.strip(), role.strip()
+            continue
+        if blocks["ideas"] and len(t) < 40 and t.endswith((":", "")) and not blocks["ideas_title"]:
+            pass
+        if t in ("أفكاره المحورية",):
+            blocks["ideas_title"] = t
+            continue
+        blocks["paras"].append(t)
+    return blocks
+
+
 def page_about(data):
     site = data["site"]
     n = len(data["novels"])
-    bio = site.get("bio") or ("روائي مصري، يكتب الرواية القصيرة منذ ٢٠١٢. يقدّم هنا %s، كل واحدة %s "
-                              "ونهاية مكتملة ودرس يخرج من الأحداث." % (novel_count(n), chapter_range(data["novels"])))
+    bb = bio_blocks()
+    if bb and bb["paras"]:
+        name = bb["name"] or "حمدي خالد"
+        role = bb["role"]
+        bio_html = "".join('<p class="bio">%s</p>' % esc(p) for p in bb["paras"])
+        ideas = ""
+        if bb["ideas"]:
+            items = "".join("<li>%s</li>" % esc(i) for i in bb["ideas"])
+            ideas = ('\n      <section class="ideas">\n'
+                     '        <h2>%s</h2>\n'
+                     '        <ul>%s</ul>\n'
+                     '      </section>' % (esc(bb["ideas_title"] or "أفكاره المحورية"), items))
+        role_html = '<p class="author-role">%s</p>' % esc(role) if role else ""
+    else:
+        name = site["author"]
+        role_html = ""
+        bio_html = ('<p class="bio">%s</p>' % esc(
+            "روائي مصري، يكتب الرواية القصيرة منذ ٢٠١٢. يقدّم هنا %s، كل واحدة %s "
+            "ونهاية مكتملة ودرس يخرج من الأحداث." % (novel_count(n), chapter_range(data["novels"]))))
+        ideas = ""
     body = """  <header class="page-head">
     <p class="kicker">عن الكاتب</p>
-    <h1 class="page-title">حمدي خالد</h1>
+    <h1 class="page-title">%(name)s</h1>
+    %(role)s
   </header>
 
   <section class="author">
     <figure class="author-photo">
-      <img src="assets/author.jpg" alt="صورة الكاتب حمدي خالد" width="640" height="800" loading="eager" decoding="async">
+      <img src="assets/author.jpg" alt="صورة الكاتب %(name)s" width="640" height="800" loading="eager" decoding="async">
     </figure>
     <div class="author-text">
-      <p class="bio">%s</p>
+      %(bio)s
       <p class="author-links">
         <a class="act" href="index.html">كل الروايات</a>
         <a class="act" href="genres.html">حسب النوع</a>
       </p>
     </div>
   </section>
+  %(ideas)s
 
-  %s
-""" % (esc(bio), foot(""))
+  %(foot)s
+""" % {"name": esc(name), "role": role_html, "bio": bio_html, "ideas": ideas, "foot": foot("")}
     return page("عن الكاتب — %s" % SITE_TITLE,
-                "حمدي خالد — روائي مصري يكتب الرواية القصيرة، %s على الموقع." % novel_count(n),
+                "%s — %s، %s على الموقع." % (name, role or "كاتب", novel_count(n)),
                 body, active="about", canonical="about.html")
 
-
-# ---------------------------------------------------------------- suggest
 
 def page_suggest(data):
     body = """  <header class="page-head">

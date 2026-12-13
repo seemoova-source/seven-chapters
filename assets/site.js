@@ -448,6 +448,54 @@
     if (nameEl) nameEl.addEventListener('input', syncMail);
   }
 
+
+  /* ---------------- كارت المشاركة ---------------- */
+  var cardBtn = document.querySelector('[data-card]');
+  var cardModal = document.getElementById('cardmodal');
+  if (cardBtn && cardModal) {
+    var cardImg = cardModal.querySelector('img');
+    var openCard = function () {
+      cardModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var x = cardModal.querySelector('[data-card-close]');
+      if (x) x.focus();
+    };
+    var closeCard = function () {
+      cardModal.hidden = true;
+      document.body.style.overflow = '';
+      cardBtn.focus();
+    };
+    cardBtn.addEventListener('click', openCard);
+    cardModal.addEventListener('click', function (e) {
+      if (e.target === cardModal || e.target.hasAttribute('data-card-close')) closeCard();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !cardModal.hidden) closeCard();
+    });
+    var shareCard = cardModal.querySelector('[data-card-share]');
+    if (shareCard) shareCard.addEventListener('click', function () {
+      var url = cardImg ? cardImg.src : location.href;
+      var title = document.title;
+      var go = function () {
+        if (navigator.share) {
+          navigator.share({ title: title, url: location.href }).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () { toast('اتنسخ لينك الرواية'); },
+            function () { toast('انسخ اللينك من شريط العنوان'); });
+        } else { toast('انسخ اللينك من شريط العنوان'); }
+      };
+      if (navigator.canShare && window.fetch && window.File) {
+        fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
+          var f = new File([b], 'card.jpg', { type: b.type || 'image/jpeg' });
+          if (navigator.canShare({ files: [f] })) {
+            return navigator.share({ files: [f], title: title, text: title }).catch(function () {});
+          }
+          go();
+        }).catch(go);
+      } else { go(); }
+    });
+  }
+
   /* ---------------- PWA ---------------- */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {

@@ -66,7 +66,8 @@
    ],
    "source": "sources/11-bayt.docx",
    "genre": "عائلية",
-   "lesson": null
+   "lesson": null,
+   "quote": "ثم أعاده، وجلس، وقال لنفسه إن الشريط سليم، لكن هناك عقدة أخرى، وهي أنه لا يعرف ماذا يقيس بالضبط."
   },
   {
    "slug": "10-suwar",
@@ -128,7 +129,8 @@
    ],
    "source": "sources/10-suwar.docx",
    "genre": "نفسية",
-   "lesson": null
+   "lesson": null,
+   "quote": "وكان كمال يتركهم يشطبون، لأنه كان يعرف أن الوصف ليس حكمًا، بل مرآة، والمرآة لا تُصلح الوجه، لكنها تُريه إياه."
   },
   {
    "slug": "09-mandoub",
@@ -190,7 +192,8 @@
    ],
    "source": "sources/09-mandoub.docx",
    "genre": "درامية",
-   "lesson": null
+   "lesson": null,
+   "quote": "كان رمزي رجلًا في الأربعين، نحيفًا، لا يجلس في الغرفة مع المندوبين، ويعمل في دور آخر، ولا يصعد إلى هنا إلا حين يكون في الأمر مال."
   },
   {
    "slug": "08-tarabeza",
@@ -252,7 +255,8 @@
    ],
    "source": "sources/08-tarabeza.docx",
    "genre": "اجتماعية",
-   "lesson": null
+   "lesson": null,
+   "quote": "لكني أعرف أن الشكوى التي تُكتب بخط أحد تصير ثقيلة، لأنها تصير ورقة في دفتر، والدفتر لا يضيع."
   },
   {
    "slug": "07-bard",
@@ -314,7 +318,8 @@
    ],
    "source": "sources/07-bard.docx",
    "genre": "عائلية",
-   "lesson": null
+   "lesson": null,
+   "quote": "وأنا في كل طابور كنت أعرف أن هناك من سيأخذ أكثر من حقه، وكنت أسكت، لأني كنت أظن أن السكوت ليس ظلمًا."
   },
   {
    "slug": "06-mizan",
@@ -376,7 +381,8 @@
    ],
    "source": "sources/06-mizan.docx",
    "genre": "درامية",
-   "lesson": null
+   "lesson": null,
+   "quote": "وكان يعرف أن الجواب ليس جوابًا، لكنه كان يعمل، وكان يعمل منذ سنين، وكان في المدينة أشياء كثيرة تعمل ولا تُسأل."
   },
   {
    "slug": "05-tasfeeq",
@@ -438,7 +444,8 @@
    ],
    "source": "sources/05-tasfeeq.docx",
    "genre": "ساخرة",
-   "lesson": null
+   "lesson": null,
+   "quote": "وأنا أظن أن القسوة في العمل ليست في الكلام، بل في أن تطلب من الناس أن يقولوا لك ما لا تريد سماعه."
   },
   {
    "slug": "04-miqas",
@@ -500,7 +507,8 @@
    ],
    "source": "sources/04-miqas.docx",
    "genre": "واقعية",
-   "lesson": null
+   "lesson": null,
+   "quote": "لكنه لن يُرفض أيضًا، لأن اللجنة لا تستطيع أن ترفض ورقة من الأرشيف، ولا أن ترفض ثلاثة بيوت مصنوعة أمامها."
   },
   {
    "slug": "03-jumhur",
@@ -562,7 +570,8 @@
    ],
    "source": "sources/03-jumhur.docx",
    "genre": "نفسية",
-   "lesson": null
+   "lesson": null,
+   "quote": "وكانت هدى تلعب أسرع، لأنها لا تحتاج أن ترى، لكنها كانت تبطئ عند الشرح، لأنها تعرف أن الشرح هو المباراة كلها."
   },
   {
    "slug": "02-tabaq",
@@ -624,7 +633,8 @@
    ],
    "source": "sources/02-tabaq.docx",
    "genre": "إنسانية",
-   "lesson": null
+   "lesson": null,
+   "quote": "في الثالثة إلا ربعًا، كان الممر قد امتلأ مرة أخرى، لكن ليس للأكل هذه المرة."
   },
   {
    "slug": "01-sawt",
@@ -686,7 +696,8 @@
    ],
    "source": "sources/01-sawt.docx",
    "genre": "اجتماعية",
-   "lesson": null
+   "lesson": null,
+   "quote": "كانت الرائحة مألوفة عنده إلى حد أنه لم يعد يشمّها، لكنها كانت تصل أولًا في كل اجتماع، كأنها عضو له حق الحضور ولا حق الكلام."
   },
   {
    "slug": "12-maqad",
@@ -748,7 +759,8 @@
    ],
    "source": "sources/12-maqad.docx",
    "genre": "اجتماعية",
-   "lesson": null
+   "lesson": null,
+   "quote": "قرأ ياسر الخبر، ثم قرأ الجملة الأخيرة مرتين، وقال لنفسه إن الرجل الذي قالها محق، وإن الصحافة لا تُلغي إجراءً، لكنها تمنع أن يُنسى."
   },
   {
    "slug": "13-shaqqa",
@@ -810,7 +822,8 @@
    ],
    "source": "sources/13-shaqqa.docx",
    "genre": "تشويقية",
-   "lesson": null
+   "lesson": null,
+   "quote": "وأنا لم أُصبغ في بيت أحد، لكنني صبغت في دكان لا يصلح، لأن الإيجار في السوق عالٍ."
   },
   {
    "slug": "14-athr",
@@ -872,7 +885,8 @@
      "subtitle": "",
      "file": "data/texts/14-athr/ch07.txt"
     }
-   ]
+   ],
+   "quote": "أما ما زرعناه في يدٍ أو صوتٍ أو وقفة، فهو الذي يمشي في الناس بعد أن نغيب، ويكبر فيهم، ويظهر في أولادهم حين يقفون في مكانٍ لا نعرفه."
   },
   {
    "slug": "15-hagar",
@@ -934,7 +948,8 @@
      "subtitle": "",
      "file": "data/texts/15-hagar/ch07.txt"
     }
-   ]
+   ],
+   "quote": "الحق لا يُشترى بالكلام الجميل، بل يُدفع بالوقت والجلد والخسارة، وكل من قال إنه مجاني، لم يكن هناك."
   },
   {
    "slug": "16-matar",
@@ -996,7 +1011,8 @@
      "subtitle": "",
      "file": "data/texts/16-matar/ch07.txt"
     }
-   ]
+   ],
+   "quote": "الانتباه عمل شاق، لأنه يعني أن تحمل همّ من ليس من شأنك."
   },
   {
    "slug": "17-wasla",
@@ -1058,7 +1074,8 @@
      "subtitle": "",
      "file": "data/texts/17-wasla/ch07.txt"
     }
-   ]
+   ],
+   "quote": "وكانت تقول لنفسها إن المسافة الحقيقية بين الناس ليست في الشوارع، بل في شيء لا يعرفه أحد، وهو الوقت الذي لم يتكلموا فيه."
   },
   {
    "slug": "23-taman",
@@ -1120,7 +1137,8 @@
      "subtitle": "",
      "file": "data/texts/23-taman/ch07.txt"
     }
-   ]
+   ],
+   "quote": "وكان العدّ طويلًا، لأن الظروف كثيرة، وكان في الظروف أوراق كثيرة، وكان في بعضها كلام، وكان في بعضها أسماء، وكان في بعضها أسطر لا تُحسب."
   },
   {
    "slug": "24-dawr",
@@ -1182,7 +1200,8 @@
      "subtitle": "",
      "file": "data/texts/24-dawr/ch07.txt"
     }
-   ]
+   ],
+   "quote": "والانتباه هو الشيء الذي لا يدفع الناس ثمنه، لأنه لا يُرى، ولأنه يعمل في صمت، ولأنه إذا نجح، ظنّ الناس أن لا شيء كان يحتاج إلى نجاح."
   },
   {
    "slug": "18-ayyam",
@@ -1250,7 +1269,8 @@
      "subtitle": "",
      "file": "data/texts/18-ayyam/ch08.txt"
     }
-   ]
+   ],
+   "quote": "والدرس أن الاعتذار الذي لا يعرف صاحبه، ولا يعرف من كُتب له، ليس اعتذارًا بل تنفيسًا."
   },
   {
    "slug": "19-arabiya",
@@ -1318,7 +1338,8 @@
      "subtitle": "",
      "file": "data/texts/19-arabiya/ch08.txt"
     }
-   ]
+   ],
+   "quote": "الدرس الذي تعلّمه فتحي في ليلة واحدة، ولم يتعلمه في تسعة عشر عامًا، أن المواعيد ليست أرقامًا في ورقة، بل وعود بين الناس."
   },
   {
    "slug": "21-khetab",
@@ -1386,7 +1407,8 @@
      "subtitle": "",
      "file": "data/texts/21-khetab/ch08.txt"
     }
-   ]
+   ],
+   "quote": "والخطر عليه لا يأتي من عدوّ، بل من رجل يريد أن يبني على الأرض شيئًا جديدًا، ويظن أن القديم لا قيمة له، لأن قيمته ليست في الحديد ولا في الطوب."
   },
   {
    "slug": "22-sheta",
@@ -1454,7 +1476,8 @@
      "subtitle": "",
      "file": "data/texts/22-sheta/ch08.txt"
     }
-   ]
+   ],
+   "quote": "في كل مدينة أشياء تُقاس وأشياء لا تُقاس، والناس يظنون أن ما لا يُقاس غير موجود."
   },
   {
    "slug": "20-shaft",
@@ -1522,7 +1545,8 @@
      "subtitle": "",
      "file": "data/texts/20-shaft/ch08.txt"
     }
-   ]
+   ],
+   "quote": "ومع ذلك، كاد القماش أن يخرج من المصنع ويدخل مستشفى، لأن الآلة وحدها لا تستطيع أن تفتح بوابة، ولا أن تقف في ممر سيارة، ولا أن ترفض التوقيع."
   },
   {
    "slug": "25-riha",
@@ -1590,7 +1614,8 @@
      "subtitle": "",
      "file": "data/texts/25-riha/ch08.txt"
     }
-   ]
+   ],
+   "quote": "المدن لا تُهدم بالجرافات، بل تُهدم حين يقتنع الناس أن المكان الذي عاشوا فيه لم يكن شيئًا."
   },
   {
    "slug": "26-qat3a",
@@ -1652,7 +1677,210 @@
      "subtitle": "",
      "file": "data/texts/26-qat3a/ch07.txt"
     }
-   ]
+   ],
+   "quote": "ستون شخصًا لم يعرفوا لغة الإشارة رفعوا أيديهم في ليلة واحدة، لا لأن أحدًا علّمهم، بل لأنهم نظروا."
+  },
+  {
+   "slug": "27-daqayeq",
+   "title": "اللي شاف الدقايق",
+   "tagline": "تأليف حمدي خالد",
+   "genre": "غموض وتحقق",
+   "cover": "covers/27-daqayeq-front.webp",
+   "dedication": [
+    "إلى من قرأ الورقة قبل أن يُوقّع.",
+    "وإلى من عدّ ثلاثة أيام، ولم يُطلب منه أن يعدّ."
+   ],
+   "added": "2026-12-13",
+   "order": 27,
+   "source": "sources/27-daqayeq.docx",
+   "end": [
+    "تمت",
+    "تأليف حمدي خالد"
+   ],
+   "lesson": null,
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الكابينة",
+     "subtitle": "",
+     "file": "data/texts/27-daqayeq/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "عشرين دقيقة",
+     "subtitle": "",
+     "file": "data/texts/27-daqayeq/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "النص الناقص",
+     "subtitle": "",
+     "file": "data/texts/27-daqayeq/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الرقم الذي تغيّر",
+     "subtitle": "",
+     "file": "data/texts/27-daqayeq/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ما لم يُقل",
+     "subtitle": "",
+     "file": "data/texts/27-daqayeq/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الوفد",
+     "subtitle": "",
+     "file": "data/texts/27-daqayeq/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "محضر الجلسة",
+     "subtitle": "",
+     "file": "data/texts/27-daqayeq/ch07.txt"
+    }
+   ],
+   "quote": "وأنا في الشاطئ رأيت رجلًا يعمل على قارب ليس باسمه، وله أربعة أولاد، وهو لا يظهر في أي ورقة، لأن الورقة تبدأ من الملكية."
+  },
+  {
+   "slug": "28-rasm",
+   "title": "حصة رسم",
+   "tagline": "أول ما يراه التلميذ في حصة الرسم هو الورقة الفارغة، وهذا أسوأ ما في الحصة.",
+   "genre": "عائلية",
+   "cover": "covers/28-rasm-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 28,
+   "source": "sources/28-rasm.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/28-rasm/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "ورقة فارغة في أول حصة",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "ما يحتاج إلى إصلاح في الشارع",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "حصة أخيرة في المدرسة",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "الطابق الأول",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "الدرجة والمصباح",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "عشرون مترًا إلى الخلف",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "شباك غرفة أمي",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "الرسم الذي لم يُعلّق",
+     "subtitle": "",
+     "file": "data/texts/28-rasm/ch08.txt"
+    }
+   ],
+   "quote": "والمأساة ليست في الخلاف، بل في أن أحدًا لا يقول ما يريده بصراحة، فتُترك الأشياء تتلف، ثم يأتي يوم لا يبقى فيه شيء يمكن إصلاحه."
+  },
+  {
+   "slug": "29-soar",
+   "title": "تلات صور لنفس الدقيقة",
+   "tagline": "في الأعراس، كل شيء يحدث مرتين: مرة في الواقع، ومرة في الصور.",
+   "genre": "غموض",
+   "cover": "covers/29-soar-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 29,
+   "source": "sources/29-soar.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/29-soar/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "ثلاث صور للدقيقة الواحدة",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "الدقيقة الحادية عشرة وأربعون",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "ساعة بخط أحمر",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "ظلّ أطول من صاحبه",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "رجل يخاف من الكاميرا",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "الأرض التي وراء الباب",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "ما لا تصوّره الكاميرا",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "الدقيقة التي بعدها",
+     "subtitle": "",
+     "file": "data/texts/29-soar/ch08.txt"
+    }
+   ],
+   "quote": "في الدقيقة الواحدة أكثر من صورة، وكل صورة صحيحة، ولا واحدة منها كاملة."
   }
  ]
 }

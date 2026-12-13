@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px}
+  body{background:#0a0908;position:relative;overflow:hidden;font-family:'Amiri',serif;color:#f1e7d2}
+  .paper{position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 74% 14%,rgba(201,164,76,.17),transparent 48%),
+      radial-gradient(circle at 8% 96%,rgba(201,164,76,.10),transparent 44%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.013) 0 1px,transparent 1px 3px)}
+  .frame{position:absolute;inset:40px;border:1px solid rgba(201,164,76,.45)}
+  .frame:after{content:'';position:absolute;inset:8px;border:1px solid rgba(201,164,76,.15)}
+  .wrap{position:absolute;inset:40px;padding:54px 60px;display:grid;
+        grid-template-rows:auto 1fr auto;gap:18px}
+  .top{display:flex;align-items:center;gap:18px;color:#c9a44c;
+       font-family:'Cairo',sans-serif;font-size:19px;letter-spacing:.22em}
+  .top i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,76,.55),transparent)}
+  .body{display:grid;grid-template-columns:1fr 420px;align-items:center;gap:46px;min-height:0}
+  .q{font-size:62px;line-height:1.62;color:#f8eedb;text-align:right}
+  .q .mark{display:block;font-size:76px;color:#c9a44c;opacity:.5;line-height:.4;margin-bottom:18px}
+  .cover{width:420px;filter:drop-shadow(0 28px 48px rgba(0,0,0,.75))}
+  .cover img{width:100%;display:block;border:1px solid rgba(201,164,76,.38)}
+  .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+        padding-top:24px;border-top:1px solid rgba(201,164,76,.2)}
+  .who{font-family:'Aref Ruqaa',serif;font-size:44px;color:#e9d094;line-height:1.2}
+  .meta{font-family:'Cairo',sans-serif;font-size:17px;color:#9d8c6e;text-align:left;line-height:1.7}
+  .meta b{display:block;font-family:'Amiri',serif;font-weight:700;font-size:28px;color:#f1e7d2;margin-bottom:4px}
+</style></head><body>
+  <div class="paper"></div><div class="frame"></div>
+  <div class="wrap">
+    <div class="top"><span>روايات حمدي خالد</span><i></i><span>تشويقية</span></div>
+    <div class="body">
+      <div class="q"><span class="mark">❝</span>وأنا لم أُصبغ في بيت أحد، لكنني صبغت في دكان لا يصلح، لأن الإيجار في السوق عالٍ.</div>
+      <div class="cover"><img src="../covers/13-shaqqa-front.png" alt=""></div>
+    </div>
+    <div class="foot">
+      <div class="who">حمدي خالد</div>
+      <div class="meta"><b>الشقة اللي بتمشي</b>رواية قصيرة &middot; seven-chapters</div>
+    </div>
+  </div>
+</body></html>
