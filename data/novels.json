@@ -4366,6 +4366,76 @@
    ],
    "back": "covers/63-sheraa-back.webp",
    "quote": "عمره ستون سنة، وله أربعون سنة في هذا الميناء، وثلاثون سنة رئيسًا لهذا المركب."
+  },
+  {
+   "slug": "70-mowajjih",
+   "title": "من يُوجّه ولا يجدّف",
+   "tagline": "فتاة في مقدمة القارب، وثمانية رجال يجدّفون خلفها",
+   "genre": "رواية رياضية",
+   "cover": "covers/70-mowajjih-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 66,
+   "source": "sources/70-mowajjih.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/70-mowajjih/lesson.txt"
+   },
+   "closing": {
+    "title": "القارب الذي يُطوى في الشتاء",
+    "file": "data/texts/70-mowajjih/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "قارب لم يكن لنا",
+     "subtitle": "",
+     "file": "data/texts/70-mowajjih/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "فتاة لا تعرف أن تعوم",
+     "subtitle": "",
+     "file": "data/texts/70-mowajjih/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ثمانية مجاذيف وصوت واحد",
+     "subtitle": "",
+     "file": "data/texts/70-mowajjih/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "المكمّل الذي في الدرج",
+     "subtitle": "",
+     "file": "data/texts/70-mowajjih/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "سباق في ست دقائق",
+     "subtitle": "",
+     "file": "data/texts/70-mowajjih/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "اللجنة التي سألت عن الوزن",
+     "subtitle": "",
+     "file": "data/texts/70-mowajjih/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الضفة التي وصلنا إليها",
+     "subtitle": "",
+     "file": "data/texts/70-mowajjih/ch07.txt"
+    }
+   ],
+   "back": "covers/70-mowajjih-back.webp",
+   "quote": "وهذا هو الشيء الذي جعلني أُحبّ اللعبة من أول يوم: أنني أنظر إلى المكان الذي نذهب إليه، وهم ينظرون إليّ.",
+   "place": "الإسكندرية",
+   "place_hits": 6
   }
  ]
 }
