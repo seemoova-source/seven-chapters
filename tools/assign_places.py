@@ -78,6 +78,11 @@ def main():
     manual = {}
     if os.path.exists(man_path):
         manual = {k: v for k, v in json.load(open(man_path, encoding="utf-8")).items() if not k.startswith("_")}
+    # إشارة ضعيفة (أقل من ٣) في رواية ليها مكان متحدد من الأجواء تسيب المكان للأجواء
+    for gov in list(per):
+        per[gov] = [it for it in per[gov] if not (it["slug"] in manual and it.get("hits", 0) < 3)]
+        if not per[gov]:
+            del per[gov]
     titles = {n["slug"]: n["title"] for n in data["novels"]}
     mapped = {it["slug"] for g in per.values() for it in g}
     for slug, gov in manual.items():
