@@ -821,3 +821,11 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .bc-fig{margin:0;display:flex;justify-content:center}
 .bc-fig img{width:min(100%,420px);height:auto;display:block;border:1px solid rgba(201,164,76,.4);
   box-shadow:0 26px 60px rgba(0,0,0,.55);border-radius:2px}
+
+/* ---------- رموز الأنواع ---------- */
+.g-icon{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;
+  border:1px solid rgba(201,164,76,.4);border-radius:50%;color:var(--gold);
+  font-size:1.35rem;line-height:1;background:radial-gradient(circle at 50% 40%,rgba(201,164,76,.14),transparent 70%);
+  transition:transform .4s ease,border-color .3s ease,color .3s ease}
+.genre-card:hover .g-icon{transform:translateY(-2px) rotate(-4deg);border-color:var(--gold);color:var(--gold-hi)}
+@media (max-width:520px){.g-icon{width:46px;height:46px;font-size:1.15rem;margin-bottom:10px}}

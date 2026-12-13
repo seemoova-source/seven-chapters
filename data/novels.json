@@ -2168,6 +2168,73 @@
    ],
    "back": "covers/47-nahr-back.webp",
    "quote": "الدفتر هو الذي يُغيّرها، لأن من يكتب اسمه بيده لا يعود كما كان."
+  },
+  {
+   "slug": "17-bronze",
+   "title": "الوش التاني للبرونز",
+   "tagline": "تأليف حمدي خالد",
+   "genre": "تاريخية",
+   "cover": "covers/17-bronze-front.webp",
+   "dedication": [
+    "إلى من بقي أثر يديه ولم يبق اسمه.",
+    "وإلى من دلّنا على الجهة الأخرى."
+   ],
+   "added": "2026-12-13",
+   "order": 34,
+   "source": "sources/17-bronze.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الخاتمة",
+    "file": "data/texts/17-bronze/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الصدأ تحت اللوحة",
+     "subtitle": "",
+     "file": "data/texts/17-bronze/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "ثلاثة أسماء",
+     "subtitle": "",
+     "file": "data/texts/17-bronze/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "سجل المصهر",
+     "subtitle": "",
+     "file": "data/texts/17-bronze/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "امرأة من شارع الميناء",
+     "subtitle": "",
+     "file": "data/texts/17-bronze/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الحارس",
+     "subtitle": "",
+     "file": "data/texts/17-bronze/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ظهر الاسم",
+     "subtitle": "",
+     "file": "data/texts/17-bronze/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الممر المفتوح",
+     "subtitle": "",
+     "file": "data/texts/17-bronze/ch07.txt"
+    }
+   ],
+   "back": "covers/17-bronze-back.webp",
+   "quote": "وحين خرجا بقيت قرب الواجهة طفلة أخرى، تُحرّك رأسها قليلًا مع كل سطر كيلا يحجب الزجاج الضوء."
   }
  ]
 }

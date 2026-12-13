@@ -475,6 +475,21 @@ def page_novel(novel, prev_n, next_n, site):
 
 # ---------------------------------------------------------------- genres
 
+GENRE_ICONS = [
+    ("تشويق", "⌕"), ("غموض", "◑"), ("تحقق", "⌕"), ("فانتازيا", "✧"), ("سحرية", "✵"),
+    ("تاريخ", "⌛"), ("ديستوبيا", "◼"), ("مغامر", "⚓"), ("ساخر", "☺"), ("فني", "✎"),
+    ("نفسي", "◐"), ("إنساني", "❥"), ("عائل", "⌂"), ("درام", "◈"), ("واقعي", "▣"),
+    ("اجتماع", "✦"),
+]
+
+
+def genre_icon(g):
+    for key, glyph in GENRE_ICONS:
+        if key in (g or ""):
+            return glyph
+    return "✦"
+
+
 def page_genres(data):
     novels = data["novels"]
     from collections import Counter, defaultdict
@@ -489,10 +504,11 @@ def page_genres(data):
         titles = " · ".join(esc(n["title"]) for n in by[g][:3])
         more = " و%s" % ar_words(len(by[g]) - 3) if len(by[g]) > 3 else ""
         cards.append("""<a class="genre-card reveal" style="--i:%d" href="index.html?genre=%s">
+        <span class="g-icon" aria-hidden="true">%s</span>
         <span class="g-name">%s</span>
         <span class="g-count">%s</span>
         <span class="g-titles">%s%s</span>
-      </a>""" % (i, esc(g), esc(g), novel_count(len(by[g])), titles, more))
+      </a>""" % (i, esc(g), genre_icon(g), esc(g), novel_count(len(by[g])), titles, more))
     body = """  <header class="page-head">
     <p class="kicker">تصفح</p>
     <h1 class="page-title">الأنواع</h1>
