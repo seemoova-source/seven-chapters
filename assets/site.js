@@ -246,9 +246,44 @@
       saveT = setTimeout(function () {
         saveT = 0;
         var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-        if (y > 300) store.set(posKey, { y: y, at: Date.now() });
+        if (y > 300) store.set(posKey, { y: y, at: Date.now(),
+          h: document.documentElement.scrollHeight || 0,
+          t: (document.querySelector('h1') || {}).textContent || '' });
       }, 700);
     }, { passive: true });
+  }
+
+  /* ---------------- كمّل القراءة (الرئيسية) ---------------- */
+  var rh = document.getElementById('resume-home');
+  if (rh && !here) {
+    try {
+      var items = [], i, k, v;
+      for (i = 0; i < localStorage.length; i++) {
+        k = localStorage.key(i);
+        if (!k || k.indexOf('sc-pos-') !== 0) continue;
+        v = store.get(k, null);
+        if (!v || !v.y || v.y < 500) continue;
+        var pct = v.h > 0 ? Math.min(99, Math.round((v.y / v.h) * 100)) : 0;
+        if (pct >= 98) continue;
+        items.push({ slug: k.slice(7), at: v.at || 0, pct: pct, t: (v.t || '').trim() });
+      }
+      items.sort(function (a, b) { return b.at - a.at; });
+      items = items.slice(0, 3);
+      if (items.length) {
+        document.getElementById('resume-row').innerHTML = items.map(function (o) {
+          var d = o.pct ? String(o.pct).replace(/[0-9]/g, function (x) {
+            return '٠١٢٣٤٥٦٧٨٩'[+x];
+          }) + '٪' : 'متابعة';
+          return '<a class="mini rmini" href="n/' + o.slug + '.html">' +
+            '<img class="cover" src="covers/thumbs/' + o.slug + '-320.webp" alt="" ' +
+            'loading="lazy" decoding="async" width="320" height="480">' +
+            '<span>' + (o.t || o.slug) + '</span>' +
+            '<i class="rbar"><b style="width:' + Math.max(4, o.pct) + '%"></b></i>' +
+            '<em>' + d + '</em></a>';
+        }).join('');
+        rh.hidden = false;
+      }
+    } catch (e) {}
   }
 
   /* ---------------- مشاركة / PDF ---------------- */

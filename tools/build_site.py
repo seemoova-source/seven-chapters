@@ -305,6 +305,11 @@ def page_index(data):
     <div class="latest-row">%(latest)s</div>
   </section>
 
+  <section class="latest resume-home" id="resume-home" aria-labelledby="rh-h" hidden>
+    <h2 id="rh-h">كمّل القراءة</h2>
+    <div class="latest-row" id="resume-row"></div>
+  </section>
+
   <section class="most-read" id="most-read" aria-labelledby="mr-h" hidden>
     <h2 id="mr-h">الأكثر قراءة</h2>
     <ol class="mr-list" id="mr-list"></ol>

@@ -566,6 +566,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){.latest-row{gap:8px}.mini span{font-size:.7rem}}
 
+/* كمّل القراءة */
+.resume-home .latest-row{display:flex;justify-content:center;align-items:flex-start;gap:16px;max-width:460px}
+.resume-home .rmini{flex:0 0 96px}
+.rmini em{display:block;font-style:normal;font-size:.68rem;letter-spacing:.1em;color:var(--gold);margin-top:2px}
+.rbar{display:block;width:74%;height:3px;margin:7px auto 0;border-radius:2px;
+  background:rgba(201,164,76,.22);overflow:hidden}
+.rbar b{display:block;height:100%;background:var(--gold);border-radius:2px}
+
 /* الأكثر قراءة */
 .most-read{margin:0 0 clamp(24px,4vw,36px)}
 .mr-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:640px;margin-inline:auto;counter-reset:mr}
