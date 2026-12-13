@@ -191,6 +191,11 @@
     "slug": "24-dawr",
     "title": "من الدور السابع للأرضي",
     "hits": 1
+   },
+   {
+    "slug": "24-waqt",
+    "title": "وقت مستقطع",
+    "hits": 1
    }
   ],
   "أسوان": [
@@ -205,6 +210,11 @@
     "slug": "21-khetab",
     "title": "خطاب من غير بريد",
     "hits": 32
+   },
+   {
+    "slug": "24-waqt",
+    "title": "وقت مستقطع",
+    "hits": 1
    },
    {
     "slug": "23-kilo",
@@ -223,6 +233,11 @@
    {
     "slug": "20-shaft",
     "title": "شِفت يوم الخميس",
+    "hits": 1
+   },
+   {
+    "slug": "24-waqt",
+    "title": "وقت مستقطع",
     "hits": 1
    },
    {
@@ -278,6 +293,6 @@
   ]
  },
  "open": [],
- "novels_total": 37,
- "novels_placed": 37
+ "novels_total": 38,
+ "novels_placed": 38
 }
