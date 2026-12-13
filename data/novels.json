@@ -6239,6 +6239,78 @@
    ],
    "back": "covers/94-elsawel-back.webp",
    "quote": "الماء يصل إلى البستان في العاشرة مساءً، وهذا شيء لم يعرفه كامل إلا بعد موت أبيه."
+  },
+  {
+   "slug": "96-kota",
+   "title": "الكوتة",
+   "tagline": "ستة أفدنة، وشحنة واحدة، ورجل يملك الطريق",
+   "genre": "رواية دراما اقتصادية",
+   "cover": "covers/96-kota-front.webp",
+   "dedication": [
+    "إلى من يعرف موعد القطع من رائحة الورقة، لا من التقويم.",
+    "وإلى من يقف في الحقل قبل الفجر، ولا ينتظر أن يراه أحد.",
+    "وإلى الأرض التي تُترك سنة، لتعطي بعدها."
+   ],
+   "added": "2026-12-14",
+   "order": 92,
+   "source": "sources/96-kota.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/96-kota/lesson.txt"
+   },
+   "closing": {
+    "title": "الحقل الذي تُرك",
+    "file": "data/texts/96-kota/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "قبل الحرّ",
+     "subtitle": "",
+     "file": "data/texts/96-kota/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الرجل الذي يعرف موعد القطع",
+     "subtitle": "",
+     "file": "data/texts/96-kota/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "سعر البقدونس في السوق",
+     "subtitle": "",
+     "file": "data/texts/96-kota/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "أجرة الرجال",
+     "subtitle": "",
+     "file": "data/texts/96-kota/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "رحيل سيد",
+     "subtitle": "",
+     "file": "data/texts/96-kota/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "عربية التبريد",
+     "subtitle": "",
+     "file": "data/texts/96-kota/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما نبت في مكانه",
+     "subtitle": "",
+     "file": "data/texts/96-kota/ch07.txt"
+    }
+   ],
+   "back": "covers/96-kota-back.webp",
+   "quote": "قبل ذلك بأسبوع، كنت قد جلست مع أبي في غرفته، وكان قد سمع صوت الباب، وقال: كم قفصًا في الأسبوع؟"
   }
  ]
 }
