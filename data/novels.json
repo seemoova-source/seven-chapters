@@ -5190,6 +5190,80 @@
    ],
    "back": "covers/81-sada-back.webp",
    "quote": "ثم دخل، وأشعل الضوء، وكان في الورشة صدأ في كل مكان، وكان الصدأ يشبه شيئًا حيًّا نائمًا."
+  },
+  {
+   "slug": "74-qafaz",
+   "title": "قفاز ليدين",
+   "tagline": "ما تعجز عنه اليد تكتبه الغرزة",
+   "genre": "رواية مسرحية",
+   "cover": "covers/74-qafaz-front.webp",
+   "dedication": [
+    "إلى كل يدٍ تعلّمت أن تعمل وهي ترتجف،",
+    "وإلى كل من أخفى عيبًا في يده وهو يظن أنه يحمي به أحدًا،",
+    "وإلى من وقفوا في الضوء مرة واحدة، ثم صمتوا ثلاثين سنة."
+   ],
+   "added": "2026-12-14",
+   "order": 78,
+   "source": "sources/74-qafaz.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/74-qafaz/lesson.txt"
+   },
+   "closing": {
+    "title": "بعد أن ينطفئ الضوء",
+    "file": "data/texts/74-qafaz/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "غرزة تنحرف عن الطريق",
+     "subtitle": "",
+     "file": "data/texts/74-qafaz/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "ما يعرفه القماش",
+     "subtitle": "",
+     "file": "data/texts/74-qafaz/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "نموذج أول",
+     "subtitle": "",
+     "file": "data/texts/74-qafaz/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "ليل أطول من الخيط",
+     "subtitle": "",
+     "file": "data/texts/74-qafaz/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "حين يصمت الآباء",
+     "subtitle": "",
+     "file": "data/texts/74-qafaz/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "البروفة",
+     "subtitle": "",
+     "file": "data/texts/74-qafaz/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "تصفيق متأخر",
+     "subtitle": "",
+     "file": "data/texts/74-qafaz/ch07.txt"
+    }
+   ],
+   "back": "covers/74-qafaz-back.webp",
+   "quote": "نظر إلى القفاز على المنضدة، وقال: «لم أعرف مقاسها. عرفت مقاس ما كانت تخفيه».",
+   "place": "القاهرة",
+   "place_hits": 12
   }
  ]
 }

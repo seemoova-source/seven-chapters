@@ -7,6 +7,11 @@
     "hits": 17
    },
    {
+    "slug": "74-qafaz",
+    "title": "قفاز ليدين",
+    "hits": 12
+   },
+   {
     "slug": "51-mafsalat",
     "title": "مصلحة المفقودات",
     "hits": 11
@@ -270,6 +275,11 @@
    {
     "slug": "43-taram",
     "title": "آخر راكب في الترام",
+    "hits": 5
+   },
+   {
+    "slug": "74-qafaz",
+    "title": "قفاز ليدين",
     "hits": 5
    },
    {
@@ -559,6 +569,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 77,
- "novels_placed": 71
+ "novels_total": 78,
+ "novels_placed": 72
 }
