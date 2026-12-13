@@ -2366,7 +2366,7 @@
    "place": "الإسكندرية",
    "place_hits": 3,
    "closing": {
-    "title": "الخاتمة",
+    "title": "آخر غسلة",
     "file": "data/texts/37-hedoom/closing.txt"
    }
   },
@@ -2572,7 +2572,7 @@
    ],
    "quote": "الحيّ الذي يتبادل بيوته لا يفقد بيوته، لأنه يتعلّم أن البيت أكبر من صاحبه، وأن صاحبه ليس إلا أول من يستخدمه.",
    "closing": {
-    "title": "الخاتمة",
+    "title": "الفجر الثاني",
     "file": "data/texts/38-bayt-yom/closing.txt"
    }
   },
@@ -2874,7 +2874,7 @@
     "file": "data/texts/49-mokalma/lesson.txt"
    },
    "closing": {
-    "title": "الخاتمة",
+    "title": "آخر شريط",
     "file": "data/texts/49-mokalma/closing.txt"
    },
    "chapters": [
