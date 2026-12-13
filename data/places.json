@@ -378,6 +378,11 @@
     "hits": 32
    },
    {
+    "slug": "76-shehada",
+    "title": "شهادة ثانية",
+    "hits": 2
+   },
+   {
     "slug": "72-aqfas",
     "title": "من يفتح الأقفاص",
     "hits": 2
@@ -508,6 +513,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 70,
- "novels_placed": 64
+ "novels_total": 71,
+ "novels_placed": 65
 }

@@ -4710,6 +4710,74 @@
    ],
    "back": "covers/69-meftah-back.webp",
    "quote": "وكتبت: «الآلة صالحة. والشق مغلق. والأوتار الثلاثة جديدة. والمفاتيح تحتاج تنظيمًا في الصيف»."
+  },
+  {
+   "slug": "76-shehada",
+   "title": "شهادة ثانية",
+   "tagline": "كاتب محاضر، وقاعة صغيرة، وجملة لم تُكتب",
+   "genre": "رواية قضائية",
+   "cover": "covers/76-shehada-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 71,
+   "source": "sources/76-shehada.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/76-shehada/lesson.txt"
+   },
+   "closing": {
+    "title": "الحدود التي لا تُقاس",
+    "file": "data/texts/76-shehada/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "اكتب",
+     "subtitle": "",
+     "file": "data/texts/76-shehada/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الرجل الذي كان يزرع",
+     "subtitle": "",
+     "file": "data/texts/76-shehada/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "محضر موقّع",
+     "subtitle": "",
+     "file": "data/texts/76-shehada/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "إفادة بخط اليد",
+     "subtitle": "",
+     "file": "data/texts/76-shehada/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "شاهد من داخل المحكمة",
+     "subtitle": "",
+     "file": "data/texts/76-shehada/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الخط الذي في العقد",
+     "subtitle": "",
+     "file": "data/texts/76-shehada/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "أرشيف الدور الأرضي",
+     "subtitle": "",
+     "file": "data/texts/76-shehada/ch07.txt"
+    }
+   ],
+   "back": "covers/76-shehada-back.webp",
+   "quote": "قال لي أحد الزملاء مرة، وهو يمزح وليس يمزح: أنت لا تكتب المحضر، أنت تكتب عنوانه."
   }
  ]
 }
