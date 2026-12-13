@@ -366,9 +366,10 @@ def page_novel(novel, prev_n, next_n, site):
         sub_html = '<p class="sub">%s</p>' % esc(sub) if sub else ""
         secs.append(
             '<section class="chap reveal" style="--i:0" id="ch%d" data-chapter="%d">\n'
-            '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em></div>\n%s\n'
+            '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em>'
+            '<button class="say" type="button" data-say="ch%d" aria-label="اسمع الفصل بصوت">♪ اسمع الفصل</button></div>\n%s\n'
             '<nav class="chapnav">%s</nav>\n</section>'
-            % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, ps, "".join(nav)))
+            % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, ps, "".join(nav)))
     secs = "\n\n".join(secs)
 
     if novel.get("lesson"):

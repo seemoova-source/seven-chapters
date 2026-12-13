@@ -294,6 +294,48 @@
     window.addEventListener('resize', upd);
   }
 
+  /* ---------------- اسمع الفصل ---------------- */
+  var sayBtns = [].slice.call(document.querySelectorAll('[data-say]'));
+  if (sayBtns.length) {
+    var synth = window.speechSynthesis || null;
+    var activeSay = null;
+    function stopSay() {
+      try { if (synth) synth.cancel(); } catch (e) {}
+      if (activeSay) {
+        activeSay.classList.remove('on');
+        activeSay.textContent = '♪ اسمع الفصل';
+        activeSay = null;
+      }
+    }
+    sayBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (activeSay === btn) { stopSay(); return; }
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+          toast('المتصفح ده مش بيدعم القراءة الصوتية');
+          return;
+        }
+        var sec = document.getElementById(btn.getAttribute('data-say'));
+        if (!sec) return;
+        var ps = [].slice.call(sec.querySelectorAll('p'));
+        var txt = ps.map(function (p) { return p.textContent; }).join(' ').replace(/\s+/g, ' ').trim();
+        if (!txt) return;
+        stopSay();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'ar-EG';
+        u.rate = 0.95;
+        var v = (synth.getVoices() || []).filter(function (x) { return /^ar/i.test(x.lang); })[0];
+        if (v) u.voice = v;
+        u.onend = stopSay;
+        u.onerror = stopSay;
+        activeSay = btn;
+        btn.classList.add('on');
+        btn.textContent = '■ إيقاف';
+        try { synth.speak(u); } catch (e) { stopSay(); }
+      });
+    });
+    window.addEventListener('pagehide', stopSay);
+  }
+
   /* ---------------- تحدي الفصول ---------------- */
   var chBox = document.getElementById('challenge');
   if (chBox) {
