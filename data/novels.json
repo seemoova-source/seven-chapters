@@ -5477,11 +5477,7 @@
    "tagline": "ما يتبقى من الأرض حين يشحّ الماء",
    "genre": "رواية ريفية",
    "cover": "covers/85-hessa-front.webp",
-   "dedication": [
-    "إلى كل يدٍ تعلّمت أن تعمل وهي ترتجف،",
-    "وإلى كل من أخفى عيبًا في يده وهو يظن أنه يحمي به أحدًا،",
-    "وإلى من وقفوا في الضوء مرة واحدة، ثم صمتوا ثلاثين سنة."
-   ],
+   "dedication": [],
    "added": "2026-12-14",
    "order": 82,
    "source": "sources/85-hessa.docx",
@@ -5493,7 +5489,7 @@
     "file": "data/texts/85-hessa/lesson.txt"
    },
    "closing": {
-    "title": "بعد أن ينطفئ الضوء",
+    "title": "طين ينتظر ماءً",
     "file": "data/texts/85-hessa/closing.txt"
    },
    "chapters": [
