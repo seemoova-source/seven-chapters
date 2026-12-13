@@ -6167,6 +6167,78 @@
    "quote": "قلت له في أول جمعة بعد أن دفنّا أبي: يا عم حلمي، اللافتة نظيفة.",
    "place": "القاهرة",
    "place_hits": 3
+  },
+  {
+   "slug": "94-elsawel",
+   "title": "الوصل",
+   "tagline": "بستان ليمون على حد المدينة، وشريكان، وماء ليس لهما",
+   "genre": "رواية دراما زراعية",
+   "cover": "covers/94-elsawel-front.webp",
+   "dedication": [
+    "إلى كل من سقى أرضًا بماء ليس له، ثم دفع ثمنه بعد سنين.",
+    "وإلى من وقف في آخر الشارع عند أرض ورثها، ولم يعرف من أين يبدأ.",
+    "وإلى الشجر الذي لا يعرف اسم صاحب الأرض، ويعرف فقط من جاء بالماء."
+   ],
+   "added": "2026-12-14",
+   "order": 91,
+   "source": "sources/94-elsawel.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/94-elsawel/lesson.txt"
+   },
+   "closing": {
+    "title": "الضغط في الليل",
+    "file": "data/texts/94-elsawel/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "ستة قراريط في آخر الشارع",
+     "subtitle": "",
+     "file": "data/texts/94-elsawel/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "العداد الذي في اسم رجل آخر",
+     "subtitle": "",
+     "file": "data/texts/94-elsawel/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ليمون في آب",
+     "subtitle": "",
+     "file": "data/texts/94-elsawel/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الرجل الذي جاء يقيس",
+     "subtitle": "",
+     "file": "data/texts/94-elsawel/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "نصيب نعيمة",
+     "subtitle": "",
+     "file": "data/texts/94-elsawel/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الشهر الذي بلا ماء",
+     "subtitle": "",
+     "file": "data/texts/94-elsawel/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما بقي من الشجر",
+     "subtitle": "",
+     "file": "data/texts/94-elsawel/ch07.txt"
+    }
+   ],
+   "back": "covers/94-elsawel-back.webp",
+   "quote": "الماء يصل إلى البستان في العاشرة مساءً، وهذا شيء لم يعرفه كامل إلا بعد موت أبيه."
   }
  ]
 }

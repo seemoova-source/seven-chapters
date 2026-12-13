@@ -62,6 +62,11 @@
     "hits": 2
    },
    {
+    "slug": "94-elsawel",
+    "title": "الوصل",
+    "hits": 2
+   },
+   {
     "slug": "28-rasm",
     "title": "حصة رسم",
     "hits": 2
@@ -328,6 +333,11 @@
     "hits": 3
    },
    {
+    "slug": "94-elsawel",
+    "title": "الوصل",
+    "hits": 1
+   },
+   {
     "slug": "21-khetab",
     "title": "خطاب من غير بريد",
     "hits": 1
@@ -575,6 +585,19 @@
     "hits": 2
    }
   ],
+  "البحيرة": [
+   {
+    "slug": "94-elsawel",
+    "title": "الوصل",
+    "hits": 1
+   },
+   {
+    "slug": "61-hesab",
+    "title": "حِساب الميّة",
+    "hits": 0,
+    "by": "أجواء"
+   }
+  ],
   "المنوفية": [
    {
     "slug": "12-maqad",
@@ -603,14 +626,6 @@
    {
     "slug": "60-melh",
     "title": "ملح وضوء",
-    "hits": 0,
-    "by": "أجواء"
-   }
-  ],
-  "البحيرة": [
-   {
-    "slug": "61-hesab",
-    "title": "حِساب الميّة",
     "hits": 0,
     "by": "أجواء"
    }
@@ -666,6 +681,6 @@
    "title": "العقبة"
   }
  ],
- "novels_total": 90,
- "novels_placed": 82
+ "novels_total": 91,
+ "novels_placed": 83
 }
