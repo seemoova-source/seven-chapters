@@ -1,7 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رواية الـ٧ فصول</title><link rel="preconnect" href="https://fonts.googleapis.com">
-<style>@font-face{font-family:'Noto Naskh Arabic';src:local('Noto Naskh Arabic');}
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>رواية الـ٧ فصول</title>
+<style>
 *{box-sizing:border-box}html,body{margin:0;background:#0b0b0c;color:#f2e7c4;font-family:'Noto Naskh Arabic',serif}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1040px;margin:0 auto;padding:34px 20px 70px}
@@ -13,8 +12,6 @@ h1{font-size:38px;margin:0;color:#f0d47c;letter-spacing:1px}
 input{flex:1 1 240px;padding:12px 14px;border-radius:10px;border:1px solid #4a3d16;background:#121214;color:#f2e7c4;font:inherit;font-size:16px}
 input:focus{outline:2px solid #c9a227}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,215px));gap:22px;justify-content:center}
-@media(max-width:860px){.grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
 .card{background:#101012;border:1px solid #2a2410;border-radius:14px;overflow:hidden;transition:.2s;display:block}
 .card:hover{transform:translateY(-3px);border-color:#c9a227}
 .card img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover}
@@ -31,10 +28,9 @@ input:focus{outline:2px solid #c9a227}
 .author{color:#c9a227;font-weight:700}
 .panel{background:#101012;border:1px solid #2a2410;border-radius:14px;padding:20px 22px;margin:0 0 26px}
 .panel h3{margin:0 0 12px;color:#c9a227;font-size:16px}
-.toc{list-style:none;margin:0;padding:0;line-height:2.2}
+.toc{list-style:none;margin:0;padding:0;line-height:2.2;counter-reset:toc}
 .toc li{display:flex;gap:10px}
 .toc li::before{content:counter(toc) '.';counter-increment:toc;color:#c9a227;min-width:22px}
-.toc{counter-reset:toc}
 .chap{background:#101012;border:1px solid #2a2410;border-radius:14px;padding:26px 24px 30px;margin:0 0 28px}
 .chap .h{text-align:center;margin-bottom:22px}
 .chap .h span{display:block;color:#9a8752;font-size:12px;letter-spacing:3px}
@@ -45,9 +41,9 @@ input:focus{outline:2px solid #c9a227}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
 .nav a{border:1px solid #4a3d16;border-radius:10px;padding:10px 14px;color:#e9d9a6}
 .foot{margin-top:34px;border-top:1px solid #2a2410;padding-top:16px;color:#9a8752;font-size:13px}
-</style></head>
-<body><div class="wrap"><div class="top"><h1>رواية الـ٧ فصول</h1><div class="count">رواية واحدة</div></div>
+</style></head><body><div class="wrap"><div class="top"><h1>رواية الـ٧ فصول</h1><div class="count">روايتان</div></div>
 <p class="intro">روايات جديدة، كل واحدة سبعة فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.</p>
 <div class="tools"><input id="q" placeholder="ابحث باسم الرواية…" aria-label="ابحث"></div>
-<div class="grid" id="g"><a class="card" href="n/01-sawt.html"><img src="covers/01-sawt-front.png" alt="غلاف صوت واحد معترض"><div class="b"><h3>صوت واحد معترض</h3><span>سبعة فصول</span></div></a></div>
-<script>const q=document.getElementById('q');q.addEventListener('input',()=>{const t=q.value.trim();document.querySelectorAll('#g .card').forEach(c=>{c.style.display=c.querySelector('h3').textContent.includes(t)?'':'none';});});</script><div class="foot">رواية الـ٧ فصول — تأليف حمدي خالد</div></div></body></html>
+<div class="grid" id="g"><a class="card" href="n/02-tabaq.html"><img src="covers/02-tabaq-front.png" alt="غلاف آخر طبق قبل الفجر" loading="lazy"><div class="b"><h3>آخر طبق قبل الفجر</h3><span>سبعة فصول</span></div></a><a class="card" href="n/01-sawt.html"><img src="covers/01-sawt-front.png" alt="غلاف صوت واحد معترض" loading="lazy"><div class="b"><h3>صوت واحد معترض</h3><span>سبعة فصول</span></div></a></div>
+<script>const q=document.getElementById('q');q.addEventListener('input',()=>{const t=q.value.trim();document.querySelectorAll('#g .card').forEach(c=>{c.style.display=c.querySelector('h3').textContent.includes(t)?'':'none';});});</script>
+<div class="foot">رواية الـ٧ فصول — تأليف حمدي خالد</div></div></body></html>
