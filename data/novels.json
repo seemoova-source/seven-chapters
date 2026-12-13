@@ -6021,6 +6021,78 @@
    ],
    "back": "covers/91-sarir-back.webp",
    "quote": "قالها لنفسه، ثم جرّبه مرة أخرى، ثم نظر في الممر، فلم يجد أحدًا."
+  },
+  {
+   "slug": "90-aqaba",
+   "title": "العقبة",
+   "tagline": "ما يدفعه الجبل حين يُشقّ فيه طريق",
+   "genre": "رواية دراما جبلية",
+   "cover": "covers/90-aqaba-front.webp",
+   "dedication": [
+    "إلى من يعرف الماء من لون الحجر، لا من الخريطة،",
+    "وإلى من مشى في درب لم يعد موجودًا، ولم يقل إنه كان له،",
+    "وإلى القرية التي دفعت ثمن الطريق قبل أن يمشي عليه أحد."
+   ],
+   "added": "2026-12-14",
+   "order": 89,
+   "source": "sources/90-aqaba.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/90-aqaba/lesson.txt"
+   },
+   "closing": {
+    "title": "ما بقي على الحافة",
+    "file": "data/texts/90-aqaba/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "التفجير الأول",
+     "subtitle": "",
+     "file": "data/texts/90-aqaba/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "رجل بعقد",
+     "subtitle": "",
+     "file": "data/texts/90-aqaba/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "عرق الماء",
+     "subtitle": "",
+     "file": "data/texts/90-aqaba/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ما فعله في الطريق الأول",
+     "subtitle": "",
+     "file": "data/texts/90-aqaba/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "علامة إلى الشرق",
+     "subtitle": "",
+     "file": "data/texts/90-aqaba/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "أول مطر",
+     "subtitle": "",
+     "file": "data/texts/90-aqaba/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "المجلس",
+     "subtitle": "",
+     "file": "data/texts/90-aqaba/ch07.txt"
+    }
+   ],
+   "back": "covers/90-aqaba-back.webp",
+   "quote": "وتفرّقت العنزة الأولى، ثم الثانية، ثم تحرّك القطيع كله، فجريت الكلاب، وصاح داوود، ووقف في مكانه يرفع عصاه بلا سبب."
   }
  ]
 }

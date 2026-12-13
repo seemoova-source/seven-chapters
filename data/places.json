@@ -655,8 +655,12 @@
   {
    "slug": "88-jalsa",
    "title": "جلسةٌ بعد الغداء"
+  },
+  {
+   "slug": "90-aqaba",
+   "title": "العقبة"
   }
  ],
- "novels_total": 88,
+ "novels_total": 89,
  "novels_placed": 81
 }
