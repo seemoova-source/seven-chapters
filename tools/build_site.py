@@ -373,6 +373,13 @@ def page_novel(novel, prev_n, next_n, site):
                  '<div class="h"><span>وبعد الفصول</span><h2>%s</h2><em>%s</em></div>\n%s\n</section>'
                  % (esc(novel["lesson"]["title"]), ORNAMENT, lps))
 
+    back = novel.get("back") or ""
+    if back and os.path.exists(os.path.join(ROOT, back)):
+        secs += ('\n\n<section class="back-cover reveal" id="back">\n'
+                 '<div class="h"><span>من الغلاف</span><h2>ظهر الغلاف</h2><em>%s</em></div>\n'
+                 '<figure class="bc-fig"><img src="../%s" alt="ظهر غلاف رواية %s" width="900" height="1350" '
+                 'loading="lazy" decoding="async"></figure>\n</section>' % (ORNAMENT, back, esc(novel["title"])))
+
     pager = ['<a class="mid" href="../index.html"><span>كل</span><b>الروايات</b></a>']
     if prev_n:
         pager.insert(0, '<a href="%s.html"><span>الرواية السابقة</span><b>%s</b></a>'

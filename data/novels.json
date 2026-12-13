@@ -1881,6 +1881,146 @@
     }
    ],
    "quote": "في الدقيقة الواحدة أكثر من صورة، وكل صورة صحيحة، ولا واحدة منها كاملة."
+  },
+  {
+   "slug": "45-e3zar",
+   "title": "إدارة الأعذار",
+   "tagline": "في السابعة والنصف صباحًا، وقف سامي عبد اللطيف أمام شباك سبعة، ووضع أمامه ثلاثة أقلام،…",
+   "genre": "ساخرة",
+   "cover": "covers/45-e3zar-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 30,
+   "source": "sources/45-e3zar.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/45-e3zar/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "نموذج رقم واحد: اعتذار عن التأخير",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "أفضل موظف في المصلحة",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "اعتذار مسبق",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "لجنة دراسة الاعتذارات",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "المدير الذي لا يعتذر",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "اعتذار رسمي باسم المصلحة",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "الرجل الذي طلب اعتذارًا لنفسه",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "ما كتبه في الدفتر الأخير",
+     "subtitle": "",
+     "file": "data/texts/45-e3zar/ch08.txt"
+    }
+   ],
+   "back": "covers/45-e3zar-back.webp",
+   "quote": "كل نظام بيروقراطي يبدأ بحاجة حقيقية، وينتهي بأوراق تُثبت الحاجة بدلًا من أن تُقضيها."
+  },
+  {
+   "slug": "22-jazeera",
+   "title": "جزيرة على الورق",
+   "tagline": "حين تصير الخريطة أرضًا",
+   "genre": "فانتازيا",
+   "cover": "covers/22-jazeera-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 31,
+   "source": "sources/22-jazeera.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/22-jazeera/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الجزيرة التي لا تشبه خريطتها",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "بيت أم سليم",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الخريطة الرسمية",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الشارع الذي على الورق فقط",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "البئر التي في مكانين",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ميزان المساحة",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الفراغ في وسط الخريطة",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "العبّارة التي عادت",
+     "subtitle": "",
+     "file": "data/texts/22-jazeera/ch08.txt"
+    }
+   ],
+   "back": "covers/22-jazeera-back.webp",
+   "quote": "وقد أزالته الإدارة لأن الورق في المدينة يريد أن يملأ كل شيء، ولأن الفراغ يبدو عيبًا، وهو في الحقيقة أمانة."
   }
  ]
 }

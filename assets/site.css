@@ -815,3 +815,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 @keyframes introUp{to{opacity:1;transform:none}}
 @keyframes introRule{to{width:min(62vw,320px)}}
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}}
+
+/* ---------- ظهر الغلاف ---------- */
+.back-cover{margin-top:clamp(38px,6vw,72px)}
+.bc-fig{margin:0;display:flex;justify-content:center}
+.bc-fig img{width:min(100%,420px);height:auto;display:block;border:1px solid rgba(201,164,76,.4);
+  box-shadow:0 26px 60px rgba(0,0,0,.55);border-radius:2px}
