@@ -4848,6 +4848,76 @@
    "quote": "وأنا في السبعين، وأنا عرفت أن الأشياء ليست لمن أرسلها، ولا لمن كتبها. هي لمن فتحها.",
    "place": "الدقهلية",
    "place_hits": 10
+  },
+  {
+   "slug": "75-moallema",
+   "title": "المعلّمة التي لا يعرفها أحد",
+   "tagline": "باحث يجمع ثلاثين شهادة عن امرأة واحدة",
+   "genre": "رواية سيرة متخيلة",
+   "cover": "covers/75-moallema-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 73,
+   "source": "sources/75-moallema.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/75-moallema/lesson.txt"
+   },
+   "closing": {
+    "title": "الاسم في السجل",
+    "file": "data/texts/75-moallema/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "طلب من المدرسة",
+     "subtitle": "",
+     "file": "data/texts/75-moallema/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الشهادة الأولى: الرجل الذي كان في الصف الأخير",
+     "subtitle": "",
+     "file": "data/texts/75-moallema/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الشهادة الثانية: امرأة لا تتذكر اسمها",
+     "subtitle": "",
+     "file": "data/texts/75-moallema/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الشهادة الثالثة: من يقول إنها لم تكن هنا",
+     "subtitle": "",
+     "file": "data/texts/75-moallema/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الصور التي لا تُظهر الوجه",
+     "subtitle": "",
+     "file": "data/texts/75-moallema/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ما كتبته أنا عنها",
+     "subtitle": "",
+     "file": "data/texts/75-moallema/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "السيرة التي لم تُطلب",
+     "subtitle": "",
+     "file": "data/texts/75-moallema/ch07.txt"
+    }
+   ],
+   "back": "covers/75-moallema-back.webp",
+   "quote": "وكانت السيرة تقول: «الأستاذة نعيمة عبد الحميد، أول معلّمة في المدرسة، عملت من ١٩٥٩ إلى ١٩٧٧، وكانت قدوة، وأحبها أولادها».",
+   "place": "أسيوط",
+   "place_hits": 13
   }
  ]
 }

@@ -52,6 +52,11 @@
     "hits": 2
    },
    {
+    "slug": "75-moallema",
+    "title": "المعلّمة التي لا يعرفها أحد",
+    "hits": 1
+   },
+   {
     "slug": "21-khetab",
     "title": "خطاب من غير بريد",
     "hits": 1
@@ -456,6 +461,13 @@
     "hits": 4
    }
   ],
+  "أسيوط": [
+   {
+    "slug": "75-moallema",
+    "title": "المعلّمة التي لا يعرفها أحد",
+    "hits": 13
+   }
+  ],
   "المنوفية": [
    {
     "slug": "12-maqad",
@@ -523,6 +535,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 72,
- "novels_placed": 66
+ "novels_total": 73,
+ "novels_placed": 67
 }
