@@ -170,6 +170,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "67-qaaet",
+    "title": "قاعة الانتظار",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "44-leqaa",
     "title": "لقاء قابل للتعديل",
     "hits": 0,
@@ -496,6 +502,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 68,
- "novels_placed": 62
+ "novels_total": 69,
+ "novels_placed": 63
 }

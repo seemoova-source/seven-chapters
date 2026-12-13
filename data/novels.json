@@ -4574,6 +4574,74 @@
    "quote": "وأنا لا أسمّي الأقفال أمام أحد، لأن الناس تضحك، ولأنني لا أُريد أن يعرف أحد أنني سمّيتُها.",
    "place": "الإسكندرية",
    "place_hits": 3
+  },
+  {
+   "slug": "67-qaaet",
+   "title": "قاعة الانتظار",
+   "tagline": "محامية في أول قضية، ورصيف يحاكم مدينة",
+   "genre": "رواية دراما قضائية",
+   "cover": "covers/67-qaaet-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 69,
+   "source": "sources/67-qaaet.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/67-qaaet/lesson.txt"
+   },
+   "closing": {
+    "title": "الحكم",
+    "file": "data/texts/67-qaaet/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "أول قضية",
+     "subtitle": "",
+     "file": "data/texts/67-qaaet/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الرصيف رقم سبعة",
+     "subtitle": "",
+     "file": "data/texts/67-qaaet/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "شاهد لم يحضر",
+     "subtitle": "",
+     "file": "data/texts/67-qaaet/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "محضر مكتوب بيد واحدة",
+     "subtitle": "",
+     "file": "data/texts/67-qaaet/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "أصل المحضر",
+     "subtitle": "",
+     "file": "data/texts/67-qaaet/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "من دفع الثمن",
+     "subtitle": "",
+     "file": "data/texts/67-qaaet/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "حيث ينتهي الرصيف",
+     "subtitle": "",
+     "file": "data/texts/67-qaaet/ch07.txt"
+    }
+   ],
+   "back": "covers/67-qaaet-back.webp",
+   "quote": "وكان في الورقة اسم، وكان: «حسن عبد العال، بائع مأكولات، متهم بإتلاف مال عام، وبمقاومة موظف عام أثناء تأدية عمله»."
   }
  ]
 }
