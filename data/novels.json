@@ -2021,6 +2021,76 @@
    ],
    "back": "covers/22-jazeera-back.webp",
    "quote": "وقد أزالته الإدارة لأن الورق في المدينة يريد أن يملأ كل شيء، ولأن الفراغ يبدو عيبًا، وهو في الحقيقة أمانة."
+  },
+  {
+   "slug": "46-raseed",
+   "title": "رصيد الغلط",
+   "tagline": "اسمي نادية عبد الحميد، وأنا مدرّسة لغة عربية في مدرسة الحرية الإعدادية، ولي عشر غلطات في السنة.",
+   "genre": "ديستوبيا",
+   "cover": "covers/46-raseed-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 32,
+   "source": "sources/46-raseed.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/46-raseed/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "عشر غلطات في السنة",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "سجل الأخطاء",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "التلميذ الذي لا يُخطئ",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "صفر",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "الرصيد المُستعار",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "لجنة المراجعة",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "من يكتب الاسم بجانب الرقم",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "قراءة الأسماء",
+     "subtitle": "",
+     "file": "data/texts/46-raseed/ch08.txt"
+    }
+   ],
+   "back": "covers/46-raseed-back.webp",
+   "quote": "وحين يصير الخير مكلفًا، لا يصير الناس أشرارًا، بل يصيرون مدينين."
   }
  ]
 }
