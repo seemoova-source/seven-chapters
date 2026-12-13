@@ -3064,6 +3064,144 @@
    ],
    "back": "covers/42-ard-sada-back.webp",
    "quote": "من يتكلم وحده يملك الصدى، ومن يتكلمون معًا لا يملكه أحد."
+  },
+  {
+   "slug": "43-taram",
+   "title": "آخر راكب في الترام",
+   "tagline": "إسكندرية، وخطٌّ يقسم المدينة نصفين",
+   "genre": "تاريخية",
+   "cover": "covers/43-taram-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 47,
+   "source": "sources/43-taram.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/43-taram/lesson.txt"
+   },
+   "closing": {
+    "title": "باب في الحيط",
+    "file": "data/texts/43-taram/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "تذكرة من ورق كرتون",
+     "subtitle": "",
+     "file": "data/texts/43-taram/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الحيطان التي قسمت السوق",
+     "subtitle": "",
+     "file": "data/texts/43-taram/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ثلاث تذاكر للشيّال",
+     "subtitle": "",
+     "file": "data/texts/43-taram/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "المفتش الذي لا يبتسم",
+     "subtitle": "",
+     "file": "data/texts/43-taram/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "وقفة في أول الخط",
+     "subtitle": "",
+     "file": "data/texts/43-taram/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "حساب الشركة",
+     "subtitle": "",
+     "file": "data/texts/43-taram/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الرحلة الأخيرة",
+     "subtitle": "",
+     "file": "data/texts/43-taram/ch07.txt"
+    }
+   ],
+   "back": "covers/43-taram-back.webp",
+   "quote": "الحيط لا يمنع أحدًا من المرور، إنه فقط يجعل المرور بتذكرة.",
+   "place": "الإسكندرية",
+   "place_hits": 5
+  },
+  {
+   "slug": "50-balagh",
+   "title": "بلاغ بالرجوع",
+   "tagline": "أربعة بلاغات غياب، ورجل واحد يفتحها ويُغلقها",
+   "genre": "بوليسية",
+   "cover": "covers/50-balagh-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 48,
+   "source": "sources/50-balagh.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/50-balagh/lesson.txt"
+   },
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/50-balagh/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "ثلاثة بلاغات وثلاثة رجوع",
+     "subtitle": "",
+     "file": "data/texts/50-balagh/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "غرفة المحاضر",
+     "subtitle": "",
+     "file": "data/texts/50-balagh/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "امرأة اسمها في ثلاث محاضر",
+     "subtitle": "",
+     "file": "data/texts/50-balagh/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الرجل الذي يبتسم في القسم",
+     "subtitle": "",
+     "file": "data/texts/50-balagh/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الرجوع الذي لم يحدث",
+     "subtitle": "",
+     "file": "data/texts/50-balagh/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الورقة التي تُثبت الغياب",
+     "subtitle": "",
+     "file": "data/texts/50-balagh/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "بلاغ بلا رجوع",
+     "subtitle": "",
+     "file": "data/texts/50-balagh/ch07.txt"
+    }
+   ],
+   "back": "covers/50-balagh-back.webp",
+   "quote": "الورقة التي تُغلق بلا شاهد تُغلق واقعة لا ملفًا."
   }
  ]
 }

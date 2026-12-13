@@ -79,6 +79,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "50-balagh",
+    "title": "بلاغ بالرجوع",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "38-bayt-yom",
     "title": "بيت اليوم الواحد",
     "hits": 0,
@@ -160,6 +166,11 @@
     "slug": "49-mokalma",
     "title": "المكالمة اللي اتسجلت ساكتة",
     "hits": 8
+   },
+   {
+    "slug": "43-taram",
+    "title": "آخر راكب في الترام",
+    "hits": 5
    },
    {
     "slug": "14-athr",
@@ -337,6 +348,6 @@
    "title": "أرض بلا صدى"
   }
  ],
- "novels_total": 46,
- "novels_placed": 44
+ "novels_total": 48,
+ "novels_placed": 46
 }
