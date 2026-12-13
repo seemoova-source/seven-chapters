@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
 <title>محدش يصفّق — رواية الـ٧ فصول</title>
 <meta name="description" content="تأليف حمدي خالد">
 <meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="book">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="رواية الـ٧ فصول">
-<meta property="og:title" content="محدش يصفّق">
+<meta property="og:title" content="محدش يصفّق — رواية الـ٧ فصول">
 <meta property="og:description" content="تأليف حمدي خالد">
-<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/05-tasfeeq-front.webp">
+<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/05-tasfeeq-front.png">
+<meta property="og:image:alt" content="غلاف رواية">
+<link rel="canonical" href="https://seemoova-source.github.io/seven-chapters/n/05-tasfeeq.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preload" href="../assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="book">
+<meta property="book:author" content="حمدي خالد">
 </head>
-<body>
+<body class="novel-page">
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="../index.html">رواية الـ٧ فصول</a>
-  <a class="toc-btn" href="#toc">الفهرس</a>
+  <nav class="nav"><a href="../index.html">الرئيسية</a><a href="../genres.html">الأنواع</a><a href="../index.html#most-read">الأكثر قراءة</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة</a></nav>
+  <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>
 <main class="wrap">
   <article class="hero">
@@ -34,9 +40,32 @@
       <h1 class="n-title">محدش يصفّق</h1>
       <p class="ded">إلى كل من كتب رأيه ولم يجد من يقرأه.<br>وإلى من صفق وهو يعرف أن التصفيق لا يكفي.</p>
       <p class="by">تأليف حمدي خالد</p>
-      <div class="chips"><span class="chip">رواية ساخرة</span><span class="chip">٧ فصول</span></div>
+      <div class="chips">
+        <span class="chip">رواية ساخرة</span>
+        <span class="chip">٧ فصول</span>
+        <span class="chip">٨٤٣٤ كلمة</span>
+        <span class="chip">٤٤ دقائق قراءة</span>
+      </div>
+      <div class="actions">
+        <button class="act fav-btn" type="button" data-fav="05-tasfeeq">☆ المفضلة</button>
+        <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-print>حفظ PDF</button>
+        <button class="act" type="button" data-done>تمت القراءة</button>
+        <a class="act" href="../qr/05-tasfeeq.svg" target="_blank" rel="noopener">QR</a>
+      </div>
+      <div class="reader-tools">
+        <span>حجم الخط</span>
+        <button class="icon-btn" type="button" data-font="-">أ−</button>
+        <button class="icon-btn" type="button" data-font="0">أ</button>
+        <button class="icon-btn" type="button" data-font="+">أ+</button>
+      </div>
     </div>
   </article>
+
+  <div class="resume" id="resume" hidden>
+    <span>فيه مكان وقفت عنده قبل كده.</span>
+    <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
+  </div>
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
     <h2>الفهرس</h2>
@@ -51,7 +80,7 @@
     </ol>
   </nav>
 
-<section class="chap reveal" style="--i:0" id="ch1">
+<section class="chap reveal" style="--i:0" id="ch1" data-chapter="1">
 <div class="h"><span>الفصل الأول</span><h2>خشبة بلا أحد</h2><em>✦ ✦ ✦</em></div>
 <p class="">مسرح السلام الصغير كان في آخر شارع ضيق، بين محل أحذية ومخزن أقمشة. وكان بابه من الخشب الداكن، وعليه لافتة معدنية قديمة، وفي اللافتة كلمتان: «السلام الصغير». وكان في المدخل شبّاك تذاكر لا يزيد عرضه على ذراعين، وخلف الشبّاك رجل اسمه أبو المجد، في الستين، يجلس على كرسي منخفض، ويقرأ الجريدة، ولا يرفع رأسه إلا إذا سمع خطوات.</p>
 <p class="">دخل مراد الشاذلي في الخامسة مساءً، وكان في الثانية والأربعين، يلبس قميصًا رماديًا مفتوح الياقة، ويحمل حقيبة جلدية رقيقة فيها أوراق. وقال:</p>
@@ -167,7 +196,7 @@
 <nav class="chapnav"><a class="off" href="#ch1" aria-hidden="true"><span>الفصل السابق</span><b>—</b></a><a class="next" href="#ch2"><span>الفصل التالي</span><b>الاتفاق</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch2">
+<section class="chap reveal" style="--i:0" id="ch2" data-chapter="2">
 <div class="h"><span>الفصل الثاني</span><h2>الاتفاق</h2><em>✦ ✦ ✦</em></div>
 <p class="">في صباح اليوم التالي، جلس الأربعة في مقهى قريب من المسرح، على طاولة في الرصيف، ومعهم أبو المجد. وكان في المقهى صوت راديو، وصوت كراسي، وصوت رجل يبيع فولًا من عربة.</p>
 <p class="">قال مراد:</p>
@@ -293,7 +322,7 @@
 <nav class="chapnav"><a class="prev" href="#ch1"><span>الفصل السابق</span><b>خشبة بلا أحد</b></a><a class="next" href="#ch3"><span>الفصل التالي</span><b>أول ليلة بلا تصفيق</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch3">
+<section class="chap reveal" style="--i:0" id="ch3" data-chapter="3">
 <div class="h"><span>الفصل الثالث</span><h2>أول ليلة بلا تصفيق</h2><em>✦ ✦ ✦</em></div>
 <p class="">المسرحية كانت عن رجل يجلس على رصيف محطة، وينتظر قطارًا تأخر خمس ساعات، وفي أثناء الانتظار يمرّ عليه ثلاثة: شاب يريد أن يسافر ولا يملك ثمن التذكرة، وامرأة تبحث عن ابنها، وعجوز تقول إنها لا تنتظر أحدًا. والرجل في آخر المسرحية يكتشف أن القطار الذي ينتظره لم يكن له، وأنه كان ينتظر شيئًا آخر.</p>
 <p class="">لعب صابر دور الرجل، ولعبت فرح دور المرأة، ولعب سعيد دور الشاب والعجوز معًا، وكان يتغير بالمعطف والحجاب. وكانت الخشبة بسيطة: كرسي، وحقيبة، ولوحة خلفية رسم عليها سعيد ساعة محطة، وكان في الطرف مصباح يعمل ويطفأ ليقول إن الوقت يمضي.</p>
@@ -416,7 +445,7 @@
 <nav class="chapnav"><a class="prev" href="#ch2"><span>الفصل السابق</span><b>الاتفاق</b></a><a class="next" href="#ch4"><span>الفصل التالي</span><b>المشاهد التي كتبها الناس</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch4">
+<section class="chap reveal" style="--i:0" id="ch4" data-chapter="4">
 <div class="h"><span>الفصل الرابع</span><h2>المشاهد التي كتبها الناس</h2><em>✦ ✦ ✦</em></div>
 <p class="">في الليلة الثانية، كان في القاعة ثلاثة وعشرون نفسًا. وفي الثالثة، واحد وثلاثون. وفي الرابعة، أربعون. وكانت الأوراق تتزايد، وكان الصندوق الخشبي قد امتلأ، فجاء أبو المجد بصندوق ثانٍ، ووضعه تحت الطاولة.</p>
 <p class="">وكانت المسرحية قد تغيّرت. قصّ مراد المشهد الثاني، وخُفّف الصراخ، وكُتب مشهد بين الرجل والمرأة، وكان المشهد الأول في المسرحية الذي لم يكتبه مراد وحده. كتبه في الليل، بعد أن قرأ ورقة شابة في الثانية والعشرين كتبت:</p>
@@ -516,7 +545,7 @@
 <nav class="chapnav"><a class="prev" href="#ch3"><span>الفصل السابق</span><b>أول ليلة بلا تصفيق</b></a><a class="next" href="#ch5"><span>الفصل التالي</span><b>الممثلون</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch5">
+<section class="chap reveal" style="--i:0" id="ch5" data-chapter="5">
 <div class="h"><span>الفصل الخامس</span><h2>الممثلون</h2><em>✦ ✦ ✦</em></div>
 <p class="">في صباح الليلة السادسة، جاء صابر إلى المسرح، ولم يكن في يده سيناريو، بل ورقة مطوية. وضعها على الطاولة أمام مراد، وقال:</p>
 <p class="dlg">– اقرأ.</p>
@@ -629,7 +658,7 @@
 <nav class="chapnav"><a class="prev" href="#ch4"><span>الفصل السابق</span><b>المشاهد التي كتبها الناس</b></a><a class="next" href="#ch6"><span>الفصل التالي</span><b>آخر ليلة بلا تصفيق</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch6">
+<section class="chap reveal" style="--i:0" id="ch6" data-chapter="6">
 <div class="h"><span>الفصل السادس</span><h2>آخر ليلة بلا تصفيق</h2><em>✦ ✦ ✦</em></div>
 <p class="">في ليلة السابع، كان الشارع مختلفًا. وقف الناس عند باب المسرح، وكان في المدخل صندوق خشبي كبير، وكان أبو المجد يجلس على كرسي، ويقول لكل من يدخل:</p>
 <p class="dlg">– ورقة وقلم. وإن لم تجد مقعدًا، اجلس على الدرجة.</p>
@@ -717,7 +746,7 @@
 <nav class="chapnav"><a class="prev" href="#ch5"><span>الفصل السابق</span><b>الممثلون</b></a><a class="next" href="#ch7"><span>الفصل التالي</span><b>الجمهور الذي عاد</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch7">
+<section class="chap reveal" style="--i:0" id="ch7" data-chapter="7">
 <div class="h"><span>الفصل السابع</span><h2>الجمهور الذي عاد</h2><em>✦ ✦ ✦</em></div>
 <p class="">بعد شهر، صار في المسرح شيء لم يكن فيه: طابور. كان الناس يقفون على الرصيف في السابعة، وكان أبو المجد يبيع التذاكر من شبّاكه الصغير، وكان يرفع رأسه كل دقيقة، وكان يبتسم.</p>
 <p class="">وكان في كل مقعد ورقة وقلم. وكانت الورقة قد تغيّرت: صارت تحمل ثلاثة أسئلة جديدة، بعد أن قرأ مراد مائة ورقة: «أي مشهد لم تصدّقه؟ من من الممثلين لم تصدّقه؟ وماذا كنت تريد أن يحدث؟» وكانت في أسفل الورقة جملة صغيرة: «إن لم تعرف أن تكتب، فقل لنا، وسنكتب نحن.»</p>
@@ -812,7 +841,8 @@
     <a href="04-miqas.html"><span>الرواية السابقة</span><b>المدينة على المقاس</b></a><a class="mid" href="../index.html"><span>كل</span><b>الروايات</b></a><a href="06-mizan.html"><span>الرواية التالية</span><b>بعد الميزان</b></a>
   </nav>
 
-  <footer class="foot"><span class="orn">✦</span>رواية الـ٧ فصول — تأليف حمدي خالد</footer>
+  <footer class="foot"><span class="orn">✦</span><nav class="foot-nav"><a href="../index.html">الروايات</a><a href="../genres.html">الأنواع</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p></footer>
+
 </main>
 <a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
 <script src="../assets/site.js"></script>

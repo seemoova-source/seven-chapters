@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
 <title>رواية الـ٧ فصول — تأليف حمدي خالد</title>
 <meta name="description" content="روايات جديدة، كل واحدة سبعة فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.">
 <meta name="theme-color" content="#0a0908">
@@ -11,17 +11,26 @@
 <meta property="og:site_name" content="رواية الـ٧ فصول">
 <meta property="og:title" content="رواية الـ٧ فصول — تأليف حمدي خالد">
 <meta property="og:description" content="روايات جديدة، كل واحدة سبعة فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.">
-<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/14-athr-front.webp">
+<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/14-athr-front.png">
+<meta property="og:image:alt" content="غلاف رواية">
+<link rel="canonical" href="https://seemoova-source.github.io/seven-chapters/index.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="">
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="brand" href="index.html">رواية الـ٧ فصول</a>
+  <nav class="nav"><a href="index.html" class="on">الرئيسية</a><a href="genres.html">الأنواع</a><a href="index.html#most-read">الأكثر قراءة</a><a href="about.html">عن الكاتب</a><a href="suggest.html">اقترح فكرة</a></nav>
+  <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
+</header>
 <main class="wrap">
   <header class="mast">
     <p class="kicker">تأليف حمدي خالد</p>
@@ -29,11 +38,24 @@
     <p class="tag">روايات جديدة، كل واحدة سبعة فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.</p>
     <div class="count" id="count">أربع عشرة رواية</div>
     <div class="search">
-      <input id="q" type="search" placeholder="ابحث باسم الرواية…" aria-label="ابحث باسم الرواية">
+      <input id="q" type="search" placeholder="ابحث باسم الرواية أو بالنوع…" aria-label="ابحث باسم الرواية أو بالنوع">
     </div>
   </header>
 
   <div class="rule"><i>✦</i></div>
+
+  <section class="latest" aria-labelledby="latest-h">
+    <h2 id="latest-h">أحدث الإضافة</h2>
+    <div class="latest-row"><a class="mini" href="n/14-athr.html"><div class="cover "><img src="covers/14-athr-front.webp" alt="غلاف رواية اللي ما سابش أثر" loading="lazy" decoding="async"></div><span>اللي ما سابش أثر</span></a>
+<a class="mini" href="n/13-shaqqa.html"><div class="cover "><img src="covers/13-shaqqa-front.webp" alt="غلاف رواية الشقة اللي بتمشي" loading="lazy" decoding="async"></div><span>الشقة اللي بتمشي</span></a>
+<a class="mini" href="n/12-maqad.html"><div class="cover "><img src="covers/12-maqad-front.webp" alt="غلاف رواية مقعد للاعتراض" loading="lazy" decoding="async"></div><span>مقعد للاعتراض</span></a>
+<a class="mini" href="n/01-sawt.html"><div class="cover "><img src="covers/01-sawt-front.webp" alt="غلاف رواية صوت واحد معترض" loading="lazy" decoding="async"></div><span>صوت واحد معترض</span></a></div>
+  </section>
+
+  <section class="most-read" id="most-read" aria-labelledby="mr-h" hidden>
+    <h2 id="mr-h">الأكثر قراءة</h2>
+    <ol class="mr-list" id="mr-list"></ol>
+  </section>
 
   <div class="genres" role="group" aria-label="تصفية حسب النوع">
       <button type="button" class="on" data-genre="all">الكل <i>١٤</i></button>
@@ -46,6 +68,7 @@
       <button type="button" data-genre="تشويقية">تشويقية <i>١</i></button>
       <button type="button" data-genre="ساخرة">ساخرة <i>١</i></button>
       <button type="button" data-genre="واقعية">واقعية <i>١</i></button>
+      <button type="button" data-genre="__fav">المفضلة <i>☆</i></button>
   </div>
 
   <div class="sortbar" role="group" aria-label="ترتيب الروايات">
@@ -55,109 +78,153 @@
   </div>
 
   <section class="shelf">
-<a class="card reveal" style="--i:0" href="n/14-athr.html" data-added="2026-12-13" data-order="14" data-title="اللي ما سابش أثر" data-genre="تاريخية">
-  <div class="cover " style="view-transition-name:vt-14-athr"><img src="covers/14-athr-front.webp" alt="غلاف رواية اللي ما سابش أثر" loading="eager" decoding="async"></div>
-  <h3>اللي ما سابش أثر</h3>
-  <p class="genre">رواية تاريخية</p>
-  <p class="line">حكاية معطف على خشبة مسرح</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:1" href="n/13-shaqqa.html" data-added="2026-12-13" data-order="13" data-title="الشقة اللي بتمشي" data-genre="تشويقية">
-  <div class="cover " style="view-transition-name:vt-13-shaqqa"><img src="covers/13-shaqqa-front.webp" alt="غلاف رواية الشقة اللي بتمشي" loading="eager" decoding="async"></div>
-  <h3>الشقة اللي بتمشي</h3>
-  <p class="genre">رواية تشويقية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:2" href="n/12-maqad.html" data-added="2026-12-13" data-order="12" data-title="مقعد للاعتراض" data-genre="اجتماعية">
-  <div class="cover " style="view-transition-name:vt-12-maqad"><img src="covers/12-maqad-front.webp" alt="غلاف رواية مقعد للاعتراض" loading="eager" decoding="async"></div>
-  <h3>مقعد للاعتراض</h3>
-  <p class="genre">رواية اجتماعية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:3" href="n/01-sawt.html" data-added="2026-12-13" data-order="11" data-title="صوت واحد معترض" data-genre="اجتماعية">
-  <div class="cover " style="view-transition-name:vt-01-sawt"><img src="covers/01-sawt-front.webp" alt="غلاف رواية صوت واحد معترض" loading="eager" decoding="async"></div>
-  <h3>صوت واحد معترض</h3>
-  <p class="genre">رواية اجتماعية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:4" href="n/02-tabaq.html" data-added="2026-12-13" data-order="10" data-title="آخر طبق قبل الفجر" data-genre="إنسانية">
-  <div class="cover " style="view-transition-name:vt-02-tabaq"><img src="covers/02-tabaq-front.webp" alt="غلاف رواية آخر طبق قبل الفجر" loading="lazy" decoding="async"></div>
-  <h3>آخر طبق قبل الفجر</h3>
-  <p class="genre">رواية إنسانية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:5" href="n/03-jumhur.html" data-added="2026-12-13" data-order="9" data-title="من غير جمهور" data-genre="نفسية">
-  <div class="cover " style="view-transition-name:vt-03-jumhur"><img src="covers/03-jumhur-front.webp" alt="غلاف رواية من غير جمهور" loading="lazy" decoding="async"></div>
-  <h3>من غير جمهور</h3>
-  <p class="genre">رواية نفسية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:6" href="n/04-miqas.html" data-added="2026-12-13" data-order="8" data-title="المدينة على المقاس" data-genre="واقعية">
-  <div class="cover " style="view-transition-name:vt-04-miqas"><img src="covers/04-miqas-front.webp" alt="غلاف رواية المدينة على المقاس" loading="lazy" decoding="async"></div>
-  <h3>المدينة على المقاس</h3>
-  <p class="genre">رواية واقعية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:7" href="n/05-tasfeeq.html" data-added="2026-12-13" data-order="7" data-title="محدش يصفّق" data-genre="ساخرة">
-  <div class="cover " style="view-transition-name:vt-05-tasfeeq"><img src="covers/05-tasfeeq-front.webp" alt="غلاف رواية محدش يصفّق" loading="lazy" decoding="async"></div>
-  <h3>محدش يصفّق</h3>
-  <p class="genre">رواية ساخرة</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:8" href="n/06-mizan.html" data-added="2026-12-13" data-order="6" data-title="بعد الميزان" data-genre="درامية">
-  <div class="cover " style="view-transition-name:vt-06-mizan"><img src="covers/06-mizan-front.webp" alt="غلاف رواية بعد الميزان" loading="lazy" decoding="async"></div>
-  <h3>بعد الميزان</h3>
-  <p class="genre">رواية درامية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:9" href="n/07-bard.html" data-added="2026-12-13" data-order="5" data-title="برد على الدور" data-genre="عائلية">
-  <div class="cover " style="view-transition-name:vt-07-bard"><img src="covers/07-bard-front.webp" alt="غلاف رواية برد على الدور" loading="lazy" decoding="async"></div>
-  <h3>برد على الدور</h3>
-  <p class="genre">رواية عائلية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:10" href="n/08-tarabeza.html" data-added="2026-12-13" data-order="4" data-title="طاولة على الرصيف" data-genre="اجتماعية">
-  <div class="cover " style="view-transition-name:vt-08-tarabeza"><img src="covers/08-tarabeza-front.webp" alt="غلاف رواية طاولة على الرصيف" loading="lazy" decoding="async"></div>
-  <h3>طاولة على الرصيف</h3>
-  <p class="genre">رواية اجتماعية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:11" href="n/09-mandoub.html" data-added="2026-12-13" data-order="3" data-title="مندوب آخر دور" data-genre="درامية">
-  <div class="cover " style="view-transition-name:vt-09-mandoub"><img src="covers/09-mandoub-front.webp" alt="غلاف رواية مندوب آخر دور" loading="lazy" decoding="async"></div>
-  <h3>مندوب آخر دور</h3>
-  <p class="genre">رواية درامية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:12" href="n/10-suwar.html" data-added="2026-12-13" data-order="2" data-title="سنة بلا صور" data-genre="نفسية">
-  <div class="cover " style="view-transition-name:vt-10-suwar"><img src="covers/10-suwar-front.webp" alt="غلاف رواية سنة بلا صور" loading="lazy" decoding="async"></div>
-  <h3>سنة بلا صور</h3>
-  <p class="genre">رواية نفسية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
-<a class="card reveal" style="--i:13" href="n/11-bayt.html" data-added="2026-12-13" data-order="1" data-title="البيت الذي قيس مرتين" data-genre="عائلية">
-  <div class="cover " style="view-transition-name:vt-11-bayt"><img src="covers/11-bayt-front.webp" alt="غلاف رواية البيت الذي قيس مرتين" loading="lazy" decoding="async"></div>
-  <h3>البيت الذي قيس مرتين</h3>
-  <p class="genre">رواية عائلية</p>
-  <p class="line">تأليف حمدي خالد</p>
-  <span class="meta">٧ فصول</span>
-</a>
+<div class="card-wrap reveal" style="--i:0" data-added="2026-12-13" data-order="14" data-title="اللي ما سابش أثر" data-genre="تاريخية" data-slug="14-athr">
+  <a class="card" href="n/14-athr.html">
+    <div class="cover " style="view-transition-name:vt-14-athr"><img src="covers/14-athr-front.webp" alt="غلاف رواية اللي ما سابش أثر" loading="eager" decoding="async"></div>
+    <h3>اللي ما سابش أثر</h3>
+    <p class="genre">رواية تاريخية</p>
+    <p class="line">حكاية معطف على خشبة مسرح</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="14-athr" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:1" data-added="2026-12-13" data-order="13" data-title="الشقة اللي بتمشي" data-genre="تشويقية" data-slug="13-shaqqa">
+  <a class="card" href="n/13-shaqqa.html">
+    <div class="cover " style="view-transition-name:vt-13-shaqqa"><img src="covers/13-shaqqa-front.webp" alt="غلاف رواية الشقة اللي بتمشي" loading="eager" decoding="async"></div>
+    <h3>الشقة اللي بتمشي</h3>
+    <p class="genre">رواية تشويقية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="13-shaqqa" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:2" data-added="2026-12-13" data-order="12" data-title="مقعد للاعتراض" data-genre="اجتماعية" data-slug="12-maqad">
+  <a class="card" href="n/12-maqad.html">
+    <div class="cover " style="view-transition-name:vt-12-maqad"><img src="covers/12-maqad-front.webp" alt="غلاف رواية مقعد للاعتراض" loading="eager" decoding="async"></div>
+    <h3>مقعد للاعتراض</h3>
+    <p class="genre">رواية اجتماعية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="12-maqad" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:3" data-added="2026-12-13" data-order="11" data-title="صوت واحد معترض" data-genre="اجتماعية" data-slug="01-sawt">
+  <a class="card" href="n/01-sawt.html">
+    <div class="cover " style="view-transition-name:vt-01-sawt"><img src="covers/01-sawt-front.webp" alt="غلاف رواية صوت واحد معترض" loading="eager" decoding="async"></div>
+    <h3>صوت واحد معترض</h3>
+    <p class="genre">رواية اجتماعية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="01-sawt" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:4" data-added="2026-12-13" data-order="10" data-title="آخر طبق قبل الفجر" data-genre="إنسانية" data-slug="02-tabaq">
+  <a class="card" href="n/02-tabaq.html">
+    <div class="cover " style="view-transition-name:vt-02-tabaq"><img src="covers/02-tabaq-front.webp" alt="غلاف رواية آخر طبق قبل الفجر" loading="lazy" decoding="async"></div>
+    <h3>آخر طبق قبل الفجر</h3>
+    <p class="genre">رواية إنسانية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="02-tabaq" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:5" data-added="2026-12-13" data-order="9" data-title="من غير جمهور" data-genre="نفسية" data-slug="03-jumhur">
+  <a class="card" href="n/03-jumhur.html">
+    <div class="cover " style="view-transition-name:vt-03-jumhur"><img src="covers/03-jumhur-front.webp" alt="غلاف رواية من غير جمهور" loading="lazy" decoding="async"></div>
+    <h3>من غير جمهور</h3>
+    <p class="genre">رواية نفسية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="03-jumhur" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:6" data-added="2026-12-13" data-order="8" data-title="المدينة على المقاس" data-genre="واقعية" data-slug="04-miqas">
+  <a class="card" href="n/04-miqas.html">
+    <div class="cover " style="view-transition-name:vt-04-miqas"><img src="covers/04-miqas-front.webp" alt="غلاف رواية المدينة على المقاس" loading="lazy" decoding="async"></div>
+    <h3>المدينة على المقاس</h3>
+    <p class="genre">رواية واقعية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="04-miqas" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:7" data-added="2026-12-13" data-order="7" data-title="محدش يصفّق" data-genre="ساخرة" data-slug="05-tasfeeq">
+  <a class="card" href="n/05-tasfeeq.html">
+    <div class="cover " style="view-transition-name:vt-05-tasfeeq"><img src="covers/05-tasfeeq-front.webp" alt="غلاف رواية محدش يصفّق" loading="lazy" decoding="async"></div>
+    <h3>محدش يصفّق</h3>
+    <p class="genre">رواية ساخرة</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="05-tasfeeq" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:8" data-added="2026-12-13" data-order="6" data-title="بعد الميزان" data-genre="درامية" data-slug="06-mizan">
+  <a class="card" href="n/06-mizan.html">
+    <div class="cover " style="view-transition-name:vt-06-mizan"><img src="covers/06-mizan-front.webp" alt="غلاف رواية بعد الميزان" loading="lazy" decoding="async"></div>
+    <h3>بعد الميزان</h3>
+    <p class="genre">رواية درامية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="06-mizan" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:9" data-added="2026-12-13" data-order="5" data-title="برد على الدور" data-genre="عائلية" data-slug="07-bard">
+  <a class="card" href="n/07-bard.html">
+    <div class="cover " style="view-transition-name:vt-07-bard"><img src="covers/07-bard-front.webp" alt="غلاف رواية برد على الدور" loading="lazy" decoding="async"></div>
+    <h3>برد على الدور</h3>
+    <p class="genre">رواية عائلية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="07-bard" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:10" data-added="2026-12-13" data-order="4" data-title="طاولة على الرصيف" data-genre="اجتماعية" data-slug="08-tarabeza">
+  <a class="card" href="n/08-tarabeza.html">
+    <div class="cover " style="view-transition-name:vt-08-tarabeza"><img src="covers/08-tarabeza-front.webp" alt="غلاف رواية طاولة على الرصيف" loading="lazy" decoding="async"></div>
+    <h3>طاولة على الرصيف</h3>
+    <p class="genre">رواية اجتماعية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="08-tarabeza" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:11" data-added="2026-12-13" data-order="3" data-title="مندوب آخر دور" data-genre="درامية" data-slug="09-mandoub">
+  <a class="card" href="n/09-mandoub.html">
+    <div class="cover " style="view-transition-name:vt-09-mandoub"><img src="covers/09-mandoub-front.webp" alt="غلاف رواية مندوب آخر دور" loading="lazy" decoding="async"></div>
+    <h3>مندوب آخر دور</h3>
+    <p class="genre">رواية درامية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="09-mandoub" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:12" data-added="2026-12-13" data-order="2" data-title="سنة بلا صور" data-genre="نفسية" data-slug="10-suwar">
+  <a class="card" href="n/10-suwar.html">
+    <div class="cover " style="view-transition-name:vt-10-suwar"><img src="covers/10-suwar-front.webp" alt="غلاف رواية سنة بلا صور" loading="lazy" decoding="async"></div>
+    <h3>سنة بلا صور</h3>
+    <p class="genre">رواية نفسية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="10-suwar" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
+<div class="card-wrap reveal" style="--i:13" data-added="2026-12-13" data-order="1" data-title="البيت الذي قيس مرتين" data-genre="عائلية" data-slug="11-bayt">
+  <a class="card" href="n/11-bayt.html">
+    <div class="cover " style="view-transition-name:vt-11-bayt"><img src="covers/11-bayt-front.webp" alt="غلاف رواية البيت الذي قيس مرتين" loading="lazy" decoding="async"></div>
+    <h3>البيت الذي قيس مرتين</h3>
+    <p class="genre">رواية عائلية</p>
+    <p class="line">تأليف حمدي خالد</p>
+    <span class="meta">٧ فصول</span>
+  </a>
+  <button class="fav-btn" type="button" data-fav="11-bayt" aria-label="أضف للمفضلة" aria-pressed="false" title="المفضلة">☆</button>
+</div>
   </section>
-  <p class="nores" id="nores" hidden>لا توجد رواية بهذا الاسم</p>
+  <p class="nores" id="nores" hidden>لا توجد رواية مطابقة</p>
 
-  <footer class="foot"><span class="orn">✦</span>رواية الـ٧ فصول — تأليف حمدي خالد</footer>
+  <footer class="foot"><span class="orn">✦</span><nav class="foot-nav"><a href="index.html">الروايات</a><a href="genres.html">الأنواع</a><a href="about.html">عن الكاتب</a><a href="suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p></footer>
+
 </main>
+<a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
 <script src="assets/site.js"></script>
 </body>
 </html>

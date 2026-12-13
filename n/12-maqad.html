@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
 <title>مقعد للاعتراض — رواية الـ٧ فصول</title>
 <meta name="description" content="تأليف حمدي خالد">
 <meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="book">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="رواية الـ٧ فصول">
-<meta property="og:title" content="مقعد للاعتراض">
+<meta property="og:title" content="مقعد للاعتراض — رواية الـ٧ فصول">
 <meta property="og:description" content="تأليف حمدي خالد">
-<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/12-maqad-front.webp">
+<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/12-maqad-front.png">
+<meta property="og:image:alt" content="غلاف رواية">
+<link rel="canonical" href="https://seemoova-source.github.io/seven-chapters/n/12-maqad.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preload" href="../assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="book">
+<meta property="book:author" content="حمدي خالد">
 </head>
-<body>
+<body class="novel-page">
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="../index.html">رواية الـ٧ فصول</a>
-  <a class="toc-btn" href="#toc">الفهرس</a>
+  <nav class="nav"><a href="../index.html">الرئيسية</a><a href="../genres.html">الأنواع</a><a href="../index.html#most-read">الأكثر قراءة</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة</a></nav>
+  <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>
 <main class="wrap">
   <article class="hero">
@@ -34,9 +40,32 @@
       <h1 class="n-title">مقعد للاعتراض</h1>
       <p class="ded">إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.<br>وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق.</p>
       <p class="by">تأليف حمدي خالد</p>
-      <div class="chips"><span class="chip">رواية اجتماعية</span><span class="chip">٧ فصول</span></div>
+      <div class="chips">
+        <span class="chip">رواية اجتماعية</span>
+        <span class="chip">٧ فصول</span>
+        <span class="chip">٨٦٩٣ كلمة</span>
+        <span class="chip">٤٦ دقائق قراءة</span>
+      </div>
+      <div class="actions">
+        <button class="act fav-btn" type="button" data-fav="12-maqad">☆ المفضلة</button>
+        <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-print>حفظ PDF</button>
+        <button class="act" type="button" data-done>تمت القراءة</button>
+        <a class="act" href="../qr/12-maqad.svg" target="_blank" rel="noopener">QR</a>
+      </div>
+      <div class="reader-tools">
+        <span>حجم الخط</span>
+        <button class="icon-btn" type="button" data-font="-">أ−</button>
+        <button class="icon-btn" type="button" data-font="0">أ</button>
+        <button class="icon-btn" type="button" data-font="+">أ+</button>
+      </div>
     </div>
   </article>
+
+  <div class="resume" id="resume" hidden>
+    <span>فيه مكان وقفت عنده قبل كده.</span>
+    <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
+  </div>
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
     <h2>الفهرس</h2>
@@ -51,7 +80,7 @@
     </ol>
   </nav>
 
-<section class="chap reveal" style="--i:0" id="ch1">
+<section class="chap reveal" style="--i:0" id="ch1" data-chapter="1">
 <div class="h"><span>الفصل الأول</span><h2>الكرسي</h2><em>✦ ✦ ✦</em></div>
 <p class="">كان في قاعة المجلس البلدي ثمانية وأربعون كرسيًا، وكان في طرفها الأيمن، عند النافذة التي تطل على الحديقة، كرسي واحد مختلف عن الباقي. كان خشبيًا، وظهره أعلى من ظهور الكراسي الأخرى، وعلى ظهره لوحة نحاسية صغيرة، وقد اسودّت من الزمن، وكان مكتوبًا عليها بخط محفور: «مقعد للاعتراض».</p>
 <p class="">وكان ياسر يمرّ بهذا الكرسي كل يوم منذ ثلاث سنوات، ولم يسأل عنه. وكان يعمل في إدارة الشؤون القانونية، وكان في الثامنة والعشرين، وكانت وظيفته أن يراجع العقود، ويصوغ الخطابات، ويضع الملفات في الأدراج. ولم يكن يعرف شيئًا عن الكرسي، ولا عن اللوحة، ولا عن السبب الذي جعل كرسيًا واحدًا في قاعة رسمية يحمل اسمًا لا يحمله غيره.</p>
@@ -110,7 +139,7 @@
 <nav class="chapnav"><a class="off" href="#ch1" aria-hidden="true"><span>الفصل السابق</span><b>—</b></a><a class="next" href="#ch2"><span>الفصل التالي</span><b>اللائحة</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch2">
+<section class="chap reveal" style="--i:0" id="ch2" data-chapter="2">
 <div class="h"><span>الفصل الثاني</span><h2>اللائحة</h2><em>✦ ✦ ✦</em></div>
 <p class="">في صباح الأربعاء، ذهب ياسر إلى الإدارة القانونية في الدور الثالث، وكان فيها رجل اسمه فؤاد، في الخمسين، يعمل مستشارًا قانونيًا للمجلس منذ خمسة عشر عامًا، وكان يجلس دائمًا في الغرفة نفسها، ويضع على مكتبه كوب ماء لا يشربه، ويقرأ في الكتب ولا يتكلم كثيرًا.</p>
 <p class="">قال ياسر: «أستاذ فؤاد، أنا أريد رأيًا قانونيًا في مسألة».</p>
@@ -179,7 +208,7 @@
 <nav class="chapnav"><a class="prev" href="#ch1"><span>الفصل السابق</span><b>الكرسي</b></a><a class="next" href="#ch3"><span>الفصل التالي</span><b>أول من جلس</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch3">
+<section class="chap reveal" style="--i:0" id="ch3" data-chapter="3">
 <div class="h"><span>الفصل الثالث</span><h2>أول من جلس</h2><em>✦ ✦ ✦</em></div>
 <p class="">كانت الجلسة يوم الخميس في العاشرة، وكانت عن إزالة سوق الخضار القديم في حي الجُملة، وبناء عمارة إدارية مكانه. وكان في القاعة سبعة وعشرون عضوًا، وكان رئيس المجلس رجلًا في الستين اسمه المهندس عاطف، يجلس على منصة عالية، وأمامه ميكروفون، وعلى يمينه أمين المجلس.</p>
 <p class="">دخل ياسر في التاسعة والنصف، ووضع على الكرسي الخشبي ورقة صغيرة مكتوب فيها: «مقعد الاعتراض — المادة ٤٧ — من يريد أن يعترض يجلس هنا قبل بداية الجلسة». ثم جلس في الصف الأخير.</p>
@@ -239,7 +268,7 @@
 <nav class="chapnav"><a class="prev" href="#ch2"><span>الفصل السابق</span><b>اللائحة</b></a><a class="next" href="#ch4"><span>الفصل التالي</span><b>أربعة وستون اعتراضًا</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch4">
+<section class="chap reveal" style="--i:0" id="ch4" data-chapter="4">
 <div class="h"><span>الفصل الرابع</span><h2>أربعة وستون اعتراضًا</h2><em>✦ ✦ ✦</em></div>
 <p class="">في الشهر الثاني، صار الكرسي معروفًا. وكان يأتي إليه في الجلسة الواحدة ثلاثة أو أربعة، وكان ياسر قد وضع بجانبه كرسيًا آخر يجلس عليه، ودفترًا يسجّل فيه الأسماء والموضوعات. وكان الحاجب راشد يمرّ في القاعة كل صباح، وينظر إلى الكرسي، ويقول: «أنا عملت هنا أربعين سنة، وهذا الكرسي كان محجوزًا للغبار».</p>
 <p class="">وفي الجلسة الثالثة من ذلك الشهر، حضر تقرير الإدارة عن السوق البديل. وكان التقرير من سبع صفحات، وكان فيه أن السوق البديل مساحته ألف ومئتا متر، وأنه مسوّر، وأنه «مخصص للباعة الجائلين»، وأنه لا يوجد فيه ماء ولا كهرباء، وأنه يبعد عن حي الجُملة ستة كيلومترات، وأن المواصلات إليه غير منتظمة.</p>
@@ -292,7 +321,7 @@
 <nav class="chapnav"><a class="prev" href="#ch3"><span>الفصل السابق</span><b>أول من جلس</b></a><a class="next" href="#ch5"><span>الفصل التالي</span><b>إلغاء المقعد</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch5">
+<section class="chap reveal" style="--i:0" id="ch5" data-chapter="5">
 <div class="h"><span>الفصل الخامس</span><h2>إلغاء المقعد</h2><em>✦ ✦ ✦</em></div>
 <p class="">جاءت الدراسة بعد ثلاثة أسابيع، وكانت في اثنتي عشرة صفحة، وكان عنوانها: «تنظيم استعمال مقعد الاعتراض». وقرأها ياسر في المساء، وكان قد طلبها من الأمانة قبل أن تُوزّع، فلم يعطوها له، ثم وجدها على مكتبه في الصباح، وكانت قد وُزّعت على الأعضاء في اليوم نفسه.</p>
 <p class="">قرأ الصفحة الأولى، وكانت عن تاريخ المادة، وكان فيها أن المادة «من مخلفات لائحة قديمة لم تُحدَّث». ثم قرأ الصفحات التالية، وكانت عن التجارب في مجالس أخرى، ثم عن «الضوابط المقترحة»، وكانت أربع ضوابط: تسجيل الاسم قبل الجلسة بيومين، وأن يكون الاعتراض مكتوبًا وشفويًا معًا، وأن يُجيب المجلس على الاعتراض «بالقبول أو الرفض المسبب»، وأن يكون لكل شخص حق الاعتراض «مرة واحدة في السنة».</p>
@@ -347,7 +376,7 @@
 <nav class="chapnav"><a class="prev" href="#ch4"><span>الفصل السابق</span><b>أربعة وستون اعتراضًا</b></a><a class="next" href="#ch6"><span>الفصل التالي</span><b>المحاولة الثانية</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch6">
+<section class="chap reveal" style="--i:0" id="ch6" data-chapter="6">
 <div class="h"><span>الفصل السادس</span><h2>المحاولة الثانية</h2><em>✦ ✦ ✦</em></div>
 <p class="">كانت إدارة المخازن في القبو، وكانت غرفة واسعة منخفضة السقف، فيها رفوف معدنية، وصناديق كرتونية، وموظف واحد اسمه عبد الغني، في الخمسين، يجلس على كرسي أمام مكتب، ويقرأ في صحيفة.</p>
 <p class="">قال عبد الغني حين رآه: «أنت المنقول؟».</p>
@@ -397,7 +426,7 @@
 <nav class="chapnav"><a class="prev" href="#ch5"><span>الفصل السابق</span><b>إلغاء المقعد</b></a><a class="next" href="#ch7"><span>الفصل التالي</span><b>اللوحة النحاسية</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch7">
+<section class="chap reveal" style="--i:0" id="ch7" data-chapter="7">
 <div class="h"><span>الفصل السابع</span><h2>اللوحة النحاسية</h2><em>✦ ✦ ✦</em></div>
 <p class="">عُرضت المذكرة في جلسة علنية في الشهر الرابع، وكانت الجلسة الأولى في ذلك العام تُفتح للجمهور، وكان في القاعة أُناس كثيرون، وكان في الصف الأخير ثلاثة من طلبة الحقوق، وكانت سليمة جالسة في الصف الثالث، وكان سليم ابن عبد الحميد واقفًا عند الباب، لأن الكراسي لم تكفِ.</p>
 <p class="">قرأ أمين المجلس المذكرة، وكان يقرأ بصوت مرتفع، وحين وصل إلى الجملة الأخيرة، رفع رأسه، ونظر إلى الرئيس، ثم أكمل: «والفرق بين الحالين هو الفرق بين ورقة تُصحّح وجدار يُهدم».</p>
@@ -451,7 +480,8 @@
     <a href="13-shaqqa.html"><span>الرواية السابقة</span><b>الشقة اللي بتمشي</b></a><a class="mid" href="../index.html"><span>كل</span><b>الروايات</b></a><a href="01-sawt.html"><span>الرواية التالية</span><b>صوت واحد معترض</b></a>
   </nav>
 
-  <footer class="foot"><span class="orn">✦</span>رواية الـ٧ فصول — تأليف حمدي خالد</footer>
+  <footer class="foot"><span class="orn">✦</span><nav class="foot-nav"><a href="../index.html">الروايات</a><a href="../genres.html">الأنواع</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p></footer>
+
 </main>
 <a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
 <script src="../assets/site.js"></script>

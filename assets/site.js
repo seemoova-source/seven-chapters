@@ -1,13 +1,43 @@
-/* رواية الـ٧ فصول — تحسينات خفيفة: شريط التقدّم، الظهور عند التمرير، البحث */
+/* رواية الـ٧ فصول — كل التفاعل: نجوم الخلفية، ميل الأغلفة، المفضلة، القراءة، الأدوات */
 (function () {
+  'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ضوء يتبع المؤشر + نجوم ذهبية بطيئة */
   var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+  var root = document.documentElement;
+
+  /* ---------------- تخزين محلي آمن ---------------- */
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+  };
+
+  var slugFromPath = function () {
+    var m = location.pathname.match(/\/n\/([a-z0-9-]+)\.html/);
+    return m ? m[1] : '';
+  };
+
+  /* ---------------- رسالة صغيرة ---------------- */
+  var toastEl = null, toastT = 0;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------------- نجوم ذهبية + ضوء المؤشر ---------------- */
   if (!reduce) {
-    var root = document.documentElement;
     var lx = 0.5, ly = 0.3, rafL = 0;
-    var moveLight = function (e) {
+    window.addEventListener('pointermove', function (e) {
       lx = e.clientX / window.innerWidth;
       ly = e.clientY / window.innerHeight;
       if (!rafL) rafL = requestAnimationFrame(function () {
@@ -15,8 +45,7 @@
         root.style.setProperty('--my', (ly * 100).toFixed(1) + '%');
         rafL = 0;
       });
-    };
-    window.addEventListener('pointermove', moveLight, { passive: true });
+    }, { passive: true });
 
     var cv = document.getElementById('stars');
     if (cv && cv.getContext) {
@@ -30,14 +59,9 @@
         var n = Math.round(Math.min(70, Math.max(22, (W * H) / 26000)));
         stars = [];
         for (var i = 0; i < n; i++) {
-          stars.push({
-            x: Math.random() * W, y: Math.random() * H,
-            r: 0.6 + Math.random() * 1.5,
-            vy: -(0.04 + Math.random() * 0.14),
-            vx: (Math.random() - 0.5) * 0.06,
-            ph: Math.random() * Math.PI * 2,
-            sp: 0.4 + Math.random() * 0.9
-          });
+          stars.push({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.5,
+            vy: -(0.04 + Math.random() * 0.14), vx: (Math.random() - 0.5) * 0.06,
+            ph: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 0.9 });
         }
       };
       var draw = function (t) {
@@ -65,11 +89,10 @@
       });
     }
 
-    /* ميل الأغلفة مع الماوس */
+    /* ميل الأغلفة */
     var shelf = document.querySelector('.shelf');
     if (shelf && fine) {
-      var cards = [].slice.call(shelf.querySelectorAll('.card'));
-      cards.forEach(function (card) {
+      [].slice.call(shelf.querySelectorAll('.card-wrap')).forEach(function (card) {
         var cover = card.querySelector('.cover');
         if (!cover) return;
         card.addEventListener('pointermove', function (e) {
@@ -89,12 +112,167 @@
     }
   }
 
-  /* دخول ناعم للفصل عند التنقل داخليًا */
+  /* ---------------- الوضع الليلي/النهاري ---------------- */
+  var themeBtn = document.querySelector('.theme-btn');
+  var setTheme = function (t) {
+    if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    if (themeBtn) themeBtn.textContent = t === 'light' ? '☀' : '☾';
+    store.set('sc-theme', t || '');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#faf5e8' : '#0a0908');
+  };
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      setTheme(root.getAttribute('data-theme') === 'light' ? '' : 'light');
+    });
+    themeBtn.textContent = root.getAttribute('data-theme') === 'light' ? '☀' : '☾';
+  }
+
+  /* ---------------- حجم الخط ---------------- */
+  var SCALES = [0.92, 1, 1.12, 1.25];
+  var curScale = parseFloat(localStorage.getItem('sc-font') || '1') || 1;
+  var setScale = function (v) {
+    curScale = v;
+    root.style.setProperty('--reader-scale', String(v));
+    store.set('sc-font', v);
+    toast('حجم الخط: ' + Math.round(v * 100) + '٪');
+  };
+  [].slice.call(document.querySelectorAll('[data-font]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-font');
+      var i = SCALES.indexOf(curScale);
+      if (i < 0) i = 1;
+      if (mode === '+') setScale(SCALES[Math.min(SCALES.length - 1, i + 1)]);
+      else if (mode === '-') setScale(SCALES[Math.max(0, i - 1)]);
+      else setScale(1);
+    });
+  });
+
+  /* ---------------- المفضلة ---------------- */
+  var favs = store.get('sc-favs', []) || [];
+  function isFav(s) { return favs.indexOf(s) > -1; }
+  function paintFavs() {
+    [].slice.call(document.querySelectorAll('[data-fav]')).forEach(function (b) {
+      var s = b.getAttribute('data-fav');
+      var on = isFav(s);
+      b.classList.toggle('on', on);
+      if (b.classList.contains('fav-btn') && b.tagName === 'BUTTON' && !b.textContent.trim().length) {
+        b.textContent = on ? '★' : '☆';
+      } else if (b.classList.contains('fav-btn') && b.textContent.indexOf('المفضلة') > -1) {
+        b.textContent = (on ? '★' : '☆') + ' المفضلة';
+      } else {
+        b.textContent = on ? '★' : '☆';
+      }
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-fav]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var s = b.getAttribute('data-fav');
+    var i = favs.indexOf(s);
+    if (i > -1) { favs.splice(i, 1); toast('اتشالت من المفضلة'); }
+    else { favs.push(s); toast('اتضافت للمفضلة ★'); }
+    store.set('sc-favs', favs);
+    paintFavs();
+    applyFilter();
+  });
+
+  /* ---------------- عدّاد القراءة ---------------- */
+  var stats = store.get('sc-stats', {}) || {};
+  function bump(s, kind) {
+    if (!stats[s]) stats[s] = { views: 0, reads: 0 };
+    stats[s][kind] = (stats[s][kind] || 0) + 1;
+    stats[s].at = Date.now();
+    store.set('sc-stats', stats);
+  }
+  var here = slugFromPath();
+  if (here) {
+    try {
+      var k = 'sc-seen-' + here;
+      if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); bump(here, 'views'); }
+    } catch (e) { bump(here, 'views'); }
+  }
+  var doneBtn = document.querySelector('[data-done]');
+  if (doneBtn && here) {
+    if (stats[here] && stats[here].reads) { doneBtn.classList.add('on'); doneBtn.textContent = '✓ قريتها'; }
+    doneBtn.addEventListener('click', function () {
+      bump(here, 'reads');
+      doneBtn.classList.add('on');
+      doneBtn.textContent = '✓ قريتها';
+      toast('سجّلنا إنك قريت الرواية. شكرًا!');
+    });
+  }
+
+  /* ---------------- الأكثر قراءة (من العدّاد المحلي) ---------------- */
+  var mrList = document.getElementById('mr-list');
+  var mrBox = document.getElementById('most-read');
+  if (mrList && mrBox) {
+    var scored = Object.keys(stats).map(function (s) {
+      return { slug: s, score: (stats[s].views || 0) + 2 * (stats[s].reads || 0) };
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 5);
+    var cards = [].slice.call(document.querySelectorAll('.shelf .card-wrap'));
+    var rows = [];
+    scored.forEach(function (o) {
+      var c = cards.filter(function (x) { return x.getAttribute('data-slug') === o.slug; })[0];
+      if (!c) return;
+      var t = c.getAttribute('data-title');
+      rows.push('<li><a href="n/' + o.slug + '.html"><b>' + t + '</b><i>' + o.score + ' نقطة</i></a></li>');
+    });
+    if (rows.length) {
+      mrList.innerHTML = rows.join('');
+      mrBox.hidden = false;
+    }
+  }
+
+  /* ---------------- مكان القراءة ---------------- */
+  if (here) {
+    var posKey = 'sc-pos-' + here;
+    var saved = store.get(posKey, null);
+    var resume = document.getElementById('resume');
+    if (saved && saved.y > 500 && resume) {
+      resume.hidden = false;
+      var go = document.getElementById('resume-go');
+      if (go) go.addEventListener('click', function () {
+        window.scrollTo({ top: saved.y, behavior: reduce ? 'auto' : 'smooth' });
+        resume.hidden = true;
+      });
+    }
+    var saveT = 0;
+    window.addEventListener('scroll', function () {
+      if (saveT) return;
+      saveT = setTimeout(function () {
+        saveT = 0;
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (y > 300) store.set(posKey, { y: y, at: Date.now() });
+      }, 700);
+    }, { passive: true });
+  }
+
+  /* ---------------- مشاركة / PDF ---------------- */
+  var shareBtn = document.querySelector('[data-share]');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    var data = { title: document.title, text: document.querySelector('meta[name="description"]').content, url: location.href };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function () { toast('اتنسخ لينك الرواية'); },
+        function () { toast('انسخ اللينك من شريط العنوان'); });
+    } else { toast('انسخ اللينك من شريط العنوان'); }
+  });
+  var printBtn = document.querySelector('[data-print]');
+  if (printBtn) printBtn.addEventListener('click', function () {
+    toast('اختار «حفظ كـ PDF» من نافذة الطباعة');
+    setTimeout(function () { window.print(); }, 400);
+  });
+
+  /* ---------------- دخول ناعم للفصل ---------------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="#ch"],a[href^="#lesson"],a[href="#toc"]') : null;
     if (!a) return;
-    var id = a.getAttribute('href').slice(1);
-    var el = document.getElementById(id);
+    var el = document.getElementById(a.getAttribute('href').slice(1));
     if (!el || reduce) return;
     el.classList.remove('page-in');
     void el.offsetWidth;
@@ -102,21 +280,21 @@
     setTimeout(function () { el.classList.remove('page-in'); }, 900);
   });
 
-  /* شريط تقدّم القراءة */
+  /* ---------------- شريط التقدّم ---------------- */
   var bar = document.querySelector('.progress');
   if (bar) {
-    var update = function () {
+    var upd = function () {
       var el = document.documentElement;
       var max = el.scrollHeight - el.clientHeight;
       var y = window.pageYOffset || el.scrollTop || 0;
       bar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
     };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    upd();
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
   }
 
-  /* الظهور عند التمرير */
+  /* ---------------- الظهور عند التمرير ---------------- */
   var items = [].slice.call(document.querySelectorAll('.reveal'));
   if (items.length) {
     if (reduce || !('IntersectionObserver' in window)) {
@@ -128,14 +306,11 @@
         });
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
       items.forEach(function (el) { io.observe(el); });
-      /* شبكة أمان: لا يبقى نص مخفيًا لو ما اشتغلش المراقب */
-      setTimeout(function () {
-        items.forEach(function (el) { el.classList.add('in'); });
-      }, 2500);
+      setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 2500);
     }
   }
 
-  /* زر الرجوع للأعلى */
+  /* ---------------- زر الأعلى ---------------- */
   var top = document.querySelector('.totop');
   if (top) {
     var toggle = function () {
@@ -150,78 +325,104 @@
     });
   }
 
-  /* ترتيب الرف: الأحدث / الأقدم / أبجدي */
+  /* ---------------- ترتيب + بحث + تصفية ---------------- */
+  var q = document.getElementById('q');
   var sortbar = document.querySelector('.sortbar');
+  var genresBox = document.querySelector('.genres');
+  var cardsAll = [].slice.call(document.querySelectorAll('.shelf .card-wrap'));
+  var empty = document.getElementById('nores');
+  var state = { genre: 'all', text: '', sort: 'newest' };
+  var norm = function (s) {
+    return (s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+  };
+  function applyFilter() {
+    if (!cardsAll.length) return;
+    var shown = 0;
+    cardsAll.forEach(function (c) {
+      var g = c.getAttribute('data-genre') || '';
+      var s = c.getAttribute('data-slug') || '';
+      var okGenre = state.genre === 'all' ? true :
+        state.genre === '__fav' ? isFav(s) : g === state.genre;
+      var hay = norm((c.getAttribute('data-title') || '') + ' ' + g + ' ' + c.textContent);
+      var okText = !state.text || hay.indexOf(state.text) > -1;
+      var show = okGenre && okText;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+  function applySort(mode) {
+    if (!cardsAll.length) return;
+    var arr = cardsAll.slice();
+    if (mode === 'alpha') {
+      arr.sort(function (a, b) {
+        return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '', 'ar');
+      });
+    } else {
+      arr.sort(function (a, b) {
+        var da = a.getAttribute('data-added') || '', db = b.getAttribute('data-added') || '';
+        if (da !== db) return da < db ? -1 : 1;
+        return (+a.getAttribute('data-order') || 0) - (+b.getAttribute('data-order') || 0);
+      });
+      if (mode === 'newest') arr.reverse();
+    }
+    arr.forEach(function (c, i) { c.style.order = i; });
+  }
   if (sortbar) {
-    var shelf = [].slice.call(document.querySelectorAll('.shelf .card'));
-    var applySort = function (mode) {
-      var arr = shelf.slice();
-      if (mode === 'alpha') {
-        arr.sort(function (a, b) {
-          return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '', 'ar');
-        });
-      } else {
-        arr.sort(function (a, b) {
-          var da = a.getAttribute('data-added') || '', db = b.getAttribute('data-added') || '';
-          if (da !== db) return da < db ? -1 : 1;
-          return (+a.getAttribute('data-order') || 0) - (+b.getAttribute('data-order') || 0);
-        });
-        if (mode === 'newest') arr.reverse();
-      }
-      arr.forEach(function (c, i) { c.style.order = i; });
-    };
     sortbar.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('button[data-sort]') : null;
       if (!btn) return;
-      [].forEach.call(sortbar.querySelectorAll('button'), function (b) {
-        b.classList.toggle('on', b === btn);
-      });
-      applySort(btn.getAttribute('data-sort'));
+      [].forEach.call(sortbar.querySelectorAll('button'), function (b) { b.classList.toggle('on', b === btn); });
+      state.sort = btn.getAttribute('data-sort');
+      applySort(state.sort);
+    });
+  }
+  if (genresBox) {
+    genresBox.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-genre]') : null;
+      if (!btn) return;
+      [].forEach.call(genresBox.querySelectorAll('button'), function (b) { b.classList.toggle('on', b === btn); });
+      state.genre = btn.getAttribute('data-genre');
+      applyFilter();
+    });
+  }
+  if (q) {
+    q.addEventListener('input', function () { state.text = norm(q.value); applyFilter(); });
+  }
+  /* ?genre= من صفحة الأنواع */
+  var gp = new URLSearchParams(location.search).get('genre');
+  if (gp && genresBox) {
+    var target = [].slice.call(genresBox.querySelectorAll('button')).filter(function (b) {
+      return b.getAttribute('data-genre') === gp;
+    })[0];
+    if (target) target.click();
+  }
+
+  /* ---------------- فورم الاقتراح (mailto) ---------------- */
+  var form = document.getElementById('suggest-form');
+  if (form) {
+    var note = document.getElementById('form-note');
+    var MAIL = 'tonto45610@gmail.com';
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = (document.getElementById('sg-name').value || '').trim();
+      var idea = (document.getElementById('sg-idea').value || '').trim();
+      if (!name || !idea) { return; }
+      var subject = 'اقتراح فكرة رواية — ' + name;
+      var bodyText = 'الاسم: ' + name + '\n\nالفكرة:\n' + idea + '\n\n— من موقع رواية الـ٧ فصول';
+      var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+      window.location.href = href;
+      note.className = 'form-note ok';
+      note.textContent = 'اتفتح بريدك ومعاه الاقتراح جاهز — اضغط إرسال. لو ما اتفتحش، ابعت على ' + MAIL;
     });
   }
 
-  /* البحث بالاسم أو النوع + تصفية بالتبويبات */
-  var q = document.getElementById('q');
-  var genresBox = document.querySelector('.genres');
-  if (q || genresBox) {
-    var cards = [].slice.call(document.querySelectorAll('.shelf .card'));
-    var empty = document.getElementById('nores');
-    var state = { genre: 'all', text: '' };
-    var norm = function (s) {
-      return (s || '')
-        .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-        .replace(/[أإآٱ]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ة/g, 'ه')
-        .replace(/\s+/g, ' ')
-        .trim();
-    };
-    var apply = function () {
-      var shown = 0;
-      cards.forEach(function (c) {
-        var okGenre = state.genre === 'all' || (c.getAttribute('data-genre') || '') === state.genre;
-        var hay = norm((c.getAttribute('data-title') || '') + ' ' +
-                       (c.getAttribute('data-genre') || '') + ' ' + c.textContent);
-        var okText = !state.text || hay.indexOf(state.text) > -1;
-        var show = okGenre && okText;
-        c.style.display = show ? '' : 'none';
-        if (show) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
-    };
-    if (q) {
-      q.addEventListener('input', function () { state.text = norm(q.value); apply(); });
-    }
-    if (genresBox) {
-      genresBox.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('button[data-genre]') : null;
-        if (!btn) return;
-        [].forEach.call(genresBox.querySelectorAll('button'), function (b) {
-          b.classList.toggle('on', b === btn);
-        });
-        state.genre = btn.getAttribute('data-genre');
-        apply();
-      });
-    }
+  /* ---------------- PWA ---------------- */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register((location.pathname.indexOf('/n/') > -1 ? '../' : '') + 'sw.js')
+        .catch(function () {});
+    });
   }
 })();

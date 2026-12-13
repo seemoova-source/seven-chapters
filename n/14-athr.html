@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
 <title>اللي ما سابش أثر — رواية الـ٧ فصول</title>
 <meta name="description" content="حكاية معطف على خشبة مسرح">
 <meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="book">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="رواية الـ٧ فصول">
-<meta property="og:title" content="اللي ما سابش أثر">
+<meta property="og:title" content="اللي ما سابش أثر — رواية الـ٧ فصول">
 <meta property="og:description" content="حكاية معطف على خشبة مسرح">
-<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/14-athr-front.webp">
+<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/14-athr-front.png">
+<meta property="og:image:alt" content="غلاف رواية">
+<link rel="canonical" href="https://seemoova-source.github.io/seven-chapters/n/14-athr.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preload" href="../assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="book">
+<meta property="book:author" content="حمدي خالد">
 </head>
-<body>
+<body class="novel-page">
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="../index.html">رواية الـ٧ فصول</a>
-  <a class="toc-btn" href="#toc">الفهرس</a>
+  <nav class="nav"><a href="../index.html">الرئيسية</a><a href="../genres.html">الأنواع</a><a href="../index.html#most-read">الأكثر قراءة</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة</a></nav>
+  <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>
 <main class="wrap">
   <article class="hero">
@@ -34,9 +40,32 @@
       <h1 class="n-title">اللي ما سابش أثر</h1>
       <p class="ded"></p>
       <p class="by">تأليف حمدي خالد</p>
-      <div class="chips"><span class="chip">رواية تاريخية</span><span class="chip">٧ فصول</span></div>
+      <div class="chips">
+        <span class="chip">رواية تاريخية</span>
+        <span class="chip">٧ فصول</span>
+        <span class="chip">١١٣٧٣ كلمة</span>
+        <span class="chip">٦٠ دقائق قراءة</span>
+      </div>
+      <div class="actions">
+        <button class="act fav-btn" type="button" data-fav="14-athr">☆ المفضلة</button>
+        <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-print>حفظ PDF</button>
+        <button class="act" type="button" data-done>تمت القراءة</button>
+        <a class="act" href="../qr/14-athr.svg" target="_blank" rel="noopener">QR</a>
+      </div>
+      <div class="reader-tools">
+        <span>حجم الخط</span>
+        <button class="icon-btn" type="button" data-font="-">أ−</button>
+        <button class="icon-btn" type="button" data-font="0">أ</button>
+        <button class="icon-btn" type="button" data-font="+">أ+</button>
+      </div>
     </div>
   </article>
+
+  <div class="resume" id="resume" hidden>
+    <span>فيه مكان وقفت عنده قبل كده.</span>
+    <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
+  </div>
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
     <h2>الفهرس</h2>
@@ -52,7 +81,7 @@
     </ol>
   </nav>
 
-<section class="chap reveal" style="--i:0" id="ch1">
+<section class="chap reveal" style="--i:0" id="ch1" data-chapter="1">
 <div class="h"><span>الفصل الأول</span><h2>بقعةُ ضوءٍ في ياقةٍ سوداء</h2><em>✦ ✦ ✦</em></div>
 <p class="">لم أعرف، في شتاء سنة ١٩٤٦، يوم دخلتُ غرفةَ الملابس في مسرح «النجمة»، أن للمعاطف ذاكرةً مثل ذاكرة الناس. كنتُ في التاسعة عشرة، أحملُ كيسًا قماشيًّا فيه قميصان، وأقفُ في نهاية ممرٍّ ضيّق تفوح منه رائحة خشبٍ مبلول وطلاءٍ قديم. فتح لي الرجلُ البابَ قبل أن أطرق، كأنه كان يسمع خطواتي من الجهة الأخرى، وقال: «أنت الذي أرسلته أمك؟». قلتُ: نعم. قال: «المسرح يحتاج يدًا تعرف الإبرة، فهل تعرفها؟». رفعتُ كفّي أمامه كأنني أقدّم شهادة، فابتسم ابتسامةً قصيرة، وأدخلني.</p>
 <p class="">كانت المدينة في تلك السنة خارجةً من حربٍ أنهكت جيوب الناس، والبريطانيون ما زالوا في ثكناتهم على طرفها، والترام يمرّ أمام باب المسرح كل ربع ساعة فيُسمع صريره داخل الغرفة كأنه تنفّسٌ ثقيل. وكان الممثلون يتحدثون في الممر عن «الصندوق العجيب» الذي يفتح في الصالات ويأخذ الناس من المسارح، ويقولون إن المسرح سيبقى لأن السينما لا تُصافح أحدًا.</p>
@@ -84,7 +113,7 @@
 <nav class="chapnav"><a class="off" href="#ch1" aria-hidden="true"><span>الفصل السابق</span><b>—</b></a><a class="next" href="#ch2"><span>الفصل التالي</span><b>خيطٌ أحمر في جيب الدور</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch2">
+<section class="chap reveal" style="--i:0" id="ch2" data-chapter="2">
 <div class="h"><span>الفصل الثاني</span><h2>خيطٌ أحمر في جيب الدور</h2><em>✦ ✦ ✦</em></div>
 <p class="">في سنة ١٩٤٧، في صباحٍ ممطر، جاءت نور إلى المسرح تحمل حقيبةً أكبر من كتفها، وتقف في المدخل تنفض الماء عن شعرها بعنايةٍ كأنها تخشى أن يبتلّ شيءٌ آخر غير شعرها. كانت تلبس معطفًا رخيصًا بلونٍ بنّي، وقد رفعت ياقته إلى أذنيها، وكانت تحتها ثوبٌ مدرسي مخيطٌ في البيت. رأيتُها من نافذة الغرفة، فقلتُ لأنور: «جاءت». قال دون أن يرفع رأسه عن الخياطة: «كلهم يجيئون في المطر. لا أعرف لماذا. كأن الخشبة لا تفتح بابها إلا لمن ابتلّ قبلها».</p>
 <p class="">كان اسمها نور، وكانت في الرابعة والعشرين، وكان دورها الأول: خادمةٌ في مسرحية «البيت الذي يتنفّس»، لها أحد عشر سطرًا في الفصل الأول، ثم تختفي، ثم تعود في الفصل الأخير بجملةٍ واحدة. قالت لي وهي تنظر إلى الأرض: «أحد عشر سطرًا. عددتُها مئة مرة». قلتُ: «وهل حفظتِها؟». قالت: «حفظتُها منذ الأسبوع الماضي، وأنا أعيدها كل ليلة قبل النوم، وأخاف أن أنساها حين يقف أمامي الناس». قلتُ: «لن تنسيها». قالت: «كيف تعرف؟». لم أجب. لم يكن عندي جواب، لكنني كنتُ قد بدأتُ أعرف أن الخوف في هذا المكان لا يُطرد بالكلام، وإنما بشيءٍ صغير يُلمس باليد.</p>
@@ -111,7 +140,7 @@
 <nav class="chapnav"><a class="prev" href="#ch1"><span>الفصل السابق</span><b>بقعةُ ضوءٍ في ياقةٍ سوداء</b></a><a class="next" href="#ch3"><span>الفصل التالي</span><b>دبوسان في كتف من عاد بعد ثلاثين سنة</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch3">
+<section class="chap reveal" style="--i:0" id="ch3" data-chapter="3">
 <div class="h"><span>الفصل الثالث</span><h2>دبوسان في كتف من عاد بعد ثلاثين سنة</h2><em>✦ ✦ ✦</em></div>
 <p class="">عاد صفوت في خريف سنة ١٩٤٩، ودخل المسرح من الباب الخلفي، لأن الباب الأمامي كان قد أُغلق بالطلاء الأحمر قبل العرض بيومين. كان في الخمسين، لكنه يمشي كأنه في الأربعين، يلبس بدلةً رمادية من قماشٍ إنجليزي، ويحمل في يده عصًا لا يحتاجها. جاء معه رجلان: سكرتيرٌ يحمل حقيبة، وخيّاطٌ يحمل شريط قياس. لم يسلّم على أحدٍ من العاملين، ولم ينظر إلى الخشبة، وإنما نظر إلى المقاعد الفارغة، وقال: «صغيرة». قال له المدير: «هي صغيرة، لكنها تصدق». قال صفوت: «الصدق لا يدفع أجورًا».</p>
 <p class="">كان قد بدأ هنا سنة ١٩٢٣، في دورٍ صغير: رسولٌ يدخل ويقول جملتين ويخرج. وكان هو الذي لبس المعطف بعد صابر وحسن. ثم سافر إلى الإسكندرية، ثم إلى الأفلام، ثم صار وجهًا يعرفه الناس في الصور المعلّقة أمام دور السينما. وكان يعود الآن ليلعب البطولة في مسرحية «الرجل الذي نسي اسمه»، على أن يتقاسم الإيراد مع المدير مناصفةً.</p>
@@ -140,7 +169,7 @@
 <nav class="chapnav"><a class="prev" href="#ch2"><span>الفصل السابق</span><b>خيطٌ أحمر في جيب الدور</b></a><a class="next" href="#ch4"><span>الفصل التالي</span><b>صناديق تُباع في نهاية الموسم</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch4">
+<section class="chap reveal" style="--i:0" id="ch4" data-chapter="4">
 <div class="h"><span>الفصل الرابع</span><h2>صناديق تُباع في نهاية الموسم</h2><em>✦ ✦ ✦</em></div>
 <p class="">في السادس والعشرين من يناير سنة ١٩٥٢، كان المسرح يعرض مسرحيةً كوميدية في الساعة الثامنة، وكانت الصالة نصف فارغة. كنا نعرف أن في وسط المدينة شيئًا يحدث، لأن الترام توقف قبل المسرح بمحطتين، ولأن رجالًا يمشون بسرعة في الشارع ولا ينظرون إلى لوحات الإعلانات. ثم سمعنا الصوت: ليس انفجارًا واحدًا، وإنما أصواتٌ متتابعة، بعيدةً في البداية ثم أقرب. خرج المدير إلى الشارع وعاد بعد ربع ساعة، ووجهه أصفر، وقال: «نُغلق الستار».</p>
 <p class="">لم يعرض المسرح بعد ذلك أربعة عشر يومًا. كان الدخان يصل إلى الممر في الصباح، والرماد يجلس على حبال الكواليس كأنه غبار رمادي، وكانت أمي تفتح الراديو في البيت وتسمع أخبارًا لا تفهمها، ثم تُغلقه وتقول: «الدنيا تتغيّر، ونحن نُصلح أثوابًا».</p>
@@ -168,7 +197,7 @@
 <nav class="chapnav"><a class="prev" href="#ch3"><span>الفصل السابق</span><b>دبوسان في كتف من عاد بعد ثلاثين سنة</b></a><a class="next" href="#ch5"><span>الفصل التالي</span><b>شمعةٌ في ليلة انقطاع الكهرباء</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch5">
+<section class="chap reveal" style="--i:0" id="ch5" data-chapter="5">
 <div class="h"><span>الفصل الخامس</span><h2>شمعةٌ في ليلة انقطاع الكهرباء</h2><em>✦ ✦ ✦</em></div>
 <p class="">في خريف سنة ١٩٥٦، صارت المدينة تُطفئ أنوارها في المساء. كان الراديو يعلن في نشرة الثامنة أن على الناس أن يُغلقوا النوافذ وأن يُخفوا المصابيح، وكانت الشوارع تُظلم دفعةً واحدة كأن يدًا كبيرة مرّت على مفتاح. قال المدير إن المسرح سيُغلق، فاعترض الممثلون، وقالت الممثلة الكبيرة إن الناس في هذه الليالي أحوج إلى حكايةٍ من أي وقتٍ مضى، فاتفقوا على أن نعرض على ضوء الشموع، وأن يكون الدخول مجانًا لكل من يحمل بطاقة تموين.</p>
 <p class="">كان في الفرقة فتاة اسمها هدى، في الثانية والعشرين، تعمل في المسرح منذ سنة في أدوار صامتة: تمرّ في الخلف، تحمل صينية، تخرج. وكان المدير قد وعدها بدورٍ في المسرحية الجديدة: بنتٌ تعود إلى بيت أبيها بعد غياب. وكانت ليلتها الأولى.</p>
@@ -196,7 +225,7 @@
 <nav class="chapnav"><a class="prev" href="#ch4"><span>الفصل السابق</span><b>صناديق تُباع في نهاية الموسم</b></a><a class="next" href="#ch6"><span>الفصل التالي</span><b>أصغر من وقف على الخشبة</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch6">
+<section class="chap reveal" style="--i:0" id="ch6" data-chapter="6">
 <div class="h"><span>الفصل السادس</span><h2>أصغر من وقف على الخشبة</h2><em>✦ ✦ ✦</em></div>
 <p class="">في شتاء سنة ١٩٥٩، كان في الممر راديو صغير يفتحه عامل الإضاءة كل مساء قبل العرض. وفي تلك السنة، صار الراديو يتحدث كثيرًا عن «التلفزيون»، وعن مقاهٍ في وسط المدينة تشتري جهازًا فتُغلق أبوابها على الناس، وعن بيوتٍ صغيرة صار فيها شاشة صغيرة. قال لي الممثل الكبير إن المسرح سينتهي بعد عشر سنين. قلتُ: «وماذا نفعل؟». قال: «نعمل حتى تنتهي العشر سنين».</p>
 <p class="">كان عدد الجمهور يتناقص. في بعض الليالي كان في الصالة خمسة عشر شخصًا، ومعظمهم من أهل الحي، وأطفالٌ يدخلون مجانًا. بدأ المدير يفكر في تحويل المسرح إلى سينما، وقال إن السينما تُدرّ مالًا. وقالت الممثلة الكبيرة إن السينما تحتاج شاشة، والمسرح يحتاج رجلًا يقف، وأن بين الاثنين فرقًا لا يُبنى بالمال.</p>
@@ -229,7 +258,7 @@
 <nav class="chapnav"><a class="prev" href="#ch5"><span>الفصل السابق</span><b>شمعةٌ في ليلة انقطاع الكهرباء</b></a><a class="next" href="#ch7"><span>الفصل التالي</span><b>الدولاب الأخير يُفرَّغ</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch7">
+<section class="chap reveal" style="--i:0" id="ch7" data-chapter="7">
 <div class="h"><span>الفصل السابع</span><h2>الدولاب الأخير يُفرَّغ</h2><em>✦ ✦ ✦</em></div>
 <p class="">مات أنور في آخر يناير سنة ١٩٦٠، في بيته، في نومه، ولم يكن في الغرفة أحد. وجدوه في الصباح، وكانت يده ممدودة إلى الجانب كأنه يبحث عن شيء على المنضدة. حملنا معه الصورة الصغيرة لصابر، وبطاقةً كانت في جيبه مكتوبًا عليها اسم مسرحية قديمة، ودفترًا صغيرًا لم يكن فيه إلا أرقام: مقاسات، وأعداد، وتواريخ. وحين فتحتُ الدفتر، وجدتُ في صفحته الأولى جملةً بخطٍّ رديء: «الغرفة تحتاج من يحمل المفتاح، لا من يعرف الباب».</p>
 <p class="">صلى عليه في مسجد الحي خمسة عشر رجلًا، بينهم سبعة ممثلين وثلاثة عمال. لم يكن في الجنازة أحدٌ من الجمهور، لأن الجمهور لا يعرف أسماء من يخيطون. وحين حملنا النعش، قال الممثل الكبير: «هذا الرجل ألبس نصف المدينة». قلتُ: «ونصف المدينة لا تعرف اسمه». قال: «هذه هي المهنة».</p>
@@ -291,7 +320,8 @@
     <a class="mid" href="../index.html"><span>كل</span><b>الروايات</b></a><a href="13-shaqqa.html"><span>الرواية التالية</span><b>الشقة اللي بتمشي</b></a>
   </nav>
 
-  <footer class="foot"><span class="orn">✦</span>رواية الـ٧ فصول — تأليف حمدي خالد</footer>
+  <footer class="foot"><span class="orn">✦</span><nav class="foot-nav"><a href="../index.html">الروايات</a><a href="../genres.html">الأنواع</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p></footer>
+
 </main>
 <a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
 <script src="../assets/site.js"></script>

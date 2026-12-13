@@ -1,33 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""يبني صفحات موقع «رواية الـ٧ فصول» من data/novels.json.
+"""يبني موقع «رواية الـ٧ فصول» من data/novels.json.
 
-كل رواية عنصر واحد في data/novels.json، ونص كل فصل في ملف .txt مستقل
-(سطر لكل فقرة). هذا الملف يقرأ البيانات ويكتب index.html و n/<slug>.html.
+  python3 tools/build_site.py
 
-    python3 tools/build_site.py
+يكتب: index.html، n/<slug>.html، genres.html، about.html، suggest.html، 404.html،
+sitemap.xml، robots.txt، manifest.webmanifest، sw.js، qr/<slug>.svg، assets/icon.svg
 """
-import json, os, re, html, sys
+import json, os, re, html, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "novels.json")
+BASE_URL = "https://seemoova-source.github.io/seven-chapters"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E"
            "%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E")
 ORNAMENT = "✦ ✦ ✦"
-
-
-def genre_label(novel):
-    g = (novel.get("genre") or "").strip()
-    if not g:
-        return ""
-    if g.startswith("رواية"):
-        return g
-    return "رواية " + g
+SITE_TITLE = "رواية الـ٧ فصول"
 
 
 def esc(t):
-    return html.escape(t, quote=False)
+    return html.escape(t or "", quote=False)
 
 
 def is_dlg(t):
@@ -39,17 +32,6 @@ def ar_digits(n):
     return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
 
 
-def count_phrase(n, one, two, few, many):
-    """صيغة عربية سليمة للعدد: رواية واحدة / روايتان / ٧ روايات / ١١ رواية."""
-    if n == 1:
-        return one
-    if n == 2:
-        return two
-    if 3 <= n <= 10:
-        return few % ar_digits(n)
-    return many % ar_digits(n)
-
-
 UNITS = ["", "واحدة", "اثنتان", "ثلاث", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع"]
 TEENS = {11: "إحدى عشرة", 12: "اثنتا عشرة", 13: "ثلاث عشرة", 14: "أربع عشرة", 15: "خمس عشرة",
          16: "ست عشرة", 17: "سبع عشرة", 18: "ثماني عشرة", 19: "تسع عشرة"}
@@ -58,7 +40,6 @@ TENS = {20: "عشرون", 30: "ثلاثون", 40: "أربعون", 50: "خمسو�
 
 
 def ar_words(n):
-    """رقم بالكلام للعرض: ثلاث عشرة، ثمان وثلاثون…"""
     if n <= 10:
         return UNITS[n] if n else "صفر"
     if n < 20:
@@ -67,6 +48,16 @@ def ar_words(n):
         t, u = (n // 10) * 10, n % 10
         return TENS[t] if not u else "%s و%s" % (UNITS[u], TENS[t])
     return ar_digits(n)
+
+
+def count_phrase(n, one, two, few, many):
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    if 3 <= n <= 10:
+        return few % ar_digits(n)
+    return many % ar_digits(n)
 
 
 def novel_count(n):
@@ -83,28 +74,41 @@ def chapter_count(n):
     return count_phrase(n, "فصل واحد", "فصلان", "%s فصول", "%s فصلًا")
 
 
+def genre_label(novel):
+    g = (novel.get("genre") or "").strip()
+    if not g:
+        return ""
+    return g if g.startswith("رواية") else "رواية " + g
+
+
 def load():
     with open(DATA, encoding="utf-8") as f:
         return json.load(f)
 
 
 def read_chapter(rel):
-    path = os.path.join(ROOT, rel)
-    with open(path, encoding="utf-8") as f:
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
         return [ln.rstrip("\n") for ln in f if ln.strip()]
 
 
 def cover_path(novel):
-    """يرجّح نسخة webp الخفيفة إن وُجدت، وإلا الأصل."""
     c = novel.get("cover") or ""
     if not c:
         return None
-    stem, ext = os.path.splitext(c)
-    webp = stem + ".webp"
-    if os.path.exists(os.path.join(ROOT, webp)):
-        return webp
-    if os.path.exists(os.path.join(ROOT, c)):
-        return c
+    stem = os.path.splitext(c)[0]
+    for cand in (stem + ".webp", c, stem + ".png", stem + ".jpg"):
+        if os.path.exists(os.path.join(ROOT, cand)):
+            return cand
+    return None
+
+
+def og_cover(novel):
+    """صورة المشاركة: png/jpg لأن واتساب وفيسبوك ما بيحبوش webp."""
+    c = novel.get("cover") or ""
+    stem = os.path.splitext(c)[0]
+    for cand in (stem + ".png", stem + ".jpg", stem + ".webp", c):
+        if cand and os.path.exists(os.path.join(ROOT, cand)):
+            return cand
     return None
 
 
@@ -112,24 +116,196 @@ def has_cover(novel):
     return cover_path(novel) is not None
 
 
-def cover_block(novel, prefix="", cls="", eager=False, vt=None):
+def cover_block(novel, prefix="", cls="", eager=False, vt=False):
     vt_attr = ' style="view-transition-name:vt-%s"' % novel["slug"] if vt else ""
     if has_cover(novel):
         return ('<div class="cover %s"%s><img src="%s%s" alt="غلاف رواية %s" loading="%s" decoding="async"></div>'
-                % (cls, vt_attr, prefix, cover_path(novel), esc(novel["title"]), "eager" if eager else "lazy"))
+                % (cls, vt_attr, prefix, cover_path(novel), esc(novel["title"]),
+                   "eager" if eager else "lazy"))
     return ('<div class="cover ph %s"%s role="img" aria-label="غلاف رواية %s">'
             '<div class="ph-in"><span class="orn">✦</span><span class="ph-title">%s</span></div></div>'
             % (cls, vt_attr, esc(novel["title"]), esc(novel["title"])))
 
 
 def display_order(novels):
-    """الأحدث أولًا: تاريخ الإضافة، ثم رقم الترتيب."""
     return sorted(novels, key=lambda n: (n.get("added", ""), n.get("order", 0)), reverse=True)
 
+
+# ---------------------------------------------------------------- chrome
+
+NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
+       ("index.html#most-read", "الأكثر قراءة", ""), ("about.html", "عن الكاتب", "about"),
+       ("suggest.html", "اقترح فكرة", "suggest")]
+
+
+def topbar(prefix, active=""):
+    links = "".join('<a href="%s%s"%s>%s</a>'
+                    % (prefix, href, ' class="on"' if key and key == active else "", esc(label))
+                    for href, label, key in NAV)
+    return """<header class="topbar">
+  <a class="brand" href="%(p)sindex.html">%(site)s</a>
+  <nav class="nav">%(links)s</nav>
+  <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
+</header>""" % {"p": prefix, "site": SITE_TITLE, "links": links}
+
+
+def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class=""):
+    og = ""
+    if og_image:
+        og = ('<meta property="og:image" content="%s/%s">\n'
+              '<meta property="og:image:alt" content="غلاف رواية">\n' % (BASE_URL, og_image))
+    can = '<link rel="canonical" href="%s/%s">\n' % (BASE_URL, canonical) if canonical else ""
+    return """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s">
+<meta name="theme-color" content="#0a0908">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="%(site)s">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+%(og)s%(can)s<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="%(fav)s">
+<link rel="manifest" href="%(p)smanifest.webmanifest">
+<link rel="apple-touch-icon" href="%(p)sassets/icon-192.png">
+<link rel="preload" href="%(p)sassets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="%(p)sassets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="%(p)sassets/fonts.css">
+<link rel="stylesheet" href="%(p)sassets/site.css">
+%(extra)s</head>
+<body class="%(body_class)s">
+<div class="cursor-light" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+%(topbar)s
+<main class="wrap">
+%(body)s
+</main>
+<a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
+<script src="%(p)sassets/site.js"></script>
+</body>
+</html>
+""" % {"title": esc(title), "desc": esc(desc), "og": og, "can": can, "fav": FAVICON,
+       "p": prefix, "extra": extra_head, "topbar": topbar(prefix, active), "body": body,
+       "site": SITE_TITLE, "body_class": body_class}
+
+
+def foot(prefix=""):
+    return ('<footer class="foot">'
+            '<span class="orn">✦</span>'
+            '<nav class="foot-nav">'
+            '<a href="%sindex.html">الروايات</a>'
+            '<a href="%sgenres.html">الأنواع</a>'
+            '<a href="%sabout.html">عن الكاتب</a>'
+            '<a href="%ssuggest.html">اقترح فكرة رواية</a>'
+            '</nav>'
+            '<p>%s — تأليف حمدي خالد</p>'
+            '</footer>' % (prefix, prefix, prefix, prefix, SITE_TITLE))
+
+
+# ---------------------------------------------------------------- home
+
+def card_html(n, idx):
+    return ('<div class="card-wrap reveal" style="--i:%d" data-added="%s" data-order="%d" '
+            'data-title="%s" data-genre="%s" data-slug="%s">\n'
+            '  <a class="card" href="n/%s.html">\n'
+            '    %s\n'
+            '    <h3>%s</h3>\n'
+            '    <p class="genre">%s</p>\n'
+            '    <p class="line">%s</p>\n'
+            '    <span class="meta">%s</span>\n'
+            '  </a>\n'
+            '  <button class="fav-btn" type="button" data-fav="%s" aria-label="أضف للمفضلة" '
+            'aria-pressed="false" title="المفضلة">☆</button>\n'
+            '</div>' % (idx, n.get("added", ""), n.get("order", 0), esc(n["title"]),
+                        esc((n.get("genre") or "").strip()), n["slug"], n["slug"],
+                        cover_block(n, eager=idx < 4, vt=True), esc(n["title"]),
+                        esc(genre_label(n)), esc(n.get("tagline", "")),
+                        chapter_count(len(n["chapters"])), n["slug"]))
+
+
+def page_index(data):
+    site = data["site"]
+    novels = data["novels"]
+    ordered = display_order(novels)
+    cards = "\n".join(card_html(n, i) for i, n in enumerate(ordered))
+
+    from collections import Counter
+    gc = Counter((n.get("genre") or "").strip() for n in novels if (n.get("genre") or "").strip())
+    genres = sorted(gc, key=lambda g: (-gc[g], g))
+    tabs = ['<button type="button" class="on" data-genre="all">الكل <i>%s</i></button>' % ar_digits(len(novels))]
+    for g in genres:
+        tabs.append('<button type="button" data-genre="%s">%s <i>%s</i></button>' % (esc(g), esc(g), ar_digits(gc[g])))
+    tabs.append('<button type="button" data-genre="__fav">المفضلة <i>☆</i></button>')
+    tabs = "\n      ".join(tabs)
+
+    latest = ordered[:4]
+    latest_cards = "\n".join(
+        '<a class="mini" href="n/%s.html">%s<span>%s</span></a>' % (n["slug"], cover_block(n), esc(n["title"]))
+        for n in latest)
+
+    body = """  <header class="mast">
+    <p class="kicker">تأليف %(author)s</p>
+    <h1 class="site-title">%(site)s</h1>
+    <p class="tag">%(intro)s</p>
+    <div class="count" id="count">%(count)s</div>
+    <div class="search">
+      <input id="q" type="search" placeholder="ابحث باسم الرواية أو بالنوع…" aria-label="ابحث باسم الرواية أو بالنوع">
+    </div>
+  </header>
+
+  <div class="rule"><i>✦</i></div>
+
+  <section class="latest" aria-labelledby="latest-h">
+    <h2 id="latest-h">أحدث الإضافة</h2>
+    <div class="latest-row">%(latest)s</div>
+  </section>
+
+  <section class="most-read" id="most-read" aria-labelledby="mr-h" hidden>
+    <h2 id="mr-h">الأكثر قراءة</h2>
+    <ol class="mr-list" id="mr-list"></ol>
+  </section>
+
+  <div class="genres" role="group" aria-label="تصفية حسب النوع">
+      %(tabs)s
+  </div>
+
+  <div class="sortbar" role="group" aria-label="ترتيب الروايات">
+    <button type="button" data-sort="newest" class="on">الأحدث</button>
+    <button type="button" data-sort="oldest">الأقدم</button>
+    <button type="button" data-sort="alpha">أبجدي</button>
+  </div>
+
+  <section class="shelf">
+%(cards)s
+  </section>
+  <p class="nores" id="nores" hidden>لا توجد رواية مطابقة</p>
+
+  %(foot)s
+""" % {"author": esc(site["author"]), "site": esc(site["title"]), "intro": esc(site["intro"]),
+       "count": esc(novel_count(len(novels))), "latest": latest_cards, "tabs": tabs,
+       "cards": cards, "foot": foot("")}
+
+    return page("%s — تأليف %s" % (site["title"], site["author"]),
+                site["intro"], body, prefix="", active="home",
+                og_image=og_cover(ordered[0]) if ordered else None, canonical="index.html")
+
+
+# ---------------------------------------------------------------- novel
 
 def page_novel(novel, prev_n, next_n, site):
     chapters = novel["chapters"]
     ded = "<br>".join(esc(d) for d in novel.get("dedication", []))
+    words = 0
+    for c in chapters:
+        words += len(" ".join(read_chapter(c["file"])).split())
+    if novel.get("lesson"):
+        words += len(" ".join(read_chapter(novel["lesson"]["file"])).split())
+    minutes = max(1, round(words / 190))
+
     toc_items = "\n".join(
         '<li><a href="#ch%d">%s</a></li>' % (i + 1, esc(c["title"])) for i, c in enumerate(chapters))
     if novel.get("lesson"):
@@ -137,8 +313,8 @@ def page_novel(novel, prev_n, next_n, site):
 
     secs = []
     for i, c in enumerate(chapters):
-        paras = read_chapter(c["file"])
-        ps = "\n".join('<p class="%s">%s</p>' % ("dlg" if is_dlg(p) else "", esc(p)) for p in paras)
+        ps = "\n".join('<p class="%s">%s</p>' % ("dlg" if is_dlg(p) else "", esc(p))
+                       for p in read_chapter(c["file"]))
         nav = []
         if i > 0:
             nav.append('<a class="prev" href="#ch%d"><span>الفصل السابق</span><b>%s</b></a>'
@@ -156,15 +332,15 @@ def page_novel(novel, prev_n, next_n, site):
         sub = c.get("subtitle") or ""
         sub_html = '<p class="sub">%s</p>' % esc(sub) if sub else ""
         secs.append(
-            '<section class="chap reveal" style="--i:0" id="ch%d">\n'
+            '<section class="chap reveal" style="--i:0" id="ch%d" data-chapter="%d">\n'
             '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em></div>\n%s\n'
             '<nav class="chapnav">%s</nav>\n</section>'
-            % (i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, ps, "".join(nav)))
+            % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, ps, "".join(nav)))
     secs = "\n\n".join(secs)
 
     if novel.get("lesson"):
-        lp = read_chapter(novel["lesson"]["file"])
-        lps = "\n".join('<p class="%s">%s</p>' % ("dlg" if is_dlg(p) else "", esc(p)) for p in lp)
+        lps = "\n".join('<p class="%s">%s</p>' % ("dlg" if is_dlg(p) else "", esc(p))
+                        for p in read_chapter(novel["lesson"]["file"]))
         secs += ('\n\n<section class="chap lesson reveal" id="lesson">\n'
                  '<div class="h"><span>وبعد الفصول</span><h2>%s</h2><em>%s</em></div>\n%s\n</section>'
                  % (esc(novel["lesson"]["title"]), ORNAMENT, lps))
@@ -179,50 +355,41 @@ def page_novel(novel, prev_n, next_n, site):
 
     end = novel.get("end") or ["تمت"]
     end_html = "".join('<p class="word">%s</p>' % esc(e) for e in end[:1])
-    og_img = ""
-    if has_cover(novel):
-        og_img = ('<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/%s">\n'
-                  % cover_path(novel))
+    url = "%s/n/%s.html" % (BASE_URL, novel["slug"])
     desc = novel.get("tagline") or ("رواية «%s» — سبعة فصول ونهاية مكتملة." % novel["title"])
 
-    return """<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
-<title>%(title)s — %(site)s</title>
-<meta name="description" content="%(desc)s">
-<meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="book">
-<meta property="og:site_name" content="%(site)s">
-<meta property="og:title" content="%(title)s">
-<meta property="og:description" content="%(desc)s">
-%(og_img)s<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="%(fav)s">
-<link rel="preload" href="../assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/site.css">
-</head>
-<body>
-<div class="cursor-light" aria-hidden="true"></div>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"></div>
-<header class="topbar">
-  <a class="brand" href="../index.html">%(site)s</a>
-  <a class="toc-btn" href="#toc">الفهرس</a>
-</header>
-<main class="wrap">
-  <article class="hero">
+    body = """  <article class="hero">
     %(cover)s
     <div class="hmeta">
       <h1 class="n-title">%(title)s</h1>
       <p class="ded">%(ded)s</p>
       <p class="by">تأليف %(author)s</p>
-      <div class="chips"><span class="chip">%(genre)s</span><span class="chip">%(nch)s</span></div>
+      <div class="chips">
+        <span class="chip">%(genre)s</span>
+        <span class="chip">%(nch)s</span>
+        <span class="chip">%(words)s كلمة</span>
+        <span class="chip">%(mins)s دقائق قراءة</span>
+      </div>
+      <div class="actions">
+        <button class="act fav-btn" type="button" data-fav="%(slug)s">☆ المفضلة</button>
+        <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-print>حفظ PDF</button>
+        <button class="act" type="button" data-done>تمت القراءة</button>
+        <a class="act" href="../qr/%(slug)s.svg" target="_blank" rel="noopener">QR</a>
+      </div>
+      <div class="reader-tools">
+        <span>حجم الخط</span>
+        <button class="icon-btn" type="button" data-font="-">أ−</button>
+        <button class="icon-btn" type="button" data-font="0">أ</button>
+        <button class="icon-btn" type="button" data-font="+">أ+</button>
+      </div>
     </div>
   </article>
+
+  <div class="resume" id="resume" hidden>
+    <span>فيه مكان وقفت عنده قبل كده.</span>
+    <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
+  </div>
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
     <h2>الفهرس</h2>
@@ -243,117 +410,243 @@ def page_novel(novel, prev_n, next_n, site):
     %(pager)s
   </nav>
 
-  <footer class="foot"><span class="orn">✦</span>%(site)s — تأليف %(author)s</footer>
-</main>
-<a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
-<script src="../assets/site.js"></script>
-</body>
-</html>
-""" % {
-        "site": esc(site["title"]), "author": esc(site["author"]),
-        "title": esc(novel["title"]), "desc": esc(desc), "og_img": og_img, "fav": FAVICON,
-        "cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True), "ded": ded,
-        "nch": chapter_count(len(chapters)), "genre": esc(genre_label(novel)), "toc": toc_items, "secs": secs,
-        "end": end_html, "orn": ORNAMENT, "pager": "".join(pager),
-    }
+  %(foot)s
+""" % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True), "title": esc(novel["title"]),
+       "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
+       "nch": chapter_count(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
+       "slug": novel["slug"], "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
+       "pager": "".join(pager), "foot": foot("../")}
+
+    extra = ('<meta property="og:type" content="book">\n'
+             '<meta property="book:author" content="%s">\n' % esc(site["author"]))
+    return page("%s — %s" % (novel["title"], site["title"]), desc, body, prefix="../",
+                active="", og_image=og_cover(novel), canonical="n/%s.html" % novel["slug"],
+                extra_head=extra, body_class="novel-page")
 
 
-def page_index(novels, site):
-    ordered = display_order(novels)
+# ---------------------------------------------------------------- genres
+
+def page_genres(data):
+    novels = data["novels"]
+    from collections import Counter, defaultdict
+    by = defaultdict(list)
+    for n in display_order(novels):
+        g = (n.get("genre") or "").strip()
+        if g:
+            by[g].append(n)
+    order = sorted(by, key=lambda g: (-len(by[g]), g))
     cards = []
-    for idx, n in enumerate(ordered):
-        cards.append(
-            '<a class="card reveal" style="--i:%d" href="n/%s.html" data-added="%s" data-order="%d" data-title="%s" data-genre="%s">\n'
-            '  %s\n'
-            '  <h3>%s</h3>\n'
-            '  <p class="genre">%s</p>\n'
-            '  <p class="line">%s</p>\n'
-            '  <span class="meta">%s</span>\n'
-            '</a>' % (idx, n["slug"], n.get("added", ""), n.get("order", 0), esc(n["title"]),
-                      esc((n.get("genre") or "").strip()),
-                      cover_block(n, eager=idx < 4, vt=True), esc(n["title"]), esc(genre_label(n)),
-                      esc(n.get("tagline", "")), chapter_count(len(n["chapters"]))))
-    cards = "\n".join(cards)
+    for i, g in enumerate(order):
+        titles = " · ".join(esc(n["title"]) for n in by[g][:3])
+        more = " و%s" % ar_words(len(by[g]) - 3) if len(by[g]) > 3 else ""
+        cards.append("""<a class="genre-card reveal" style="--i:%d" href="index.html?genre=%s">
+        <span class="g-name">%s</span>
+        <span class="g-count">%s</span>
+        <span class="g-titles">%s%s</span>
+      </a>""" % (i, esc(g), esc(g), novel_count(len(by[g])), titles, more))
+    body = """  <header class="page-head">
+    <p class="kicker">تصفح</p>
+    <h1 class="page-title">الأنواع</h1>
+    <p class="page-sub">%s في %s نوع. اضغط على نوع تشوف رواياته.</p>
+  </header>
+  <div class="genre-grid">
+    %s
+  </div>
+  %s
+""" % (novel_count(len(novels)), ar_words(len(order)), "\n".join(cards), foot(""))
+    return page("الأنواع — %s" % SITE_TITLE,
+                "أنواع روايات حمدي خالد: " + "، ".join(order), body,
+                active="genres", canonical="genres.html")
 
-    # التبويبات تتولّد من أنواع الروايات نفسها
-    from collections import Counter
-    genre_counts = Counter((n.get("genre") or "").strip() for n in novels if (n.get("genre") or "").strip())
-    genres = sorted(genre_counts, key=lambda g: (-genre_counts[g], g))
-    tabs = ['<button type="button" class="on" data-genre="all">الكل <i>%s</i></button>' % ar_digits(len(novels))]
-    for g in genres:
-        tabs.append('<button type="button" data-genre="%s">%s <i>%s</i></button>'
-                    % (esc(g), esc(g), ar_digits(genre_counts[g])))
-    tabs = "\n      ".join(tabs)
-    og_img = ""
-    first = next((n for n in ordered if has_cover(n)), None)
-    if first:
-        og_img = ('<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/%s">\n'
-                  % cover_path(first))
-    intro = site["intro"]
-    count = novel_count(len(novels))
 
-    return """<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
-<title>%(site)s — تأليف %(author)s</title>
-<meta name="description" content="%(desc)s">
-<meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="%(site)s">
-<meta property="og:title" content="%(site)s — تأليف %(author)s">
-<meta property="og:description" content="%(desc)s">
-%(og_img)s<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="%(fav)s">
-<link rel="preload" href="assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-<div class="cursor-light" aria-hidden="true"></div>
-<canvas id="stars" aria-hidden="true"></canvas>
-<main class="wrap">
-  <header class="mast">
-    <p class="kicker">تأليف %(author)s</p>
-    <h1 class="site-title">%(site)s</h1>
-    <p class="tag">%(intro)s</p>
-    <div class="count" id="count">%(count)s</div>
-    <div class="search">
-      <input id="q" type="search" placeholder="ابحث باسم الرواية…" aria-label="ابحث باسم الرواية">
-    </div>
+# ---------------------------------------------------------------- about
+
+def page_about(data):
+    site = data["site"]
+    n = len(data["novels"])
+    bio = ("روائي مصري، يكتب الرواية القصيرة منذ ٢٠١٢. يقدّم هنا %s، كل واحدة سبعة فصول "
+           "ونهاية مكتملة ودرس يخرج من الأحداث." % novel_count(n))
+    body = """  <header class="page-head">
+    <p class="kicker">عن الكاتب</p>
+    <h1 class="page-title">حمدي خالد</h1>
   </header>
 
-  <div class="rule"><i>✦</i></div>
-
-  <div class="genres" role="group" aria-label="تصفية حسب النوع">
-      %(tabs)s
-  </div>
-
-  <div class="sortbar" role="group" aria-label="ترتيب الروايات">
-    <button type="button" data-sort="newest" class="on">الأحدث</button>
-    <button type="button" data-sort="oldest">الأقدم</button>
-    <button type="button" data-sort="alpha">أبجدي</button>
-  </div>
-
-  <section class="shelf">
-%(cards)s
+  <section class="author">
+    <figure class="author-photo">
+      <img src="assets/author.jpg" alt="صورة الكاتب حمدي خالد" width="640" height="800" loading="eager" decoding="async">
+    </figure>
+    <div class="author-text">
+      <p class="bio">%s</p>
+      <p class="author-links">
+        <a class="act" href="index.html">كل الروايات</a>
+        <a class="act" href="genres.html">حسب النوع</a>
+      </p>
+    </div>
   </section>
-  <p class="nores" id="nores" hidden>لا توجد رواية بهذا الاسم</p>
 
-  <footer class="foot"><span class="orn">✦</span>%(site)s — تأليف %(author)s</footer>
-</main>
-<script src="assets/site.js"></script>
-</body>
-</html>
-""" % {
-        "site": esc(site["title"]), "author": esc(site["author"]), "desc": esc(intro),
-        "og_img": og_img, "fav": FAVICON, "intro": esc(intro), "count": esc(count), "cards": cards,
-        "tabs": tabs,
+  %s
+""" % (esc(bio), foot(""))
+    return page("عن الكاتب — %s" % SITE_TITLE,
+                "حمدي خالد — روائي مصري يكتب الرواية القصيرة، %s على الموقع." % novel_count(n),
+                body, active="about", canonical="about.html")
+
+
+# ---------------------------------------------------------------- suggest
+
+def page_suggest(data):
+    body = """  <header class="page-head">
+    <p class="kicker">شارك</p>
+    <h1 class="page-title">اقترح فكرة رواية</h1>
+    <p class="page-sub">اكتب فكرتك، واضغط الزر: هيتفتح بريدك ومعاه الرسالة جاهزة، وتبعت.</p>
+  </header>
+
+  <form class="suggest-form" id="suggest-form">
+    <label>اسمك
+      <input type="text" id="sg-name" required maxlength="80" autocomplete="name">
+    </label>
+    <label>فكرتك
+      <textarea id="sg-idea" rows="6" required maxlength="1200" placeholder="حكاية عن…"></textarea>
+    </label>
+    <button type="submit" class="act primary">افتح البريد وابعت الاقتراح</button>
+    <p class="form-note" id="form-note" role="status">الاقتراح بيروح على بريد الكاتب: <b>tonto45610@gmail.com</b></p>
+    <p class="form-note">لو البريد ما فتحش، انسخ النص وابعته على نفس العنوان.</p>
+  </form>
+
+  %s
+""" % foot("")
+    return page("اقترح فكرة رواية — %s" % SITE_TITLE,
+                "ابعت فكرة رواية للكاتب حمدي خالد.", body, active="suggest", canonical="suggest.html")
+
+
+# ---------------------------------------------------------------- assets
+
+def write_icons():
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#0a0908"/>
+<rect x="40" y="40" width="432" height="432" rx="64" fill="none" stroke="#c9a44c" stroke-width="6" opacity=".55"/>
+<text x="256" y="330" font-size="240" text-anchor="middle" fill="#e6c976" font-family="serif">✦</text>
+</svg>"""
+    with open(os.path.join(ROOT, "assets", "icon.svg"), "w", encoding="utf-8") as f:
+        f.write(svg)
+    try:
+        from PIL import Image, ImageDraw
+        for size in (192, 512):
+            im = Image.new("RGB", (size, size), "#0a0908")
+            d = ImageDraw.Draw(im)
+            m = size // 12
+            d.rectangle([m, m, size - m, size - m], outline="#c9a44c", width=max(2, size // 90))
+            r = size * 0.13
+            cx = cy = size / 2
+            d.polygon([(cx, cy - r), (cx + r * .35, cy - r * .35), (cx + r, cy), (cx + r * .35, cy + r * .35),
+                       (cx, cy + r), (cx - r * .35, cy + r * .35), (cx - r, cy), (cx - r * .35, cy - r * .35)],
+                      fill="#e6c976")
+            im.save(os.path.join(ROOT, "assets", "icon-%d.png" % size))
+    except Exception as e:
+        print("icons:", e)
+
+
+def write_qr(novels):
+    outdir = os.path.join(ROOT, "qr")
+    os.makedirs(outdir, exist_ok=True)
+    try:
+        import segno
+    except ImportError:
+        print("!! segno غير مثبت — مفيش QR")
+        return
+    for n in novels:
+        url = "%s/n/%s.html" % (BASE_URL, n["slug"])
+        qr = segno.make(url, error="m")
+        qr.save(os.path.join(outdir, n["slug"] + ".svg"), scale=8, border=2,
+                dark="#c9a44c", light=None, svgclass=None, lineclass=None, xmldecl=False)
+    print("QR: %d" % len(novels))
+
+
+def write_meta(data):
+    novels = data["novels"]
+    urls = ["index.html", "genres.html", "about.html", "suggest.html"] + \
+           ["n/%s.html" % n["slug"] for n in display_order(novels)]
+    today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
+    items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % items)
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE_URL)
+
+    manifest = {
+        "name": SITE_TITLE + " — " + data["site"]["author"],
+        "short_name": "٧ فصول",
+        "description": data["site"]["intro"],
+        "lang": "ar", "dir": "rtl",
+        "start_url": "./index.html", "scope": "./",
+        "display": "standalone",
+        "background_color": "#0a0908", "theme_color": "#0a0908",
+        "icons": [
+            {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+            {"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+        ],
     }
+    with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=1)
 
+    sw = """const CACHE = 'seven-chapters-v1';
+const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
+  './assets/site.css', './assets/site.js', './assets/fonts.css', './assets/icon-192.png'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(r => {
+      const copy = r.clone();
+      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      return r;
+    }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+    if (r.ok && new URL(req.url).origin === location.origin) {
+      const copy = r.clone();
+      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+    }
+    return r;
+  })));
+});
+"""
+    with open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8") as f:
+        f.write(sw)
+
+
+def write_author_photo():
+    src = "/downloads/1000009597-09313205-9d2684d9.jpg"
+    dst = os.path.join(ROOT, "assets", "author.jpg")
+    if os.path.exists(dst) or not os.path.exists(src):
+        return
+    try:
+        from PIL import Image
+        im = Image.open(src).convert("RGB")
+        # بورتريه ٤:٥ حوالي الوش
+        w, h = im.size
+        cw = int(h * 0.8)
+        cx = int(w * 0.35)
+        left = max(0, min(w - cw, cx - cw // 2))
+        top = 0
+        im = im.crop((left, top, left + cw, top + int(cw / 0.8)))
+        im = im.resize((800, 1000), Image.LANCZOS)
+        im.save(dst, "JPEG", quality=88, optimize=True)
+        print("صورة الكاتب: assets/author.jpg")
+    except Exception as e:
+        print("author photo:", e)
+
+
+# ---------------------------------------------------------------- build
 
 def build():
     data = load()
@@ -361,24 +654,47 @@ def build():
     novels = data["novels"]
     ordered = display_order(novels)
     os.makedirs(os.path.join(ROOT, "n"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
+
+    write_author_photo()
+    write_icons()
+    write_qr(novels)
+    write_meta(data)
 
     for i, n in enumerate(ordered):
         prev_n = ordered[i - 1] if i > 0 else None
         next_n = ordered[i + 1] if i + 1 < len(ordered) else None
-        out = page_novel(n, prev_n, next_n, site)
         with open(os.path.join(ROOT, "n", n["slug"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(out)
+            f.write(page_novel(n, prev_n, next_n, site))
 
-    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(page_index(novels, site))
+    pages = {
+        "index.html": page_index(data),
+        "genres.html": page_genres(data),
+        "about.html": page_about(data),
+        "suggest.html": page_suggest(data),
+    }
+    for name, html_text in pages.items():
+        with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+            f.write(html_text)
 
-    # حذف صفحات روايات لم تعد في الملف
+    # 404
+    body404 = """  <header class="page-head">
+    <p class="kicker">٤٠٤</p>
+    <h1 class="page-title">الصفحة مش موجودة</h1>
+    <p class="page-sub">يمكن الرابط اتغيّر. دي كل الروايات.</p>
+  </header>
+  <p style="text-align:center"><a class="act primary" href="index.html">كل الروايات</a></p>
+  %s""" % foot("")
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(page("مش موجودة — %s" % SITE_TITLE, "الصفحة مش موجودة", body404))
+
     keep = {n["slug"] + ".html" for n in novels}
     for fn in os.listdir(os.path.join(ROOT, "n")):
         if fn.endswith(".html") and fn not in keep:
             os.remove(os.path.join(ROOT, "n", fn))
 
-    print("بُني الموقع: %d رواية، %d فصل" % (len(novels), sum(len(n["chapters"]) for n in novels)))
+    print("بُني الموقع: %d رواية، %d فصل، %d صفحة" % (len(novels),
+          sum(len(n["chapters"]) for n in novels), len(pages) + len(novels) + 1))
     return len(novels)
 
 

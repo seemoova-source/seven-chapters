@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
 <title>الشقة اللي بتمشي — رواية الـ٧ فصول</title>
 <meta name="description" content="تأليف حمدي خالد">
 <meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="book">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="رواية الـ٧ فصول">
-<meta property="og:title" content="الشقة اللي بتمشي">
+<meta property="og:title" content="الشقة اللي بتمشي — رواية الـ٧ فصول">
 <meta property="og:description" content="تأليف حمدي خالد">
-<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/13-shaqqa-front.webp">
+<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/13-shaqqa-front.png">
+<meta property="og:image:alt" content="غلاف رواية">
+<link rel="canonical" href="https://seemoova-source.github.io/seven-chapters/n/13-shaqqa.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preload" href="../assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="book">
+<meta property="book:author" content="حمدي خالد">
 </head>
-<body>
+<body class="novel-page">
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="../index.html">رواية الـ٧ فصول</a>
-  <a class="toc-btn" href="#toc">الفهرس</a>
+  <nav class="nav"><a href="../index.html">الرئيسية</a><a href="../genres.html">الأنواع</a><a href="../index.html#most-read">الأكثر قراءة</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة</a></nav>
+  <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>
 <main class="wrap">
   <article class="hero">
@@ -34,9 +40,32 @@
       <h1 class="n-title">الشقة اللي بتمشي</h1>
       <p class="ded">إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.<br>وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق.</p>
       <p class="by">تأليف حمدي خالد</p>
-      <div class="chips"><span class="chip">رواية تشويقية</span><span class="chip">٧ فصول</span></div>
+      <div class="chips">
+        <span class="chip">رواية تشويقية</span>
+        <span class="chip">٧ فصول</span>
+        <span class="chip">٨٦٣٦ كلمة</span>
+        <span class="chip">٤٥ دقائق قراءة</span>
+      </div>
+      <div class="actions">
+        <button class="act fav-btn" type="button" data-fav="13-shaqqa">☆ المفضلة</button>
+        <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-print>حفظ PDF</button>
+        <button class="act" type="button" data-done>تمت القراءة</button>
+        <a class="act" href="../qr/13-shaqqa.svg" target="_blank" rel="noopener">QR</a>
+      </div>
+      <div class="reader-tools">
+        <span>حجم الخط</span>
+        <button class="icon-btn" type="button" data-font="-">أ−</button>
+        <button class="icon-btn" type="button" data-font="0">أ</button>
+        <button class="icon-btn" type="button" data-font="+">أ+</button>
+      </div>
     </div>
   </article>
+
+  <div class="resume" id="resume" hidden>
+    <span>فيه مكان وقفت عنده قبل كده.</span>
+    <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
+  </div>
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
     <h2>الفهرس</h2>
@@ -51,7 +80,7 @@
     </ol>
   </nav>
 
-<section class="chap reveal" style="--i:0" id="ch1">
+<section class="chap reveal" style="--i:0" id="ch1" data-chapter="1">
 <div class="h"><span>الفصل الأول</span><h2>الشقة رقم أربعة</h2><em>✦ ✦ ✦</em></div>
 <p class="">كان نادر يعمل في شركة نقل أثاث، وكان في السادسة والعشرين، وكان يعرف المدينة من صناديقها. وكان يقول إن من يريد أن يعرف حقيقة بيت، فلا يسأل صاحبه، بل يسأل من نقل له العفش. لأن الرجل قد يكذب في الكلام، ولا يستطيع أن يكذب في صندوق يرفعه.</p>
 <p class="">وفي صباح يوم السبت، وقف مع زميله عبده أمام عمارة في شارع النخيل، وكانت العمارة قديمة، من خمسة طوابق، وواجهتها صفراء، وفي أسفلها دكان مغلق بابه حديدي، وعلى بابه لافتة باهتة. وكان الزبون رجلًا في الأربعين، يقف في الشارع، وينظر إلى ساعته كل دقيقة.</p>
@@ -134,7 +163,7 @@
 <nav class="chapnav"><a class="off" href="#ch1" aria-hidden="true"><span>الفصل السابق</span><b>—</b></a><a class="next" href="#ch2"><span>الفصل التالي</span><b>ساكن جديد</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch2">
+<section class="chap reveal" style="--i:0" id="ch2" data-chapter="2">
 <div class="h"><span>الفصل الثاني</span><h2>ساكن جديد</h2><em>✦ ✦ ✦</em></div>
 <p class="">انتقل نادر إلى الشقة في أول الشهر، وكان معه سرير، وخزانة، وطاولة، وكرسيان، وحقيبة أدوات، وكان قد اشترى دهانًا أبيض، وفرشاة، وكمية من الجبس.</p>
 <p class="">وفي أول يوم، جلس على الأرض، ونظر إلى الغرفة الفارغة، وقال لنفسه إنه في حياته نقل مئات الشقق، ولم يسكن في واحدة كما يسكن إنسان، بل كان يدخل ليحمل، ويخرج. وكان يعرف شكل البيوت من الداخل كما يعرف الرجل الطريق، ولم يكن يعرف كيف يكون الساكن.</p>
@@ -194,7 +223,7 @@
 <nav class="chapnav"><a class="prev" href="#ch1"><span>الفصل السابق</span><b>الشقة رقم أربعة</b></a><a class="next" href="#ch3"><span>الفصل التالي</span><b>أصوات الليل</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch3">
+<section class="chap reveal" style="--i:0" id="ch3" data-chapter="3">
 <div class="h"><span>الفصل الثالث</span><h2>أصوات الليل</h2><em>✦ ✦ ✦</em></div>
 <p class="">في الليلة الثالثة، قرر نادر أن يسهر. جلس على كرسي قريب من الباب، وأطفأ النور، وترك النافذة مفتوحة قليلًا، ووضع هاتفه على الطاولة. وكان الوقت في الحادية عشرة، وكان الشارع قد هدأ.</p>
 <p class="">وفي الثانية إلا ربعًا، سمع صوت درج. كان صوتًا ثقيلًا، بطيئًا، يصعد بجهد، ويتوقف في كل دور. ثم سمع صوت تنفس رجل، وكان قريبًا، ثم سمع مفتاحًا في قفل.</p>
@@ -258,7 +287,7 @@
 <nav class="chapnav"><a class="prev" href="#ch2"><span>الفصل السابق</span><b>ساكن جديد</b></a><a class="next" href="#ch4"><span>الفصل التالي</span><b>الجار الأخير</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch4">
+<section class="chap reveal" style="--i:0" id="ch4" data-chapter="4">
 <div class="h"><span>الفصل الرابع</span><h2>الجار الأخير</h2><em>✦ ✦ ✦</em></div>
 <p class="">في الأسبوع الأول، كتب نادر ثلاث شكاوى: واحدة إلى الحي، وواحدة إلى شركة المياه، وواحدة إلى إدارة البيئة، وكان يكتب كل واحدة في نسختين، ويحتفظ بنسخة، ويضع الأصل في ملف بلاستيكي.</p>
 <p class="">وفي شكوى المياه، كتب: «العدّاد الرئيسي للعمارة يستهلك أكثر من عشر شقق، وفي الطابق الأرضي دكان مغلق يعمل في الليل، ويستهلك ماءً في غسيل الأقمشة، بلا عدّاد مستقل، وبلا ترخيص صناعي. والماء يمرّ في جدار مشترك بين شقة رقم أربعة والشقة المجاورة، وقد تسبّب في رطوبة دائمة وتشقّق الجبس، وقد اضطر ثلاثة سكان إلى الخروج».</p>
@@ -318,7 +347,7 @@
 <nav class="chapnav"><a class="prev" href="#ch3"><span>الفصل السابق</span><b>أصوات الليل</b></a><a class="next" href="#ch5"><span>الفصل التالي</span><b>الأوراق التي جمعها</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch5">
+<section class="chap reveal" style="--i:0" id="ch5" data-chapter="5">
 <div class="h"><span>الفصل الخامس</span><h2>الأوراق التي جمعها</h2><em>✦ ✦ ✦</em></div>
 <p class="">جاءت المعاينة في منتصف الشهر، وكانت في الحادية عشرة صباحًا. وجاء ثلاثة: رجل من شركة المياه، ورجل من الحي، ورجل من الإدارة الهندسية. ووقفوا أمام الدكان المغلق، ونظروا إلى الباب، وكتبوا.</p>
 <p class="">وكان نادر واقفًا معهم، وقال: «الباب مغلق في النهار، ويعمل في الليل». فقال رجل المياه: «ونحن لا نستطيع أن نفتح بابًا مغلقًا». قال نادر: «وأنا عندي أرقام العدّاد». فأخرج دفتره، وقرأ: «ستة آلاف وأربعمائة في يوم كذا، وستة آلاف وأربعمائة وأربعين بعده بيومين». فنظر الرجل إلى الورقة، ثم إلى العدّاد، ثم قال: «هذه أرقامك أنت». قال نادر: «هذه أرقام العدّاد، وأنا صوّرتها». قال: «والأرقام تُراجع من سجل الشركة».</p>
@@ -373,7 +402,7 @@
 <nav class="chapnav"><a class="prev" href="#ch4"><span>الفصل السابق</span><b>الجار الأخير</b></a><a class="next" href="#ch6"><span>الفصل التالي</span><b>من دفع الباب</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch6">
+<section class="chap reveal" style="--i:0" id="ch6" data-chapter="6">
 <div class="h"><span>الفصل السادس</span><h2>من دفع الباب</h2><em>✦ ✦ ✦</em></div>
 <p class="">قبل الشتاء، اشترى نادر مدفأة صغيرة، وأربع مناشف قديمة، ووعاءً معدنيًا أوسع، وكتب في دفتره: «إذا نزل الماء، أنا سأُصوّره في نفس اللحظة، لأن المحكمة لا ترى ما رأيته أمس».</p>
 <p class="">وقال له عبده: «أنت تجهّز نفسك للغرق». قال: «أنا أُجهّز نفسي للدليل».</p>
@@ -432,7 +461,7 @@
 <nav class="chapnav"><a class="prev" href="#ch5"><span>الفصل السابق</span><b>الأوراق التي جمعها</b></a><a class="next" href="#ch7"><span>الفصل التالي</span><b>الساكن الحادي عشر</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch7">
+<section class="chap reveal" style="--i:0" id="ch7" data-chapter="7">
 <div class="h"><span>الفصل السابع</span><h2>الساكن الحادي عشر</h2><em>✦ ✦ ✦</em></div>
 <p class="">أُصلح الجدار في شباط، وكان الإصلاح على حساب شوقي، وبإشراف من الإدارة الهندسية في الحي. وحضر نادر، وكان قد أخذ يومًا من عمله، ووقف ينظر إلى العمال وهم يفتحون الحائط من الجهتين.</p>
 <p class="">وحين فُتح الحائط، ظهر ما لم يكن أحد يتوقعه: كان في داخله أنبوبان، لا أنبوب واحد. الأول قديم من الرصاص، وكان مسدودًا بالأسمنت، والثاني جديد من البلاستيك، وكان قد فُكّ من أعلاه، ولكنه كان ما زال ممدودًا إلى مصرف الشارع، وكان في أسفله ماء راكد.</p>
@@ -493,7 +522,8 @@
     <a href="14-athr.html"><span>الرواية السابقة</span><b>اللي ما سابش أثر</b></a><a class="mid" href="../index.html"><span>كل</span><b>الروايات</b></a><a href="12-maqad.html"><span>الرواية التالية</span><b>مقعد للاعتراض</b></a>
   </nav>
 
-  <footer class="foot"><span class="orn">✦</span>رواية الـ٧ فصول — تأليف حمدي خالد</footer>
+  <footer class="foot"><span class="orn">✦</span><nav class="foot-nav"><a href="../index.html">الروايات</a><a href="../genres.html">الأنواع</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p></footer>
+
 </main>
 <a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
 <script src="../assets/site.js"></script>

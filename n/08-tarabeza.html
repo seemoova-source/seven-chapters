@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js'</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
 <title>طاولة على الرصيف — رواية الـ٧ فصول</title>
 <meta name="description" content="تأليف حمدي خالد">
 <meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="book">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="رواية الـ٧ فصول">
-<meta property="og:title" content="طاولة على الرصيف">
+<meta property="og:title" content="طاولة على الرصيف — رواية الـ٧ فصول">
 <meta property="og:description" content="تأليف حمدي خالد">
-<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/08-tarabeza-front.webp">
+<meta property="og:image" content="https://seemoova-source.github.io/seven-chapters/covers/08-tarabeza-front.png">
+<meta property="og:image:alt" content="غلاف رواية">
+<link rel="canonical" href="https://seemoova-source.github.io/seven-chapters/n/08-tarabeza.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preload" href="../assets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="book">
+<meta property="book:author" content="حمدي خالد">
 </head>
-<body>
+<body class="novel-page">
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="../index.html">رواية الـ٧ فصول</a>
-  <a class="toc-btn" href="#toc">الفهرس</a>
+  <nav class="nav"><a href="../index.html">الرئيسية</a><a href="../genres.html">الأنواع</a><a href="../index.html#most-read">الأكثر قراءة</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة</a></nav>
+  <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>
 <main class="wrap">
   <article class="hero">
@@ -34,9 +40,32 @@
       <h1 class="n-title">طاولة على الرصيف</h1>
       <p class="ded">إلى كل من جلس ليسمع، ولم يكن معه إلا دفتر وقلم.<br>وإلى من كتب اسمًا لا يخصه، فصار بذلك صاحب حق.</p>
       <p class="by">تأليف حمدي خالد</p>
-      <div class="chips"><span class="chip">رواية اجتماعية</span><span class="chip">٧ فصول</span></div>
+      <div class="chips">
+        <span class="chip">رواية اجتماعية</span>
+        <span class="chip">٧ فصول</span>
+        <span class="chip">٨٤٦٩ كلمة</span>
+        <span class="chip">٤٥ دقائق قراءة</span>
+      </div>
+      <div class="actions">
+        <button class="act fav-btn" type="button" data-fav="08-tarabeza">☆ المفضلة</button>
+        <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-print>حفظ PDF</button>
+        <button class="act" type="button" data-done>تمت القراءة</button>
+        <a class="act" href="../qr/08-tarabeza.svg" target="_blank" rel="noopener">QR</a>
+      </div>
+      <div class="reader-tools">
+        <span>حجم الخط</span>
+        <button class="icon-btn" type="button" data-font="-">أ−</button>
+        <button class="icon-btn" type="button" data-font="0">أ</button>
+        <button class="icon-btn" type="button" data-font="+">أ+</button>
+      </div>
     </div>
   </article>
+
+  <div class="resume" id="resume" hidden>
+    <span>فيه مكان وقفت عنده قبل كده.</span>
+    <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
+  </div>
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
     <h2>الفهرس</h2>
@@ -51,7 +80,7 @@
     </ol>
   </nav>
 
-<section class="chap reveal" style="--i:0" id="ch1">
+<section class="chap reveal" style="--i:0" id="ch1" data-chapter="1">
 <div class="h"><span>الفصل الأول</span><h2>الطاولة</h2><em>✦ ✦ ✦</em></div>
 <p class="">في كل يوم خميس، في العاشرة صباحًا، كان رجل في الخمسين يجلس على رصيف شارع مزدحم، خلف طاولة خشبية صغيرة، ويضع عليها كوبين من الشاي، ودفترًا كبيرًا، وقلمًا. وكان يلبس قميصًا أبيض بلا ربطة عنق، وكان يضع في جيبه بطاقة صغيرة مكتوبًا عليها اسمه ووظيفته، ولم يكن يضع ختمًا.</p>
 <p class="">وكان اسمه سامي عبد الرحمن، وكان يعمل في مكتب حكومي في آخر الشارع، في إدارة الشكاوى. وكان يجلس على الرصيف كل خميس من العاشرة إلى الواحدة، ولم يكن يفعل شيئًا رسميًا: لا يستقبل أوراقًا، ولا يوقّع، ولا يختم. كان يجلس، ويشرب الشاي، ويكتب في الدفتر ما يقوله الناس.</p>
@@ -171,7 +200,7 @@
 <nav class="chapnav"><a class="off" href="#ch1" aria-hidden="true"><span>الفصل السابق</span><b>—</b></a><a class="next" href="#ch2"><span>الفصل التالي</span><b>خميس أول</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch2">
+<section class="chap reveal" style="--i:0" id="ch2" data-chapter="2">
 <div class="h"><span>الفصل الثاني</span><h2>خميس أول</h2><em>✦ ✦ ✦</em></div>
 <p class="">في الخميس الثاني، جاء سامي إلى الشارع في التاسعة والنصف، وكان معه زميله، وكان اسمه هشام، وكان في الثلاثين، وكان يحمل كرسيًا مطويًا ودفترًا. ووقف الاثنان في الطرف، بين كشك السجائر ومحل الأحذية، وفتحا الطاولة.</p>
 <p class="">وقال بائع السجائر:</p>
@@ -299,7 +328,7 @@
 <nav class="chapnav"><a class="prev" href="#ch1"><span>الفصل السابق</span><b>الطاولة</b></a><a class="next" href="#ch3"><span>الفصل التالي</span><b>ورقة وقلم</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch3">
+<section class="chap reveal" style="--i:0" id="ch3" data-chapter="3">
 <div class="h"><span>الفصل الثالث</span><h2>ورقة وقلم</h2><em>✦ ✦ ✦</em></div>
 <p class="">في الخميس الثالث، كان في الشارع سبعة عشر نفسًا، وكان في الدفتر أربعة وعشرون اسمًا. وكان سامي قد جلب كرسيين إضافيين، وكان بائع السجائر قد جلب صندوقًا خشبيًا ليجلس عليه من ينتظر.</p>
 <p class="">وفي العاشرة، جاءت امرأة في الخمسين، وجلست، وقالت:</p>
@@ -443,7 +472,7 @@
 <nav class="chapnav"><a class="prev" href="#ch2"><span>الفصل السابق</span><b>خميس أول</b></a><a class="next" href="#ch4"><span>الفصل التالي</span><b>ما لا يدخل الأبواب</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch4">
+<section class="chap reveal" style="--i:0" id="ch4" data-chapter="4">
 <div class="h"><span>الفصل الرابع</span><h2>ما لا يدخل الأبواب</h2><em>✦ ✦ ✦</em></div>
 <p class="">في الخميس الرابع، جاء إلى الطاولة رجل لم يكن يشبه من جاء قبلهم. كان في الأربعين، يلبس قميصًا قديمًا، وكانت يده اليمنى مشلولة قليلًا، وكان يقف بجانب الطاولة ولا يجلس. وقال:</p>
 <p class="dlg">– أنا لا أعرف أقرأ.</p>
@@ -575,7 +604,7 @@
 <nav class="chapnav"><a class="prev" href="#ch3"><span>الفصل السابق</span><b>ورقة وقلم</b></a><a class="next" href="#ch5"><span>الفصل التالي</span><b>المكتب</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch5">
+<section class="chap reveal" style="--i:0" id="ch5" data-chapter="5">
 <div class="h"><span>الفصل الخامس</span><h2>المكتب</h2><em>✦ ✦ ✦</em></div>
 <p class="">في يوم السبت، دخل سامي مكتب المدير في التاسعة. وكان المكتب في الدور الثالث، وكان فيه نافذة تطل على الشارع نفسه، وكان في المكتب خزانة ملفات، وصورة قديمة، وطاولة كبيرة. وكان المدير رجلًا في الخمسين، اسمه لطفي عبد الحميد، وكان يعمل في الإدارة منذ ستة وعشرين سنة.</p>
 <p class="">وقال المدير:</p>
@@ -703,7 +732,7 @@
 <nav class="chapnav"><a class="prev" href="#ch4"><span>الفصل السابق</span><b>ما لا يدخل الأبواب</b></a><a class="next" href="#ch6"><span>الفصل التالي</span><b>الأمر الإداري</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch6">
+<section class="chap reveal" style="--i:0" id="ch6" data-chapter="6">
 <div class="h"><span>الفصل السادس</span><h2>الأمر الإداري</h2><em>✦ ✦ ✦</em></div>
 <p class="">بعد أسبوعين، وصل الأمر الإداري. كان ورقة واحدة، مطبوعة، وفيها أربعة أسطر: «يُكلّف السيد سامي عبد الرحمن، الموظف بإدارة الشكاوى، بالاستماع إلى طلبات المواطنين في قاعة الاستقبال بالدور الأرضي، يوم الخميس من العاشرة إلى الثانية عشرة، ويقدّم تقريرًا شهريًا».</p>
 <p class="">قرأ سامي الورقة، وقرأها مرة أخرى، وتوقف عند كلمة واحدة: «قاعة الاستقبال». وكانت القاعة في الدور الأرضي، وكانت غرفة صغيرة، فيها ثلاثة كراسي، وطاولة، ونافذة عالية لا تُفتح، وباب يفتح على ممر، وأمام الباب موظف أمن يسأل كل من يدخل: «تريد ماذا؟»</p>
@@ -818,7 +847,7 @@
 <nav class="chapnav"><a class="prev" href="#ch5"><span>الفصل السابق</span><b>المكتب</b></a><a class="next" href="#ch7"><span>الفصل التالي</span><b>الطاولة التي بقيت</b></a></nav>
 </section>
 
-<section class="chap reveal" style="--i:0" id="ch7">
+<section class="chap reveal" style="--i:0" id="ch7" data-chapter="7">
 <div class="h"><span>الفصل السابع</span><h2>الطاولة التي بقيت</h2><em>✦ ✦ ✦</em></div>
 <p class="">بعد سنة، صار في المدينة أربع طاولات. واحدة في شارع سامي، وواحدة أمام مكتب في حيّ آخر، وواحدة في سوق، وواحدة في مدخل مستشفى. ولم تكن الطاولات رسمية في كل مكان، وكان بعضها كرسيًا واحدًا ودفترًا، وكان بعضها طاولة خشبية صغيرة مثل طاولة سامي الأولى.</p>
 <p class="">وفي الخميس الأول من الشهر الثاني عشر، جلس سامي في الممر، وكان في الممر ثلاثة كراسي، وكان على الباب ورقة، وكان في الدفتر مائتان وسبعون اسمًا. وفي الثانية عشرة، جاء المدير، وقال:</p>
@@ -964,7 +993,8 @@
     <a href="07-bard.html"><span>الرواية السابقة</span><b>برد على الدور</b></a><a class="mid" href="../index.html"><span>كل</span><b>الروايات</b></a><a href="09-mandoub.html"><span>الرواية التالية</span><b>مندوب آخر دور</b></a>
   </nav>
 
-  <footer class="foot"><span class="orn">✦</span>رواية الـ٧ فصول — تأليف حمدي خالد</footer>
+  <footer class="foot"><span class="orn">✦</span><nav class="foot-nav"><a href="../index.html">الروايات</a><a href="../genres.html">الأنواع</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p></footer>
+
 </main>
 <a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
 <script src="../assets/site.js"></script>
