@@ -948,3 +948,4 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 /* إضافة للشاشة الرئيسية + قراءة من غير نت */
 .foot .install{margin:0 auto 16px;display:block}
 .foot .offline{margin:10px 0 0;font-size:.72rem;letter-spacing:.04em;color:var(--gold);opacity:.85}
+.novel-page .foot{padding-bottom:66px}
