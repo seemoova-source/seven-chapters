@@ -304,6 +304,18 @@ def page_index(data):
     <button type="button" data-sort="alpha">أبجدي</button>
   </div>
 
+  <section class="notify reveal" id="notify">
+    <div class="nt-txt">
+      <h2>بلّغني بالجديد</h2>
+      <p>خلاصة الموقع بتوصل كل رواية جديدة أول ما تنزل. حط اللينك في قارئ RSS أو بوت تليجرام.</p>
+      <p class="nt-seen" id="nt-seen" hidden>اللي فاتك من آخر زيارة: <b id="nt-count"></b> <span id="nt-list"></span></p>
+    </div>
+    <div class="nt-act">
+      <button class="act primary" type="button" data-feed-copy>انسخ لينك الخلاصة</button>
+      <a class="act" href="feed.xml" target="_blank" rel="noopener">افتح الخلاصة</a>
+    </div>
+  </section>
+
   <section class="shelf">
 %(cards)s
   </section>
@@ -1016,6 +1028,33 @@ def build():
   %s""" % foot("")
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(page("مش موجودة — %s" % SITE_TITLE, "الصفحة مش موجودة", body404))
+
+    # خلاصة RSS
+    import datetime as _dt
+    items = []
+    for n in sorted(novels, key=lambda x: str(x.get("added", "")), reverse=True):
+        url = "%s/n/%s.html" % (BASE_URL, n["slug"])
+        items.append("    <item>\n"
+                     "      <title>%s</title>\n"
+                     "      <link>%s</link>\n"
+                     "      <guid isPermaLink=\"true\">%s</guid>\n"
+                     "      <description>%s</description>\n"
+                     "    </item>"
+                     % (esc(n["title"]), url, url, esc(n.get("tagline") or n["title"])))
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+            '  <channel>\n'
+            '    <title>%s</title>\n'
+            '    <link>%s/</link>\n'
+            '    <atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>\n'
+            '    <description>%s</description>\n'
+            '    <language>ar</language>\n'
+            '%s\n'
+            '  </channel>\n'
+            '</rss>\n'
+            % (esc(site["title"]), BASE_URL, BASE_URL, esc(site.get("intro", "")), "\n".join(items)))
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(feed)
 
     keep = {n["slug"] + ".html" for n in novels}
     for fn in os.listdir(os.path.join(ROOT, "n")):

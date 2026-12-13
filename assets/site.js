@@ -336,6 +336,35 @@
     window.addEventListener('pagehide', stopSay);
   }
 
+  /* ---------------- بلّغني بالجديد ---------------- */
+  var nt = document.getElementById('notify');
+  if (nt) {
+    var feedUrl = new URL('feed.xml', location.href).href;
+    var cp = nt.querySelector('[data-feed-copy]');
+    if (cp) cp.addEventListener('click', function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(feedUrl).then(function () { toast('اتنسخ لينك الخلاصة'); },
+          function () { toast(feedUrl); });
+      } else { toast(feedUrl); }
+    });
+    var lastKey = 'sc-lastvisit';
+    var last = parseInt(localStorage.getItem(lastKey) || '0', 10) || 0;
+    var cards = [].slice.call(document.querySelectorAll('.card-wrap[data-added]'));
+    var fresh = cards.filter(function (c) {
+      var d = Date.parse(c.getAttribute('data-added'));
+      return d && last && d > last;
+    });
+    var seen = document.getElementById('nt-seen');
+    if (fresh.length && seen) {
+      seen.hidden = false;
+      document.getElementById('nt-count').textContent = fresh.length;
+      document.getElementById('nt-list').textContent = '— ' + fresh.slice(0, 3).map(function (c) {
+        return c.getAttribute('data-title');
+      }).join('، ') + (fresh.length > 3 ? ' وغيرهم' : '');
+    }
+    try { localStorage.setItem(lastKey, String(Date.now())); } catch (e) {}
+  }
+
   /* ---------------- تحدي الفصول ---------------- */
   var chBox = document.getElementById('challenge');
   if (chBox) {
