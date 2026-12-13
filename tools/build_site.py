@@ -40,7 +40,9 @@ TENS = {20: "عشرون", 30: "ثلاثون", 40: "أربعون", 50: "خمسو�
 
 
 def ar_words(n):
-    if n <= 10:
+    if n == 10:
+        return "عشر"
+    if n < 10:
         return UNITS[n] if n else "صفر"
     if n < 20:
         return TEENS[n]
@@ -48,6 +50,17 @@ def ar_words(n):
         t, u = (n // 10) * 10, n % 10
         return TENS[t] if not u else "%s و%s" % (UNITS[u], TENS[t])
     return ar_digits(n)
+
+
+def chapter_range(novels):
+    """«سبعة فصول» أو «من سبعة إلى ثمانية فصول» حسب الفصول الفعلية."""
+    cs = [len(n.get("chapters") or []) for n in novels if n.get("chapters")]
+    if not cs:
+        return "سبعة فصول"
+    lo, hi = min(cs), max(cs)
+    if lo == hi:
+        return "%s فصول" % ar_words(lo)
+    return "من %s إلى %s فصول" % (ar_words(lo), ar_words(hi))
 
 
 def count_phrase(n, one, two, few, many):
@@ -356,7 +369,7 @@ def page_novel(novel, prev_n, next_n, site):
     end = novel.get("end") or ["تمت"]
     end_html = "".join('<p class="word">%s</p>' % esc(e) for e in end[:1])
     url = "%s/n/%s.html" % (BASE_URL, novel["slug"])
-    desc = novel.get("tagline") or ("رواية «%s» — سبعة فصول ونهاية مكتملة." % novel["title"])
+    desc = novel.get("tagline") or ("رواية «%s» — %s ونهاية مكتملة." % (novel["title"], chapter_range([novel])))
 
     body = """  <article class="hero">
     %(cover)s
@@ -464,8 +477,8 @@ def page_genres(data):
 def page_about(data):
     site = data["site"]
     n = len(data["novels"])
-    bio = ("روائي مصري، يكتب الرواية القصيرة منذ ٢٠١٢. يقدّم هنا %s، كل واحدة سبعة فصول "
-           "ونهاية مكتملة ودرس يخرج من الأحداث." % novel_count(n))
+    bio = site.get("bio") or ("روائي مصري، يكتب الرواية القصيرة منذ ٢٠١٢. يقدّم هنا %s، كل واحدة %s "
+                              "ونهاية مكتملة ودرس يخرج من الأحداث." % (novel_count(n), chapter_range(data["novels"])))
     body = """  <header class="page-head">
     <p class="kicker">عن الكاتب</p>
     <h1 class="page-title">حمدي خالد</h1>

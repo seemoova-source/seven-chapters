@@ -2,7 +2,8 @@
  "site": {
   "title": "رواية الـ٧ فصول",
   "author": "حمدي خالد",
-  "intro": "روايات جديدة، كل واحدة سبعة فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد."
+  "intro": "روايات جديدة، كل واحدة من سبعة إلى ثمانية فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.",
+  "bio": ""
  },
  "novels": [
   {
@@ -870,6 +871,786 @@
      "title": "الدولاب الأخير يُفرَّغ",
      "subtitle": "",
      "file": "data/texts/14-athr/ch07.txt"
+    }
+   ]
+  },
+  {
+   "slug": "15-hagar",
+   "title": "قبل ما الحجر ينشف",
+   "tagline": "حجرٌ ومدينةٌ وطبعةٌ لم تُطلب",
+   "genre": "تشويقية",
+   "cover": "covers/15-hagar-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 15,
+   "source": "sources/15-hagar.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/15-hagar/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "حجرٌ عليه مدينة",
+     "subtitle": "",
+     "file": "data/texts/15-hagar/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "شارعٌ زائد في نسخةٍ لا يعرفها أحد",
+     "subtitle": "",
+     "file": "data/texts/15-hagar/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "رجلٌ لا يطلب شيئًا",
+     "subtitle": "",
+     "file": "data/texts/15-hagar/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ليلة التحميض",
+     "subtitle": "",
+     "file": "data/texts/15-hagar/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ثمن الصمت",
+     "subtitle": "",
+     "file": "data/texts/15-hagar/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "البابُ الذي رُدم",
+     "subtitle": "",
+     "file": "data/texts/15-hagar/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الطبعة التي لم تُطلب",
+     "subtitle": "",
+     "file": "data/texts/15-hagar/ch07.txt"
+    }
+   ]
+  },
+  {
+   "slug": "16-matar",
+   "title": "سبع دقائق من المطر",
+   "tagline": "شارعٌ واحد، وسبعُ عيونٍ تنظر إليه",
+   "genre": "اجتماعية",
+   "cover": "covers/16-matar-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 16,
+   "source": "sources/16-matar.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/16-matar/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الشرفة التي أُغلقت في وجه المطر",
+     "subtitle": "",
+     "file": "data/texts/16-matar/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "كشكٌ بلا مظلة",
+     "subtitle": "",
+     "file": "data/texts/16-matar/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "مظلةٌ لعاملٍ لا يعرف اسمها",
+     "subtitle": "",
+     "file": "data/texts/16-matar/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "سيارةٌ توقفت في منتصف الشارع",
+     "subtitle": "",
+     "file": "data/texts/16-matar/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "عتبةٌ يجلس عليها بوّاب",
+     "subtitle": "",
+     "file": "data/texts/16-matar/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "سطحٌ يجمع الماء",
+     "subtitle": "",
+     "file": "data/texts/16-matar/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "فتحةٌ في الأرض",
+     "subtitle": "",
+     "file": "data/texts/16-matar/ch07.txt"
+    }
+   ]
+  },
+  {
+   "slug": "17-wasla",
+   "title": "آخر وصلة",
+   "tagline": "آخر وردية في سنترال الحيّ",
+   "genre": "اجتماعية",
+   "cover": "covers/17-wasla-front.webp",
+   "dedication": [
+    "إلى من وقف في باب ولم يدخل، وظن أن الباب مغلق.",
+    "وإلى من أبقى الخط مفتوحًا دقيقة أخرى، وهو لا يعرف لماذا."
+   ],
+   "added": "2026-12-13",
+   "order": 17,
+   "source": "sources/17-wasla.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": null,
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "السنترال",
+     "subtitle": "",
+     "file": "data/texts/17-wasla/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الخط المقطوع",
+     "subtitle": "",
+     "file": "data/texts/17-wasla/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "المفتاح الأول",
+     "subtitle": "",
+     "file": "data/texts/17-wasla/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "باب مغلق ستة وعشرين سنة",
+     "subtitle": "",
+     "file": "data/texts/17-wasla/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الحادية عشرة",
+     "subtitle": "",
+     "file": "data/texts/17-wasla/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الوصلة",
+     "subtitle": "",
+     "file": "data/texts/17-wasla/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "بعد منتصف الليل",
+     "subtitle": "",
+     "file": "data/texts/17-wasla/ch07.txt"
+    }
+   ]
+  },
+  {
+   "slug": "23-taman",
+   "title": "التمن بعد الاستعمال",
+   "tagline": "ثلاثة محلات، ومحلٌّ جديد في أول الشارع",
+   "genre": "ساخرة",
+   "cover": "covers/23-taman-front.webp",
+   "dedication": [
+    "إلى من دفع أكثر من تمنه، ثم مشى.",
+    "وإلى من قال: الباقي للي بعدي، وهو لا يعرف من هو الذي بعدي."
+   ],
+   "added": "2026-12-13",
+   "order": 18,
+   "source": "sources/23-taman.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": null,
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "تلات محلات",
+     "subtitle": "",
+     "file": "data/texts/23-taman/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الباقي للي بعدي",
+     "subtitle": "",
+     "file": "data/texts/23-taman/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "اللي يدفع الأول",
+     "subtitle": "",
+     "file": "data/texts/23-taman/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "حساب على الحيط",
+     "subtitle": "",
+     "file": "data/texts/23-taman/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "اللي مدفعش",
+     "subtitle": "",
+     "file": "data/texts/23-taman/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "آخر يوم في الشهر",
+     "subtitle": "",
+     "file": "data/texts/23-taman/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "تمن مكتوب",
+     "subtitle": "",
+     "file": "data/texts/23-taman/ch07.txt"
+    }
+   ]
+  },
+  {
+   "slug": "24-dawr",
+   "title": "من الدور السابع للأرضي",
+   "tagline": "سجلُّ صيانةٍ لمصعدٍ عاش ستين سنة",
+   "genre": "درامية",
+   "cover": "covers/24-dawr-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 19,
+   "source": "sources/24-dawr.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/24-dawr/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "أول بلاغ من الدور السابع",
+     "subtitle": "",
+     "file": "data/texts/24-dawr/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "حبلٌ يشتكي من الوزن",
+     "subtitle": "",
+     "file": "data/texts/24-dawr/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "سيدة تطلب الأرضي ولا تنزل",
+     "subtitle": "",
+     "file": "data/texts/24-dawr/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ليلة انقطاع الكهرباء",
+     "subtitle": "",
+     "file": "data/texts/24-dawr/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "شقة تُفرَّغ في ثلاث رحلات",
+     "subtitle": "",
+     "file": "data/texts/24-dawr/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "بابٌ لا يُغلق إلا بالكتف",
+     "subtitle": "",
+     "file": "data/texts/24-dawr/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "آخر رحلة في العمارة",
+     "subtitle": "",
+     "file": "data/texts/24-dawr/ch07.txt"
+    }
+   ]
+  },
+  {
+   "slug": "18-ayyam",
+   "title": "سبعة أيام من غير أسماء",
+   "tagline": "حين يصمت الاسم ويبقى الاعتذار",
+   "genre": "اجتماعية",
+   "cover": "covers/18-ayyam-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 20,
+   "source": "sources/18-ayyam.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/18-ayyam/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "مكتب الإعلانات",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "خطاب بلا توقيع",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "سبعة أيام",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الاسم الذي رفض الظهور",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الحروف الصغيرة",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "من يستحق الصفحة الأولى",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الاعتذار الذي لم يُطبع",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "بابٌ مفتوح على الشارع",
+     "subtitle": "",
+     "file": "data/texts/18-ayyam/ch08.txt"
+    }
+   ]
+  },
+  {
+   "slug": "19-arabiya",
+   "title": "أول عربية",
+   "tagline": "ليلة تغيّرت فيها مواعيد القطر",
+   "genre": "درامية",
+   "cover": "covers/19-arabiya-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 21,
+   "source": "sources/19-arabiya.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/19-arabiya/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "اللوحة الجديدة",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "تذكرة إلى أسوان",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الرجل الذي مات على المقعد",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الرحلة مائة وسبعة عشر",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "نموذج اعتراض",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "المقعد الأخير",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ثلاث ساعات تأخير",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "صباح المنشية",
+     "subtitle": "",
+     "file": "data/texts/19-arabiya/ch08.txt"
+    }
+   ]
+  },
+  {
+   "slug": "21-khetab",
+   "title": "خطاب من غير بريد",
+   "tagline": "ورقةٌ تُقرأ بالأصابع قبل الفجر",
+   "genre": "إنسانية",
+   "cover": "covers/21-khetab-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 22,
+   "source": "sources/21-khetab.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/21-khetab/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "الطفل الذي يقرأ بالأصابع",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "الرجل الذي في الزقاق",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "الحقيبة تحت المقعد الثالث",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "مريض في غرفة الأرشيف",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "الألواح الثلاثة",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "ليلة المطبعة",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "العدد الحادي والأربعون",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "أول عدد كتبه بيده",
+     "subtitle": "",
+     "file": "data/texts/21-khetab/ch08.txt"
+    }
+   ]
+  },
+  {
+   "slug": "22-sheta",
+   "title": "الشتا اللي نزل جوه",
+   "tagline": "الترمومتر لا يقول كل شيء",
+   "genre": "إنسانية",
+   "cover": "covers/22-sheta-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 23,
+   "source": "sources/22-sheta.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/22-sheta/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "أربع قراءات في اليوم",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "بيت رقم ١١ في الخريطة",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "نصف درجة في الأسبوع",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "الغرفة التي بابها من حديد",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "من قاسَ انتقل إليه",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "الطفل الذي نام في الجنينة",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "اسم على لوحة المدرسة",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "درجة واحدة في اليد اليمنى",
+     "subtitle": "",
+     "file": "data/texts/22-sheta/ch08.txt"
+    }
+   ]
+  },
+  {
+   "slug": "20-shaft",
+   "title": "شِفت يوم الخميس",
+   "tagline": "مصنعٌ يعرف كل شيء إلا الاسم",
+   "genre": "واقعية",
+   "cover": "covers/20-shaft-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 24,
+   "source": "sources/20-shaft.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/20-shaft/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "أقلّ من أربعة",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "خيط يحترق ولا يصير رمادًا",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "من أدار مفتاح الخزانة",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "مخازن الهدى",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "الاسم الذي في خانة المورّد",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "السجل الذي رفض أن يُمحى",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "اسم على طرف القماش",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "ما قاله المِقصّ في الصباح",
+     "subtitle": "",
+     "file": "data/texts/20-shaft/ch08.txt"
+    }
+   ]
+  },
+  {
+   "slug": "25-riha",
+   "title": "خريطة للريحة",
+   "tagline": "رائحة المطر على التراب الساخن ليست رائحة واحدة، بل أربع رائحة تتوالى: تراب جافّ يبتلّ، ثم غبار يثقل،…",
+   "genre": "واقعية سحرية",
+   "cover": "covers/25-riha-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 25,
+   "source": "sources/25-riha.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/25-riha/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "",
+     "title": "دكان فيه مئة قارورة",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch01.txt"
+    },
+    {
+     "label": "",
+     "title": "الحارة التي تحت الأسفلت",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch02.txt"
+    },
+    {
+     "label": "",
+     "title": "قارورة صفراء لفاطمة",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch03.txt"
+    },
+    {
+     "label": "",
+     "title": "رجل يمشي في حارة مهدمة",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch04.txt"
+    },
+    {
+     "label": "",
+     "title": "أمي التي تعرف القهوة",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch05.txt"
+    },
+    {
+     "label": "",
+     "title": "ليلة الرائحة الأخيرة",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch06.txt"
+    },
+    {
+     "label": "",
+     "title": "رائحة مدينة في معصم",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch07.txt"
+    },
+    {
+     "label": "",
+     "title": "ما يبقى في المعصم",
+     "subtitle": "",
+     "file": "data/texts/25-riha/ch08.txt"
+    }
+   ]
+  },
+  {
+   "slug": "26-qat3a",
+   "title": "القَطْعة الأخيرة",
+   "tagline": "فرقةٌ صامتة، ومترجمةٌ بين لغتين",
+   "genre": "فنية",
+   "cover": "covers/26-qat3a-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 26,
+   "source": "sources/26-qat3a.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/26-qat3a/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "يدٌ تسبق الكلمة",
+     "subtitle": "",
+     "file": "data/texts/26-qat3a/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "تمرينٌ في غرفة بلا صوت",
+     "subtitle": "",
+     "file": "data/texts/26-qat3a/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الجملة التي رفضت يداها ترجمتها",
+     "subtitle": "",
+     "file": "data/texts/26-qat3a/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "المخرج يطلب نبرةً",
+     "subtitle": "",
+     "file": "data/texts/26-qat3a/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "مسوّدة الإشارة",
+     "subtitle": "",
+     "file": "data/texts/26-qat3a/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "قاعةٌ تعلّمت لغةً أخرى",
+     "subtitle": "",
+     "file": "data/texts/26-qat3a/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "إشارةٌ لا تحتاج مترجمًا",
+     "subtitle": "",
+     "file": "data/texts/26-qat3a/ch07.txt"
     }
    ]
   }

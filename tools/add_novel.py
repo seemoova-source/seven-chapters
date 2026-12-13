@@ -59,9 +59,23 @@ def save_data(data):
         f.write("\n")
 
 
+_PAGE_BREAKS = set()
+
+
 def paragraphs_from_docx(path):
+    """فقرات الملف، مع تسجيل مواضع فواصل الصفحات في _PAGE_BREAKS."""
+    global _PAGE_BREAKS
     import docx
-    return [p.text for p in docx.Document(path).paragraphs]
+    from docx.oxml.ns import qn
+    _PAGE_BREAKS = set()
+    d = docx.Document(path)
+    out = []
+    for i, par in enumerate(d.paragraphs):
+        out.append(par.text)
+        for br in par._p.findall(".//" + qn("w:br")):
+            if br.get(qn("w:type")) == "page":
+                _PAGE_BREAKS.add(i)
+    return out
 
 
 def paragraphs_from_txt(path):
@@ -95,63 +109,95 @@ def short_line(text, limit=108):
 
 def parse(path):
     """يستخرج بنية الرواية من ملف الوورد/النص."""
+    global _PAGE_BREAKS
+    _PAGE_BREAKS = set()
     paras = paragraphs_from_docx(path) if path.lower().endswith(".docx") else paragraphs_from_txt(path)
-    ne = [(i, t) for i, t in enumerate(paras) if t.strip()]
+    ne = [(i, t.strip()) for i, t in enumerate(paras) if t.strip()]
     if not ne:
         raise SystemExit("الملف فاضي: " + path)
 
-    # العنوان: أول سطر ليس زخرفة وليس كلمة «رواية» (المؤشرات كلها في نفس القائمة المضغوطة)
+    # فهرس المحتويات: سطر «الفهرس» ثم سطور مرقّمة — يُستبعد من النص
+    toc_titles, toc_span = [], None
+    toc_k = next((k for k, (i, t) in enumerate(ne) if t == "الفهرس"), None)
+    if toc_k is not None:
+        j = toc_k + 1
+        while j < len(ne) and TOC_RE.match(ne[j][1]):
+            toc_titles.append(TOC_RE.sub("", ne[j][1]).strip())
+            j += 1
+        if toc_titles:
+            toc_span = (toc_k, j)
+            ne = [(i, t) for k2, (i, t) in enumerate(ne) if not (toc_k <= k2 < j)]
+    toc_set = set(toc_titles)
+
+    # العنوان: أول سطر ليس زخرفة ولا كلمة «رواية»
     title_k, title = None, None
     for k, (i, t) in enumerate(ne):
-        s = t.strip()
-        if ORNAMENT_RE.match(s) or s == "رواية":
+        if ORNAMENT_RE.match(t) or t in ("رواية", "رواية قصيرة"):
             continue
-        title_k, title = k, s
+        title_k, title = k, t
         break
     if not title:
         raise SystemExit("مش لاقي عنوان الرواية في الملف")
 
-    # بدايات الفصول
+    def after_page_break(k):
+        i = ne[k][0]
+        prev = ne[k - 1][0] if k > 0 else -1
+        return any(j in _PAGE_BREAKS for j in range(prev, i))
+
+    # بدايات الفصول: عنوان «الفصل …» أو بداية صفحة جديدة
     starts = []
     for k, (i, t) in enumerate(ne):
+        if k <= title_k:
+            continue
+        if LESSON_RE.match(t) or t == title:
+            continue
         if CHAPTER_RE.match(t):
-            ttl = ne[k + 1][1].strip() if k + 1 < len(ne) else ""
-            orn = ne[k + 2][1].strip() if k + 2 < len(ne) else ""
-            if ORNAMENT_RE.match(orn):
-                starts.append((k, t.strip(), ttl))
+            ttl = ne[k + 1][1] if k + 1 < len(ne) else ""
+            if ORNAMENT_RE.match(ttl):
+                ttl = ""
+            starts.append((k, t, ttl))
+        elif toc_set:
+            if t in toc_set and after_page_break(k):
+                starts.append((k, "", t))
+        elif after_page_break(k) and len(t) <= 60 and is_subtitle(t):
+            starts.append((k, "", t))
     if not starts:
         raise SystemExit("مش لاقي أي «الفصل الأول» في الملف")
 
     # المقدمة بين العنوان وأول فصل: النوع، سطر التعريف، الإهداء
     first_ch = starts[0][0]
-    head = [t.strip() for k, (i, t) in enumerate(ne) if title_k < k < first_ch and not ORNAMENT_RE.match(t.strip())]
+    head = [t for k, (i, t) in enumerate(ne) if title_k < k < first_ch and not ORNAMENT_RE.match(t)]
     dedication = [t for t in head if t.startswith("إلى") or t.startswith("وإلى")]
     genre, tagline = "", ""
     for t in head:
-        if t in ("تأليف", AUTHOR, "رواية") or t in dedication:
+        if t in ("تأليف", AUTHOR, "رواية", "رواية قصيرة") or t in dedication or t == title:
             continue
         if GENRE_RE.match(t):
             genre = re.sub(r"^رواية\s+", "", t).strip()
         elif len(t) <= 70 and not tagline:
             tagline = t
 
-    chapters, lesson = [], None
+    chapters, lesson, end = [], None, []
     for n, (k, label, ttl) in enumerate(starts):
         stop_k = starts[n + 1][0] if n + 1 < len(starts) else len(ne)
-        body = [t for i, t in ne[k + 3:stop_k] if t.strip()]
+        s = k + 1
+        if label and s < stop_k and ne[s][1] == ttl:
+            s += 1
+        while s < stop_k and ORNAMENT_RE.match(ne[s][1]):
+            s += 1
+        body = [t for i, t in ne[s:stop_k] if t.strip() and not ORNAMENT_RE.match(t)]
 
         # «الدرس المستفاد» / «الخاتمة» في آخر الرواية: قسم لوحده
         if n + 1 == len(starts):
             cut = next((j for j, t in enumerate(body) if LESSON_RE.match(t)), None)
             if cut is not None:
-                rest = [t for t in body[cut + 1:] if t.strip() and not ORNAMENT_RE.match(t.strip())]
-                rest = [t for t in rest if t.strip() not in ("تمت", "تأليف", AUTHOR, title)]
+                rest = [t for t in body[cut + 1:] if t.strip() and not ORNAMENT_RE.match(t)]
+                rest = [t for t in rest if t.strip() != title and not t.strip().startswith("تأليف") and t.strip() != "تمت"]
                 lesson = {"title": body[cut].strip(), "paras": rest}
                 body = body[:cut]
 
         # آخر سطرين «تمت» و«تأليف حمدي خالد»
-        end = []
-        while body and body[-1].strip() in ("تمت", "تأليف", AUTHOR, title):
+        while body and (body[-1].strip() in ("تمت", AUTHOR, title) or body[-1].strip().startswith("تأليف")):
             end.insert(0, body.pop().strip())
 
         sub = ""

@@ -27,7 +27,9 @@ def check(docx_path, novel):
     with open(page_path, encoding="utf-8") as f:
         page = html.unescape(f.read())
     ps = [p.strip() for p in paragraphs(docx_path)]
-    ps = [p for p in ps if p and not TOC_RE.match(p) and not ORNAMENT_RE.match(p)]
+    LABELS = {"رواية", "رواية قصيرة", "تأليف", "حمدي خالد", "تمت"}
+    ps = [p for p in ps if p and not TOC_RE.match(p) and not ORNAMENT_RE.match(p)
+          and p not in LABELS and not p.startswith("تأليف")]
     missing = [p for p in ps if p not in page]
     return len(ps), missing
 
