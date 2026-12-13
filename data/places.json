@@ -47,6 +47,12 @@
     "hits": 1
    },
    {
+    "slug": "59-zaffa",
+    "title": "آخر زفّة في الشارع",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "45-e3zar",
     "title": "إدارة الأعذار",
     "hits": 0,
@@ -418,6 +424,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 60,
- "novels_placed": 54
+ "novels_total": 61,
+ "novels_placed": 55
 }
