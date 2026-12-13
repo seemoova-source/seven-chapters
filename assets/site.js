@@ -50,6 +50,36 @@
     });
   }
 
+  /* ترتيب الرف: الأحدث / الأقدم / أبجدي */
+  var sortbar = document.querySelector('.sortbar');
+  if (sortbar) {
+    var shelf = [].slice.call(document.querySelectorAll('.shelf .card'));
+    var applySort = function (mode) {
+      var arr = shelf.slice();
+      if (mode === 'alpha') {
+        arr.sort(function (a, b) {
+          return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '', 'ar');
+        });
+      } else {
+        arr.sort(function (a, b) {
+          var da = a.getAttribute('data-added') || '', db = b.getAttribute('data-added') || '';
+          if (da !== db) return da < db ? -1 : 1;
+          return (+a.getAttribute('data-order') || 0) - (+b.getAttribute('data-order') || 0);
+        });
+        if (mode === 'newest') arr.reverse();
+      }
+      arr.forEach(function (c, i) { c.style.order = i; });
+    };
+    sortbar.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-sort]') : null;
+      if (!btn) return;
+      [].forEach.call(sortbar.querySelectorAll('button'), function (b) {
+        b.classList.toggle('on', b === btn);
+      });
+      applySort(btn.getAttribute('data-sort'));
+    });
+  }
+
   /* البحث في الصفحة الرئيسية */
   var q = document.getElementById('q');
   if (q) {
