@@ -2,6 +2,11 @@
  "by_gov": {
   "القاهرة": [
    {
+    "slug": "68-maq3ad",
+    "title": "مقعد في آخر العربة",
+    "hits": 17
+   },
+   {
     "slug": "51-mafsalat",
     "title": "مصلحة المفقودات",
     "hits": 11
@@ -306,6 +311,11 @@
     "hits": 15
    },
    {
+    "slug": "68-maq3ad",
+    "title": "مقعد في آخر العربة",
+    "hits": 6
+   },
+   {
     "slug": "64-sadd",
     "title": "لو لم تُبنَ السدّ",
     "hits": 0,
@@ -368,6 +378,13 @@
     "slug": "28-rasm",
     "title": "حصة رسم",
     "hits": 1
+   }
+  ],
+  "سوهاج": [
+   {
+    "slug": "68-maq3ad",
+    "title": "مقعد في آخر العربة",
+    "hits": 4
    }
   ],
   "المنوفية": [
@@ -437,6 +454,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 63,
- "novels_placed": 57
+ "novels_total": 64,
+ "novels_placed": 58
 }

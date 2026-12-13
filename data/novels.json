@@ -4228,6 +4228,76 @@
    "quote": "وكان يعرف أن المحكمة لا تسأل هل عملتَ بيدك، بل تسأل هل الورشة كانت تعمل.",
    "place": "القاهرة",
    "place_hits": 3
+  },
+  {
+   "slug": "68-maq3ad",
+   "title": "مقعد في آخر العربة",
+   "tagline": "رحلة إلى قرية علّمت رجلًا أن يُعلّم",
+   "genre": "رواية رحلات",
+   "cover": "covers/68-maq3ad-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 64,
+   "source": "sources/68-maq3ad.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/68-maq3ad/lesson.txt"
+   },
+   "closing": {
+    "title": "القرية التي لا تُغادر",
+    "file": "data/texts/68-maq3ad/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "تذكرة من رصيف ثالث",
+     "subtitle": "",
+     "file": "data/texts/68-maq3ad/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "مقهى على رصيف بني سويف",
+     "subtitle": "",
+     "file": "data/texts/68-maq3ad/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الترعة التي غيّرت اسمها",
+     "subtitle": "",
+     "file": "data/texts/68-maq3ad/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "بيت المعلّم القديم",
+     "subtitle": "",
+     "file": "data/texts/68-maq3ad/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ساعة قبل الجنازة",
+     "subtitle": "",
+     "file": "data/texts/68-maq3ad/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الطلب الذي مشى",
+     "subtitle": "",
+     "file": "data/texts/68-maq3ad/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الصف السادس",
+     "subtitle": "",
+     "file": "data/texts/68-maq3ad/ch07.txt"
+    }
+   ],
+   "back": "covers/68-maq3ad-back.webp",
+   "quote": "أنا واقف على رصيف ثالث في محطة مصر، والساعة خمسة وأربعون دقيقة، والقطار متأخر.",
+   "place": "القاهرة",
+   "place_hits": 17
   }
  ]
 }
