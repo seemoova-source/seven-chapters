@@ -3478,6 +3478,74 @@
    "quote": "في الشتاء التالي، سُمع صوت مفتاح في باب الطابق الأول.",
    "place": "القاهرة",
    "place_hits": 4
+  },
+  {
+   "slug": "54-habl-jabal",
+   "title": "الحبل الذي يربط الجبلين",
+   "tagline": "امرأة تعود إلى قريتها لتُعيد حبل العبور قبل الشتاء",
+   "genre": "مغامرات",
+   "cover": "covers/54-habl-jabal-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 53,
+   "source": "sources/54-habl-jabal.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/54-habl-jabal/lesson.txt"
+   },
+   "closing": {
+    "title": "أول عبور",
+    "file": "data/texts/54-habl-jabal/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "حبلٌ عمره سنة",
+     "subtitle": "",
+     "file": "data/texts/54-habl-jabal/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الطريق إلى الضفة الثانية",
+     "subtitle": "",
+     "file": "data/texts/54-habl-jabal/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الرجل الذي يبيع الحبال",
+     "subtitle": "",
+     "file": "data/texts/54-habl-jabal/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ليلة في المخزن",
+     "subtitle": "",
+     "file": "data/texts/54-habl-jabal/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "العبور الأول",
+     "subtitle": "",
+     "file": "data/texts/54-habl-jabal/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ثلاثة أيام بعد العبور",
+     "subtitle": "",
+     "file": "data/texts/54-habl-jabal/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "حبلٌ جديد",
+     "subtitle": "",
+     "file": "data/texts/54-habl-jabal/ch07.txt"
+    }
+   ],
+   "back": "covers/54-habl-jabal-back.webp",
+   "quote": "الحبل الذي لا يُشدّ يُقتل ثلاثة"
   }
  ]
 }
