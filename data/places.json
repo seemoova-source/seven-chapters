@@ -134,6 +134,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "65-saet",
+    "title": "ساعة الطوارئ",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "16-matar",
     "title": "سبع دقائق من المطر",
     "hits": 0,
@@ -475,6 +481,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 66,
- "novels_placed": 60
+ "novels_total": 67,
+ "novels_placed": 61
 }
