@@ -497,25 +497,26 @@ def page_suggest(data):
     body = """  <header class="page-head">
     <p class="kicker">شارك</p>
     <h1 class="page-title">اقترح فكرة رواية</h1>
-    <p class="page-sub">اكتب فكرتك، واضغط الزر: هيتفتح بريدك ومعاه الرسالة جاهزة، وتبعت.</p>
+    <p class="page-sub">اكتب فكرتك واضغط الزر: هيتفتح واتساب برسالة جاهزة، وتبعت. مفيش تسجيل ولا إيميل.</p>
   </header>
 
   <form class="suggest-form" id="suggest-form">
-    <label>اسمك
-      <input type="text" id="sg-name" required maxlength="80" autocomplete="name">
+    <label>اسمك (اختياري)
+      <input type="text" id="sg-name" maxlength="80" autocomplete="name" placeholder="ممكن تسيبه فاضي">
     </label>
     <label>فكرتك
-      <textarea id="sg-idea" rows="6" required maxlength="1200" placeholder="حكاية عن…"></textarea>
+      <textarea id="sg-idea" rows="6" required maxlength="900" placeholder="حكاية عن…"></textarea>
     </label>
-    <button type="submit" class="act primary">افتح البريد وابعت الاقتراح</button>
-    <p class="form-note" id="form-note" role="status">الاقتراح بيروح على بريد الكاتب: <b>tonto45610@gmail.com</b></p>
-    <p class="form-note">لو البريد ما فتحش، انسخ النص وابعته على نفس العنوان.</p>
+    <button type="submit" class="act primary wa">ابعت الفكرة على واتساب</button>
+    <p class="form-note" id="form-note" role="status">الاقتراح بيروح للكاتب على واتساب مباشرة.</p>
+    <p class="form-note alt">أو <a id="sg-mail" href="mailto:tonto45610@gmail.com">ابعت بإيميل</a></p>
   </form>
 
   %s
 """ % foot("")
     return page("اقترح فكرة رواية — %s" % SITE_TITLE,
-                "ابعت فكرة رواية للكاتب حمدي خالد.", body, active="suggest", canonical="suggest.html")
+                "ابعت فكرة رواية للكاتب حمدي خالد على واتساب.", body,
+                active="suggest", canonical="suggest.html")
 
 
 # ---------------------------------------------------------------- assets

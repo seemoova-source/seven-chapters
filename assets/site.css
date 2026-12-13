@@ -605,7 +605,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   align-items:center;margin:0 auto 40px;max-width:900px}
 .author-photo{margin:0;position:relative}
 .author-photo img{width:100%;height:auto;display:block;border-radius:4px;
-  box-shadow:0 0 0 1px rgba(201,164,76,.45),0 30px 60px -34px #000}
+  box-shadow:0 0 0 1px rgba(201,164,76,.5),0 0 70px -26px rgba(201,164,76,.45),0 30px 60px -34px #000}
 .author-photo::after{content:"";position:absolute;inset:9px;border:1px solid rgba(240,218,157,.35);border-radius:2px;pointer-events:none}
 .bio{font-size:clamp(1.02rem,1.2vw+.85rem,1.16rem);line-height:2.15;color:var(--ink);margin:0 0 18px}
 .author-links{display:flex;gap:10px;flex-wrap:wrap}
@@ -724,3 +724,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .chap .h h2,.n-title,.page-title{color:#000!important;-webkit-text-fill-color:#000;background:none}
   .reveal{opacity:1!important;transform:none!important}
 }
+
+.act.primary.wa{background:linear-gradient(180deg,#7fd6a2,#2fae63);color:#06210f}
+.act.primary.wa:hover{filter:brightness(1.06)}
+.form-note.alt{margin-top:-2px}
+.form-note.alt a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}

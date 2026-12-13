@@ -399,23 +399,53 @@
     if (target) target.click();
   }
 
-  /* ---------------- فورم الاقتراح (mailto) ---------------- */
+  /* ---------------- فورم الاقتراح: واتساب + إيميل ---------------- */
   var form = document.getElementById('suggest-form');
   if (form) {
+    var WA_PHONE = '201003469020';
     var note = document.getElementById('form-note');
-    var MAIL = 'tonto45610@gmail.com';
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
+    var mailLink = document.getElementById('sg-mail');
+    function buildText() {
       var name = (document.getElementById('sg-name').value || '').trim();
       var idea = (document.getElementById('sg-idea').value || '').trim();
-      if (!name || !idea) { return; }
-      var subject = 'اقتراح فكرة رواية — ' + name;
-      var bodyText = 'الاسم: ' + name + '\n\nالفكرة:\n' + idea + '\n\n— من موقع رواية الـ٧ فصول';
-      var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
-      window.location.href = href;
+      if (!idea) return null;
+      var head = 'اقترح فكرة رواية' + (name ? ' — ' + name : '') + ':';
+      return head + '\n' + idea;
+    }
+    function waUrl(text) {
+      return 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text).replace(/%20/g, '+');
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var text = buildText();
+      if (!text) {
+        note.className = 'form-note err';
+        note.textContent = 'اكتب فكرتك الأول.';
+        document.getElementById('sg-idea').focus();
+        return;
+      }
+      var url = waUrl(text);
+      var a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       note.className = 'form-note ok';
-      note.textContent = 'اتفتح بريدك ومعاه الاقتراح جاهز — اضغط إرسال. لو ما اتفتحش، ابعت على ' + MAIL;
+      note.textContent = 'اتفتح واتساب والرسالة جاهزة — اضغط إرسال في المحادثة.';
     });
+    var ideaEl = document.getElementById('sg-idea');
+    var nameEl = document.getElementById('sg-name');
+    var syncMail = function () {
+      var text = buildText();
+      if (mailLink && text) {
+        mailLink.href = 'mailto:tonto45610@gmail.com?subject=' +
+          encodeURIComponent('اقتراح فكرة رواية') + '&body=' + encodeURIComponent(text);
+      }
+    };
+    if (ideaEl) ideaEl.addEventListener('input', syncMail);
+    if (nameEl) nameEl.addEventListener('input', syncMail);
   }
 
   /* ---------------- PWA ---------------- */
