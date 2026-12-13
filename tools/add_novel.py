@@ -190,6 +190,13 @@ def parse(path):
         # «الخاتمة» و«الدرس المستفاد» في آخر الرواية: كل واحد قسم لوحده
         if n + 1 == len(starts):
             cuts = [j for j, t in enumerate(body) if LESSON_RE.match(t)]
+            # عنوانين متكررين ورا بعض بيتحسبوا عنوان واحد
+            ded = []
+            for j in cuts:
+                if ded and body[ded[-1]].strip() == body[j].strip():
+                    continue
+                ded.append(j)
+            cuts = ded
             if cuts:
                 def clean(paras):
                     out = [t for t in paras if t.strip() and not ORNAMENT_RE.match(t)]

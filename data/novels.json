@@ -2985,6 +2985,74 @@
    ],
    "back": "covers/41-korsi-back.webp",
    "quote": "انتظريني في مقعدي. لا تتحركي."
+  },
+  {
+   "slug": "42-ard-sada",
+   "title": "أرض بلا صدى",
+   "tagline": "حين صار الصدى ملكًا لأحد",
+   "genre": "فانتازيا",
+   "cover": "covers/42-ard-sada-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 46,
+   "source": "sources/42-ard-sada.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/42-ard-sada/lesson.txt"
+   },
+   "closing": {
+    "title": "الطريق إلى الوادي",
+    "file": "data/texts/42-ard-sada/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "دليل الجبل",
+     "subtitle": "",
+     "file": "data/texts/42-ard-sada/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الفندق الذي اشترى الصدى",
+     "subtitle": "",
+     "file": "data/texts/42-ard-sada/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "قرية بلا أسماء",
+     "subtitle": "",
+     "file": "data/texts/42-ard-sada/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "قمة الأول",
+     "subtitle": "",
+     "file": "data/texts/42-ard-sada/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "صوت الملك",
+     "subtitle": "",
+     "file": "data/texts/42-ard-sada/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الجوقة",
+     "subtitle": "",
+     "file": "data/texts/42-ard-sada/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "صدى لا يملكه أحد",
+     "subtitle": "",
+     "file": "data/texts/42-ard-sada/ch07.txt"
+    }
+   ],
+   "back": "covers/42-ard-sada-back.webp",
+   "quote": "من يتكلم وحده يملك الصدى، ومن يتكلمون معًا لا يملكه أحد."
   }
  ]
 }
