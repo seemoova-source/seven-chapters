@@ -217,6 +217,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "81-sada",
+    "title": "من يعرف الصدأ",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "09-mandoub",
     "title": "مندوب آخر دور",
     "hits": 0,
@@ -553,6 +559,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 76,
- "novels_placed": 70
+ "novels_total": 77,
+ "novels_placed": 71
 }

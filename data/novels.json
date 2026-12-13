@@ -5122,6 +5122,74 @@
    ],
    "back": "covers/78-yoqas-back.webp",
    "quote": "فسكت الرجل طويلًا، ثم ضحك ضحكة قصيرة، وقال: أنتِ تريدين أن يكون السجل شاهدًا، لا سجلًا."
+  },
+  {
+   "slug": "81-sada",
+   "title": "من يعرف الصدأ",
+   "tagline": "ولد يدخل ورشة دراجات في الثالثة عشرة ويخرج منها رجلًا",
+   "genre": "رواية تكوين",
+   "cover": "covers/81-sada-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 77,
+   "source": "sources/81-sada.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/81-sada/lesson.txt"
+   },
+   "closing": {
+    "title": "الورشة الصغيرة",
+    "file": "data/texts/81-sada/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "أول يوم في الورشة",
+     "subtitle": "",
+     "file": "data/texts/81-sada/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "عجلة لا تدور",
+     "subtitle": "",
+     "file": "data/texts/81-sada/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "أستاذي يصمت",
+     "subtitle": "",
+     "file": "data/texts/81-sada/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الشارع الذي يشتري",
+     "subtitle": "",
+     "file": "data/texts/81-sada/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الدراجة التي لم يطلبها أحد",
+     "subtitle": "",
+     "file": "data/texts/81-sada/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "يد تعمل وحدها",
+     "subtitle": "",
+     "file": "data/texts/81-sada/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "حين فتحت الباب",
+     "subtitle": "",
+     "file": "data/texts/81-sada/ch07.txt"
+    }
+   ],
+   "back": "covers/81-sada-back.webp",
+   "quote": "ثم دخل، وأشعل الضوء، وكان في الورشة صدأ في كل مكان، وكان الصدأ يشبه شيئًا حيًّا نائمًا."
   }
  ]
 }
