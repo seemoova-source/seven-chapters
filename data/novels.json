@@ -5264,6 +5264,144 @@
    "quote": "نظر إلى القفاز على المنضدة، وقال: «لم أعرف مقاسها. عرفت مقاس ما كانت تخفيه».",
    "place": "القاهرة",
    "place_hits": 12
+  },
+  {
+   "slug": "80-watar",
+   "title": "الوتر الرابع",
+   "tagline": "دكانٌ صغير، وآلةٌ في الأمانة، وأذنٌ تذهب",
+   "genre": "رواية دراما موسيقية",
+   "cover": "covers/80-watar-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 79,
+   "source": "sources/80-watar.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/80-watar/lesson.txt"
+   },
+   "closing": {
+    "title": "ما تسمعه الأصابع",
+    "file": "data/texts/80-watar/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "كمانٌ في كيس أسود",
+     "subtitle": "",
+     "file": "data/texts/80-watar/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "ما لم تسمعه أذني",
+     "subtitle": "",
+     "file": "data/texts/80-watar/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "امتحان في غرفة صغيرة",
+     "subtitle": "",
+     "file": "data/texts/80-watar/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "آلةٌ في الأمانة",
+     "subtitle": "",
+     "file": "data/texts/80-watar/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ليلة الحفلة",
+     "subtitle": "",
+     "file": "data/texts/80-watar/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "صاحبة الآلة",
+     "subtitle": "",
+     "file": "data/texts/80-watar/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "دكان بثلاثة تلاميذ",
+     "subtitle": "",
+     "file": "data/texts/80-watar/ch07.txt"
+    }
+   ],
+   "back": "covers/80-watar-back.webp",
+   "quote": "والشهادة لا يجب أن تكون شهادتك. الشهادة يجب أن تكون صحيحة. وهذا شيء آخر، وهو الشيء الذي أخذ مني سنة كاملة حتى أفهمه.",
+   "place": "الدقهلية",
+   "place_hits": 5
+  },
+  {
+   "slug": "83-dalil",
+   "title": "دليل الطريق",
+   "tagline": "رجل يعبر الصحراء ثلاثين مرة، وفي المرة الأخيرة يضلّ",
+   "genre": "رواية صحراوية",
+   "cover": "covers/83-dalil-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 80,
+   "source": "sources/83-dalil.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/83-dalil/lesson.txt"
+   },
+   "closing": {
+    "title": "ما بقي من الماء",
+    "file": "data/texts/83-dalil/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "من يطلب الطريق",
+     "subtitle": "",
+     "file": "data/texts/83-dalil/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "البئر الأولى",
+     "subtitle": "",
+     "file": "data/texts/83-dalil/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "رجل من الشمال",
+     "subtitle": "",
+     "file": "data/texts/83-dalil/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "حين نقص الماء",
+     "subtitle": "",
+     "file": "data/texts/83-dalil/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الريح التي غيّرت الرمل",
+     "subtitle": "",
+     "file": "data/texts/83-dalil/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "اليوم الأخير",
+     "subtitle": "",
+     "file": "data/texts/83-dalil/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "خطوة بعد خطوة",
+     "subtitle": "",
+     "file": "data/texts/83-dalil/ch07.txt"
+    }
+   ],
+   "back": "covers/83-dalil-back.webp",
+   "quote": "— الدليل رجل يمشي وهو لا يعرف، ويعرف أنه لا يعرف. — قال سالم. — والفرق بينه وبين الضائع أنه يعرف أن هناك طريقًا."
   }
  ]
 }
