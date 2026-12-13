@@ -125,6 +125,12 @@
     "title": "مندوب آخر دور",
     "hits": 0,
     "by": "أجواء"
+   },
+   {
+    "slug": "39-merath",
+    "title": "ميراث النافذة",
+    "hits": 0,
+    "by": "أجواء"
    }
   ],
   "الإسكندرية": [
@@ -305,6 +311,6 @@
   ]
  },
  "open": [],
- "novels_total": 40,
- "novels_placed": 40
+ "novels_total": 41,
+ "novels_placed": 41
 }

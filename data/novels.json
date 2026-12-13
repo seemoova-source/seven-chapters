@@ -1100,7 +1100,7 @@
     "تمت"
    ],
    "lesson": {
-    "title": "الخاتمة",
+    "title": "الدرس المستفاد",
     "file": "data/texts/23-taman/lesson.txt"
    },
    "chapters": [
@@ -1148,7 +1148,11 @@
     }
    ],
    "quote": "وكان العدّ طويلًا، لأن الظروف كثيرة، وكان في الظروف أوراق كثيرة، وكان في بعضها كلام، وكان في بعضها أسماء، وكان في بعضها أسطر لا تُحسب.",
-   "back": "covers/23-taman-back.webp"
+   "back": "covers/23-taman-back.webp",
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/23-taman/closing.txt"
+   }
   },
   {
    "slug": "24-dawr",
@@ -2174,7 +2178,7 @@
     "تمت"
    ],
    "lesson": {
-    "title": "الخاتمة",
+    "title": "الدرس المستفاد",
     "file": "data/texts/17-bronze/lesson.txt"
    },
    "chapters": [
@@ -2222,7 +2226,11 @@
     }
    ],
    "back": "covers/17-bronze-back.webp",
-   "quote": "وحين خرجا بقيت قرب الواجهة طفلة أخرى، تُحرّك رأسها قليلًا مع كل سطر كيلا يحجب الزجاج الضوء."
+   "quote": "وحين خرجا بقيت قرب الواجهة طفلة أخرى، تُحرّك رأسها قليلًا مع كل سطر كيلا يحجب الزجاج الضوء.",
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/17-bronze/closing.txt"
+   }
   },
   {
    "slug": "23-kilo",
@@ -2375,7 +2383,7 @@
     "تمت"
    ],
    "lesson": {
-    "title": "الخاتمة",
+    "title": "الدرس المستفاد",
     "file": "data/texts/18-mehal/lesson.txt"
    },
    "chapters": [
@@ -2423,7 +2431,11 @@
     }
    ],
    "back": "covers/18-mehal-back.webp",
-   "quote": "وحين اضطرت إلى ترك محل خالتها، حملت معها من عملها ما يمكن أن ينتفع به الناس، وتركت لهم حرية أن يطلبوه بأسمائهم."
+   "quote": "وحين اضطرت إلى ترك محل خالتها، حملت معها من عملها ما يمكن أن ينتفع به الناس، وتركت لهم حرية أن يطلبوه بأسمائهم.",
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/18-mehal/closing.txt"
+   }
   },
   {
    "slug": "24-waqt",
@@ -2573,7 +2585,7 @@
     "تمت"
    ],
    "lesson": {
-    "title": "الخاتمة",
+    "title": "الدرس المستفاد",
     "file": "data/texts/19-nashra/lesson.txt"
    },
    "chapters": [
@@ -2620,7 +2632,82 @@
     }
    ],
    "back": "covers/19-nashra-back.webp",
-   "quote": "وحين ننقل شهادة، لنا أن نختصر وصف الغرفة، لا أن نحذف السؤال الذي يحدد معنى الجواب."
+   "quote": "وحين ننقل شهادة، لنا أن نختصر وصف الغرفة، لا أن نحذف السؤال الذي يحدد معنى الجواب.",
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/19-nashra/closing.txt"
+   }
+  },
+  {
+   "slug": "39-merath",
+   "title": "ميراث النافذة",
+   "tagline": "تأليف حمدي خالد",
+   "genre": "جريمة",
+   "cover": "covers/39-merath-front.webp",
+   "dedication": [
+    "إلى من وقف عند باب لم يعرف اسمه.",
+    "وإلى من عاد ليسأل من أين رأى الباب."
+   ],
+   "added": "2026-12-13",
+   "order": 41,
+   "source": "sources/39-merath.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/39-merath/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "منفذ للبيع",
+     "subtitle": "",
+     "file": "data/texts/39-merath/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "غرفة لا تظهر",
+     "subtitle": "",
+     "file": "data/texts/39-merath/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ما وراء الزجاج",
+     "subtitle": "",
+     "file": "data/texts/39-merath/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "سهم بلا رأس",
+     "subtitle": "",
+     "file": "data/texts/39-merath/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الكرسي المقابل",
+     "subtitle": "",
+     "file": "data/texts/39-merath/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الجهة الأخرى",
+     "subtitle": "",
+     "file": "data/texts/39-merath/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "مكان الوفاة",
+     "subtitle": "",
+     "file": "data/texts/39-merath/ch07.txt"
+    }
+   ],
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/39-merath/closing.txt"
+   },
+   "back": "covers/39-merath-back.webp",
+   "quote": "الشاهد لا يقول ما فهمه الناس من قوله."
   }
  ]
 }
