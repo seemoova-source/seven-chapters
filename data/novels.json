@@ -2847,6 +2847,144 @@
    ],
    "back": "covers/40-ta5yeer-back.webp",
    "quote": "لا تردي عليّ كأني ما زلت في الثالثة عشرة."
+  },
+  {
+   "slug": "49-mokalma",
+   "title": "المكالمة اللي اتسجلت ساكتة",
+   "tagline": "امرأة تعمل في تحرير الصوت، ومكالمة صامتة كل ليلة",
+   "genre": "نفسية",
+   "cover": "covers/49-mokalma-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 44,
+   "source": "sources/49-mokalma.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/49-mokalma/lesson.txt"
+   },
+   "closing": null,
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "سبع وأربعون ثانية",
+     "subtitle": "",
+     "file": "data/texts/49-mokalma/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "محرّرة الصوت",
+     "subtitle": "",
+     "file": "data/texts/49-mokalma/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ماء في الخلفية",
+     "subtitle": "",
+     "file": "data/texts/49-mokalma/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "جلسة الأربعاء",
+     "subtitle": "",
+     "file": "data/texts/49-mokalma/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "من يتكلم أولًا",
+     "subtitle": "",
+     "file": "data/texts/49-mokalma/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الصمت الذي يشبه أمي",
+     "subtitle": "",
+     "file": "data/texts/49-mokalma/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "مكالمة لم تُسجَّل",
+     "subtitle": "",
+     "file": "data/texts/49-mokalma/ch07.txt"
+    }
+   ],
+   "back": "covers/49-mokalma-back.webp",
+   "quote": "الصمت ليس غياب الكلام، بل كلام في مكان لا يُسمع.",
+   "place": "الإسكندرية",
+   "place_hits": 8
+  },
+  {
+   "slug": "41-korsi",
+   "title": "الكرسي اللي بيستنى",
+   "tagline": "تأليف حمدي خالد",
+   "genre": "رعب هادي",
+   "cover": "covers/41-korsi-front.webp",
+   "dedication": [
+    "إلى من وقف عند باب لم يعرف اسمه.",
+    "وإلى من عاد ليسأل من أين رأى الباب."
+   ],
+   "added": "2026-12-13",
+   "order": 45,
+   "source": "sources/41-korsi.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/41-korsi/lesson.txt"
+   },
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/41-korsi/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "دفء في الصف السابع",
+     "subtitle": "",
+     "file": "data/texts/41-korsi/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "ممر لا يفرغ",
+     "subtitle": "",
+     "file": "data/texts/41-korsi/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "شهادة المقعد",
+     "subtitle": "",
+     "file": "data/texts/41-korsi/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "من قال لها انتظري",
+     "subtitle": "",
+     "file": "data/texts/41-korsi/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الفيلم الذي لا ينتهي",
+     "subtitle": "",
+     "file": "data/texts/41-korsi/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "باب من الجهة الأخرى",
+     "subtitle": "",
+     "file": "data/texts/41-korsi/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "آخر عرض",
+     "subtitle": "",
+     "file": "data/texts/41-korsi/ch07.txt"
+    }
+   ],
+   "back": "covers/41-korsi-back.webp",
+   "quote": "انتظريني في مقعدي. لا تتحركي."
   }
  ]
 }

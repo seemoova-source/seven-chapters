@@ -61,6 +61,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "41-korsi",
+    "title": "الكرسي اللي بيستنى",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "04-miqas",
     "title": "المدينة على المقاس",
     "hits": 0,
@@ -149,6 +155,11 @@
     "slug": "29-soar",
     "title": "تلات صور لنفس الدقيقة",
     "hits": 9
+   },
+   {
+    "slug": "49-mokalma",
+    "title": "المكالمة اللي اتسجلت ساكتة",
+    "hits": 8
    },
    {
     "slug": "14-athr",
@@ -322,6 +333,6 @@
    "title": "تأخير سبع سنين"
   }
  ],
- "novels_total": 43,
- "novels_placed": 42
+ "novels_total": 45,
+ "novels_placed": 44
 }
