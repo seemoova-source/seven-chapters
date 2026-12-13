@@ -97,6 +97,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "77-ardey",
+    "title": "الطابق الأرضي",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "26-qat3a",
     "title": "القَطْعة الأخيرة",
     "hits": 0,
@@ -535,6 +541,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 73,
- "novels_placed": 67
+ "novels_total": 74,
+ "novels_placed": 68
 }

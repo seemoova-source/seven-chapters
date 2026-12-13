@@ -4918,6 +4918,74 @@
    "quote": "وكانت السيرة تقول: «الأستاذة نعيمة عبد الحميد، أول معلّمة في المدرسة، عملت من ١٩٥٩ إلى ١٩٧٧، وكانت قدوة، وأحبها أولادها».",
    "place": "أسيوط",
    "place_hits": 13
+  },
+  {
+   "slug": "77-ardey",
+   "title": "الطابق الأرضي",
+   "tagline": "بوّاب يكتب سجلًا كل ليلة ولا أحد يقرأه",
+   "genre": "رواية يوميات",
+   "cover": "covers/77-ardey-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 74,
+   "source": "sources/77-ardey.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/77-ardey/lesson.txt"
+   },
+   "closing": {
+    "title": "الباب الذي أغلقتُه",
+    "file": "data/texts/77-ardey/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "أول ليلة في الغرفة الصغيرة",
+     "subtitle": "",
+     "file": "data/texts/77-ardey/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "سكان الطابق الأول",
+     "subtitle": "",
+     "file": "data/texts/77-ardey/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الرجل الذي لا يفتح بابه",
+     "subtitle": "",
+     "file": "data/texts/77-ardey/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "صوت من السطح",
+     "subtitle": "",
+     "file": "data/texts/77-ardey/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الحقيبة التي بقيت أسبوعًا",
+     "subtitle": "",
+     "file": "data/texts/77-ardey/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الليلة التي قرأ فيها السجل",
+     "subtitle": "",
+     "file": "data/texts/77-ardey/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "سبع سنوات في صفحة واحدة",
+     "subtitle": "",
+     "file": "data/texts/77-ardey/ch07.txt"
+    }
+   ],
+   "back": "covers/77-ardey-back.webp",
+   "quote": "وفيها امرأة كانت تنظف السلّم اثني عشر سنة، ولم تكن في عدد."
   }
  ]
 }
