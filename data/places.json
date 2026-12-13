@@ -2,6 +2,11 @@
  "by_gov": {
   "القاهرة": [
    {
+    "slug": "89-leila-safeya",
+    "title": "ليلة صافية",
+    "hits": 23
+   },
+   {
     "slug": "68-maq3ad",
     "title": "مقعد في آخر العربة",
     "hits": 17
@@ -426,6 +431,11 @@
     "hits": 32
    },
    {
+    "slug": "84-ghorfa-14",
+    "title": "الغرفة الرابعة عشرة",
+    "hits": 3
+   },
+   {
     "slug": "76-shehada",
     "title": "شهادة ثانية",
     "hits": 2
@@ -521,6 +531,11 @@
     "slug": "75-moallema",
     "title": "المعلّمة التي لا يعرفها أحد",
     "hits": 13
+   },
+   {
+    "slug": "89-leila-safeya",
+    "title": "ليلة صافية",
+    "hits": 12
    }
   ],
   "بورسعيد": [
@@ -620,6 +635,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 83,
- "novels_placed": 77
+ "novels_total": 85,
+ "novels_placed": 79
 }

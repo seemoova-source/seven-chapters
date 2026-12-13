@@ -5612,6 +5612,155 @@
    "quote": "— لأنني في ١٩٦٢ رأيت رجلًا يقف وحده. — قال. — وأنا أردت أن يكون في كل قرية رجل يقف.",
    "place": "القاهرة",
    "place_hits": 5
+  },
+  {
+   "slug": "89-leila-safeya",
+   "title": "ليلة صافية",
+   "tagline": "طالب في أسيوط يرصد نجمًا، وأستاذه يريد أن يكون اسمه أولًا",
+   "genre": "رواية أكاديمية",
+   "cover": "covers/89-leila-safeya-front.webp",
+   "dedication": [
+    "إلى القبة التي بُنيت على سطح قسم صغير، ولم يسألها أحد إن كانت تكفي.",
+    "وإلى كل من صعد ليلًا ولم يرَ شيئًا، ثم صعد في الليلة التالية.",
+    "وإلى السماء التي لا تعطي أحدًا شيئًا، والناس الذين قرروا أن يروا.",
+    "وإلى الليلة الطويلة التي لا يعرف أحد كم بقي منها."
+   ],
+   "added": "2026-12-14",
+   "order": 84,
+   "source": "sources/89-leila-safeya.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/89-leila-safeya/lesson.txt"
+   },
+   "closing": {
+    "title": "الفجر في أسيوط",
+    "file": "data/texts/89-leila-safeya/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الطالب الذي جاء في الخريف",
+     "subtitle": "",
+     "file": "data/texts/89-leila-safeya/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "قبة على السطح",
+     "subtitle": "",
+     "file": "data/texts/89-leila-safeya/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "رقم في السماء",
+     "subtitle": "",
+     "file": "data/texts/89-leila-safeya/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الليلة التي غطاها الغيم",
+     "subtitle": "",
+     "file": "data/texts/89-leila-safeya/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "اسم أول",
+     "subtitle": "",
+     "file": "data/texts/89-leila-safeya/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "المرآة المكسورة",
+     "subtitle": "",
+     "file": "data/texts/89-leila-safeya/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما يُرى وما لا يُرى",
+     "subtitle": "",
+     "file": "data/texts/89-leila-safeya/ch07.txt"
+    }
+   ],
+   "back": "covers/89-leila-safeya-back.webp",
+   "quote": "— أحفظ أين أنت. اعرف السماء التي فوقك قبل أن تعرف ما فيها.",
+   "place": "القاهرة",
+   "place_hits": 23
+  },
+  {
+   "slug": "84-ghorfa-14",
+   "title": "الغرفة الرابعة عشرة",
+   "tagline": "فندقٌ يُباع، وسبعُ ورقات، وليلةٌ واحدة",
+   "genre": "رواية دراما فندقية",
+   "cover": "covers/84-ghorfa-14-front.webp",
+   "dedication": [
+    "إلى كل من وقف خلف مكتب في الليل، ورأى الناس يدخلون ويخرجون، ولم يسأله أحد عن اسمه.",
+    "وإلى الغرف التي تُغلق في الصباح، ولا يعرف أحد ما جرى فيها.",
+    "وإلى من يُطلب منه أن يوقّع، فيقرأ الورقة أولًا."
+   ],
+   "added": "2026-12-14",
+   "order": 85,
+   "source": "sources/84-ghorfa-14.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/84-ghorfa-14/lesson.txt"
+   },
+   "closing": {
+    "title": "مفتاحٌ في الدرج",
+    "file": "data/texts/84-ghorfa-14/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "ليلةٌ في الاستقبال",
+     "subtitle": "",
+     "file": "data/texts/84-ghorfa-14/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "استمارة",
+     "subtitle": "",
+     "file": "data/texts/84-ghorfa-14/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "سبعة أسماء",
+     "subtitle": "",
+     "file": "data/texts/84-ghorfa-14/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "غرفةٌ على السطح",
+     "subtitle": "",
+     "file": "data/texts/84-ghorfa-14/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ليلةُ التوقيع",
+     "subtitle": "",
+     "file": "data/texts/84-ghorfa-14/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "بعد أن رفضتُ",
+     "subtitle": "",
+     "file": "data/texts/84-ghorfa-14/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "المصابيح التي أطفأتُها",
+     "subtitle": "",
+     "file": "data/texts/84-ghorfa-14/ch07.txt"
+    }
+   ],
+   "back": "covers/84-ghorfa-14-back.webp",
+   "quote": "ثم أخذ كريم المفتاح من الخزانة، وكان المفتاح معدنيًّا، ومعه بطاقة صغيرة عليها رقم أربعتاشر، وقال: الغرفة في آخر الممر، على اليسار.",
+   "place": "الغربية",
+   "place_hits": 3
   }
  ]
 }
