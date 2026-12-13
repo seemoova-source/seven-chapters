@@ -1757,7 +1757,7 @@
    "slug": "28-rasm",
    "title": "حصة رسم",
    "tagline": "أول ما يراه التلميذ في حصة الرسم هو الورقة الفارغة، وهذا أسوأ ما في الحصة.",
-   "genre": "عائلية",
+   "genre": "رواية دراما عائلية",
    "cover": "covers/28-rasm-front.webp",
    "dedication": [],
    "added": "2026-12-13",
@@ -1818,13 +1818,14 @@
    "closing": {
     "title": "الرسم الذي لم يُعلّق",
     "file": "data/texts/28-rasm/ch08.txt"
-   }
+   },
+   "back": "covers/28-rasm-back.webp"
   },
   {
    "slug": "29-soar",
    "title": "تلات صور لنفس الدقيقة",
    "tagline": "في الأعراس، كل شيء يحدث مرتين: مرة في الواقع، ومرة في الصور.",
-   "genre": "غموض",
+   "genre": "رواية غموض",
    "cover": "covers/29-soar-front.webp",
    "dedication": [],
    "added": "2026-12-13",
@@ -1887,7 +1888,8 @@
    "closing": {
     "title": "الدقيقة التي بعدها",
     "file": "data/texts/29-soar/ch08.txt"
-   }
+   },
+   "back": "covers/29-soar-back.webp"
   },
   {
    "slug": "45-e3zar",
