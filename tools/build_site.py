@@ -135,11 +135,27 @@ def has_cover(novel):
     return cover_path(novel) is not None
 
 
-def cover_block(novel, prefix="", cls="", eager=False, vt=False):
+def thumb_path(novel, w):
+    rel = "covers/thumbs/%s-%d.webp" % (novel["slug"], w)
+    return rel if os.path.exists(os.path.join(ROOT, rel)) else None
+
+
+def cover_block(novel, prefix="", cls="", eager=False, vt=False, sizes=None):
     vt_attr = ' style="view-transition-name:vt-%s"' % novel["slug"] if vt else ""
     if has_cover(novel):
+        full = cover_path(novel)
+        t320, t480 = thumb_path(novel, 320), thumb_path(novel, 480)
+        if t320 and t480:
+            srcset = "%s%s 320w, %s%s 480w, %s%s 900w" % (prefix, t320, prefix, t480, prefix, full)
+            return ('<div class="cover %s"%s><img src="%s%s" srcset="%s" '
+                    'sizes="%s" width="900" height="1350" '
+                    'alt="غلاف رواية %s" loading="%s" decoding="async"%s></div>'
+                    % (cls, vt_attr, prefix, t480, srcset,
+                       sizes or "(max-width: 620px) 44vw, 220px", esc(novel["title"]),
+                       "eager" if eager else "lazy",
+                       ' fetchpriority="high"' if eager else ""))
         return ('<div class="cover %s"%s><img src="%s%s" alt="غلاف رواية %s" loading="%s" decoding="async"></div>'
-                % (cls, vt_attr, prefix, cover_path(novel), esc(novel["title"]),
+                % (cls, vt_attr, prefix, full, esc(novel["title"]),
                    "eager" if eager else "lazy"))
     return ('<div class="cover ph %s"%s role="img" aria-label="غلاف رواية %s">'
             '<div class="ph-in"><span class="orn">✦</span><span class="ph-title">%s</span></div></div>'
@@ -500,7 +516,7 @@ def page_novel(novel, prev_n, next_n, site):
   </nav>
 
   %(foot)s
-""" % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True), "title": esc(novel["title"]),
+""" % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True, sizes="(max-width: 620px) 62vw, 320px"), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
