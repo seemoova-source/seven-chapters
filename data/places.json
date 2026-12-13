@@ -248,6 +248,11 @@
     "hits": 3
    },
    {
+    "slug": "72-aqfas",
+    "title": "من يفتح الأقفاص",
+    "hits": 3
+   },
+   {
     "slug": "21-khetab",
     "title": "خطاب من غير بريد",
     "hits": 1
@@ -311,6 +316,11 @@
     "hits": 2
    },
    {
+    "slug": "72-aqfas",
+    "title": "من يفتح الأقفاص",
+    "hits": 2
+   },
+   {
     "slug": "25-riha",
     "title": "خريطة للريحة",
     "hits": 1
@@ -354,6 +364,11 @@
     "slug": "21-khetab",
     "title": "خطاب من غير بريد",
     "hits": 32
+   },
+   {
+    "slug": "72-aqfas",
+    "title": "من يفتح الأقفاص",
+    "hits": 2
    },
    {
     "slug": "23-kilo",
@@ -481,6 +496,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 67,
- "novels_placed": 61
+ "novels_total": 68,
+ "novels_placed": 62
 }
