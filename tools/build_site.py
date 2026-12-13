@@ -88,6 +88,13 @@ def chapter_count(n):
     return count_phrase(n, "فصل واحد", "فصلان", "%s فصول", "%s فصلًا")
 
 
+def genre_name(g):
+    g = (g or "").strip()
+    if not g:
+        return ""
+    return g if g.startswith("رواية") else "رواية " + g
+
+
 def genre_label(novel):
     g = (novel.get("genre") or "").strip()
     if not g:
@@ -277,7 +284,7 @@ def page_index(data):
     genres = sorted(gc, key=lambda g: (-gc[g], g))
     tabs = ['<button type="button" class="on" data-genre="all">الكل <i>%s</i></button>' % ar_digits(len(novels))]
     for g in genres:
-        tabs.append('<button type="button" data-genre="%s">%s <i>%s</i></button>' % (esc(g), esc(g), ar_digits(gc[g])))
+        tabs.append('<button type="button" data-genre="%s">%s <i>%s</i></button>' % (esc(g), esc(genre_name(g)), ar_digits(gc[g])))
     tabs.append('<button type="button" data-genre="__fav">المفضلة <i>☆</i></button>')
     tabs = "\n      ".join(tabs)
 
@@ -448,7 +455,7 @@ def page_novel(novel, prev_n, next_n, site):
     end = novel.get("end") or ["تمت"]
     end_html = "".join('<p class="word">%s</p>' % esc(e) for e in end[:1])
     url = "%s/n/%s.html" % (BASE_URL, novel["slug"])
-    watext = quote("%s — رواية %s لـ%s\n%s" % (novel["title"], (novel.get("genre") or "قصيرة"), site["author"], url))
+    watext = quote("%s — %s لـ%s\n%s" % (novel["title"], (genre_label(novel) or "رواية قصيرة"), site["author"], url))
     desc = novel.get("tagline") or ("رواية «%s» — %s ونهاية مكتملة." % (novel["title"], chapter_range([novel])))
 
     body = """  <article class="hero">
@@ -571,7 +578,7 @@ def page_genres(data):
         <span class="g-name">%s</span>
         <span class="g-count">%s</span>
         <span class="g-titles">%s%s</span>
-      </a>""" % (i, esc(g), genre_icon(g), esc(g), novel_count(len(by[g])), titles, more))
+      </a>""" % (i, esc(g), genre_icon(g), esc(genre_name(g)), novel_count(len(by[g])), titles, more))
     body = """  <header class="page-head">
     <p class="kicker">تصفح</p>
     <h1 class="page-title">الأنواع</h1>
@@ -761,7 +768,7 @@ def page_quotes(data):
         <a class="act" href="n/%s.html">اقرأ الرواية</a>
       </div>
     </figure>""" % (i, esc(n["quote"]), n["slug"], esc(n["title"]),
-                    esc(n.get("genre") or ""), n["slug"], esc(n["title"]), n["slug"]))
+                    esc(genre_name(n.get("genre"))), n["slug"], esc(n["title"]), n["slug"]))
     modal = """  <div class="cardmodal" id="cardmodal" hidden>
     <div class="cm-box" role="dialog" aria-modal="true" aria-label="كارت المشاركة">
       <button class="cm-x" type="button" data-card-close aria-label="إغلاق">✕</button>

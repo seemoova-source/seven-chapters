@@ -127,10 +127,17 @@ def card_html(novel, quote):
   </div>
 </body></html>"""
     return (tpl.replace("__FONT__", str(fsize))
-               .replace("__GENRE__", novel.get("genre") or "")
+               .replace("__GENRE__", _gn(novel.get("genre")))
                .replace("__QUOTE__", quote)
                .replace("__COVER__", cover)
                .replace("__TITLE__", novel["title"]))
+
+
+def _gn(g):
+    g = (g or "").strip()
+    if not g:
+        return ""
+    return g if g.startswith("رواية") else "رواية " + g
 
 
 def main():
