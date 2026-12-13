@@ -2305,6 +2305,70 @@
    ],
    "back": "covers/23-kilo-back.webp",
    "quote": "والخيار ليس بين الكذب والصدق، بل بين أن تعرف الثمن وأنت تدفعه، وأن تدفعه وأنت لا تعرف."
+  },
+  {
+   "slug": "37-hedoom",
+   "title": "الهدوم اللي ما نشفتش",
+   "tagline": "مغسلةٌ في محطة قطر، وشنطةٌ لم يعرف لها صاحب",
+   "genre": "بوليسية",
+   "cover": "covers/37-hedoom-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 36,
+   "source": "sources/37-hedoom.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/37-hedoom/lesson.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "شنطة على الرفّ الرابع",
+     "subtitle": "",
+     "file": "data/texts/37-hedoom/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "ماءٌ لا يجفّ",
+     "subtitle": "",
+     "file": "data/texts/37-hedoom/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "شباك التذاكر المُغلق",
+     "subtitle": "",
+     "file": "data/texts/37-hedoom/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "زرٌّ في كمّ",
+     "subtitle": "",
+     "file": "data/texts/37-hedoom/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الرجل الذي يفتح",
+     "subtitle": "",
+     "file": "data/texts/37-hedoom/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ثلاثة على الرصيف",
+     "subtitle": "",
+     "file": "data/texts/37-hedoom/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ماءٌ نشف",
+     "subtitle": "",
+     "file": "data/texts/37-hedoom/ch07.txt"
+    }
+   ],
+   "back": "covers/37-hedoom-back.webp",
+   "quote": "ومن يجد شيئًا في يده ثم لا يسأل عنه، يتركه لغيره، وقد يأتي غيره بعد أربع عشرة سنة."
   }
  ]
 }

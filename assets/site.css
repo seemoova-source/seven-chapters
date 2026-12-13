@@ -829,3 +829,31 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
   transition:transform .4s ease,border-color .3s ease,color .3s ease}
 .genre-card:hover .g-icon{transform:translateY(-2px) rotate(-4deg);border-color:var(--gold);color:var(--gold-hi)}
 @media (max-width:520px){.g-icon{width:46px;height:46px;font-size:1.15rem;margin-bottom:10px}}
+
+/* ---------- تحدي الفصول ---------- */
+.challenge{
+  position:fixed;inset-inline-end:16px;bottom:16px;z-index:56;
+  display:flex;align-items:center;gap:9px;
+  padding:8px 15px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(12,10,9,.84);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-family:var(--ui);font-size:.7rem;letter-spacing:.1em;color:var(--muted);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .4s,transform .4s,border-color .3s;
+}
+.challenge.on{opacity:1;transform:none}
+.challenge .ctx{display:flex;align-items:baseline;gap:6px}
+.challenge b{color:var(--gold-hi);font-size:.95rem;font-weight:400;font-family:var(--ui)}
+.challenge i{font-style:normal;color:var(--gold)}
+.challenge .cbar{display:block;width:52px;height:2px;background:var(--line-2);border-radius:2px;overflow:hidden}
+.challenge .cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi));transition:width .45s}
+.challenge .cdone{color:var(--gold-hi);font-size:.74rem;letter-spacing:.08em}
+.challenge.done{border-color:var(--gold);color:var(--gold-hi)}
+.challenge.done .cbar{display:none}
+@media (max-width:560px){
+  .challenge{inset-inline-end:12px;bottom:12px;font-size:.64rem;padding:7px 12px;gap:7px}
+  .challenge .cbar{width:34px}
+}
+@media (prefers-reduced-motion:reduce){.challenge,.challenge .cbar i{transition:none}}
+[data-theme="light"] .challenge{background:rgba(255,252,244,.92);border-color:#d8c79a}
+.challenge .ctx[hidden],.challenge .cdone[hidden]{display:none}

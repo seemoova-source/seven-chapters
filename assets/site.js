@@ -294,6 +294,65 @@
     window.addEventListener('resize', upd);
   }
 
+  /* ---------------- تحدي الفصول ---------------- */
+  var chBox = document.getElementById('challenge');
+  if (chBox) {
+    var chSecs = [].slice.call(document.querySelectorAll('.chap[data-chapter]'));
+    var chTotal = chSecs.length || parseInt(chBox.getAttribute('data-total'), 10) || 0;
+    var chNow = document.getElementById('ch-now');
+    var chTotalEl = document.getElementById('ch-total');
+    var chFill = document.getElementById('ch-fill');
+    var chCtx = document.getElementById('ch-ctx');
+    var chDone = document.getElementById('ch-done');
+    var chKey = 'sc-fin-' + (slugFromPath() || location.pathname);
+    var chFinished = !!store.get(chKey, false);
+    var chLast = -1;
+
+    function arD(n) {
+      return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    }
+    if (chTotalEl) chTotalEl.textContent = arD(chTotal);
+
+    function chDoneState(quiet) {
+      chBox.classList.add('done');
+      if (chCtx) chCtx.hidden = true;
+      if (chDone) chDone.hidden = false;
+      if (quiet) return;
+      toast('خلّصت الرواية — إنجاز 🏅');
+    }
+    if (chFinished) chDoneState(true);
+
+    function chPaint() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y > 420) chBox.classList.add('on'); else chBox.classList.remove('on');
+      if (chFinished || !chSecs.length) return;
+      var mid = y + window.innerHeight * 0.42;
+      var idx = 0;
+      for (var i = 0; i < chSecs.length; i++) {
+        if (chSecs[i].getBoundingClientRect().top + y <= mid) idx = i;
+      }
+      if (idx !== chLast) {
+        chLast = idx;
+        if (chNow) chNow.textContent = arD(idx + 1);
+        if (chFill) chFill.style.width = (((idx + 1) / chTotal) * 100) + '%';
+      }
+      var endEl = document.querySelector('.word') || chSecs[chSecs.length - 1];
+      if (endEl && endEl.getBoundingClientRect().top < window.innerHeight - 24) {
+        chFinished = true;
+        store.set(chKey, true);
+        chDoneState(false);
+        bump(here || chKey, 'reads');
+      }
+    }
+    var chT = 0;
+    window.addEventListener('scroll', function () {
+      if (chT) return;
+      chT = requestAnimationFrame(function () { chT = 0; chPaint(); });
+    }, { passive: true });
+    window.addEventListener('resize', chPaint);
+    chPaint();
+  }
+
   /* ---------------- الظهور عند التمرير ---------------- */
   var items = [].slice.call(document.querySelectorAll('.reveal'));
   if (items.length) {

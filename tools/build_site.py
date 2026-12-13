@@ -428,6 +428,12 @@ def page_novel(novel, prev_n, next_n, site):
     <button type="button" class="act" id="resume-go">كمّل من حيث وقفت</button>
   </div>
 
+  <div class="challenge" id="challenge" data-total="%(nch_raw)s" hidden aria-live="polite">
+    <span class="ctx" id="ch-ctx"><span>الفصل</span><b id="ch-now">١</b><span>من</span><i id="ch-total">%(nch_ar)s</i></span>
+    <span class="cdone" id="ch-done" hidden>خلّصت الرواية ✓</span>
+    <span class="cbar" aria-hidden="true"><i id="ch-fill"></i></span>
+  </div>
+
   <div class="cardmodal" id="cardmodal" hidden>
     <div class="cm-box" role="dialog" aria-modal="true" aria-label="كارت مشاركة الرواية">
       <button class="cm-x" type="button" data-card-close aria-label="إغلاق">✕</button>
@@ -462,7 +468,7 @@ def page_novel(novel, prev_n, next_n, site):
   %(foot)s
 """ % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
-       "nch": chapter_count(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
+       "nch": chapter_count(len(chapters)), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "foot": foot("../")}
 
