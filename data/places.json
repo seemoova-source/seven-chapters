@@ -103,6 +103,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "25-shughlana",
+    "title": "شغلانة لحد الغروب",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "08-tarabeza",
     "title": "طاولة على الرصيف",
     "hits": 0,
@@ -310,7 +316,12 @@
    }
   ]
  },
- "open": [],
- "novels_total": 41,
- "novels_placed": 41
+ "open": [
+  {
+   "slug": "40-ta5yeer",
+   "title": "تأخير سبع سنين"
+  }
+ ],
+ "novels_total": 43,
+ "novels_placed": 42
 }

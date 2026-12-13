@@ -2708,6 +2708,145 @@
    },
    "back": "covers/39-merath-back.webp",
    "quote": "الشاهد لا يقول ما فهمه الناس من قوله."
+  },
+  {
+   "slug": "25-shughlana",
+   "title": "شغلانة لحد الغروب",
+   "tagline": "مكتب يبدّل حياة الناس ليوم واحد",
+   "genre": "خيال علمي قريب",
+   "cover": "covers/25-shughlana-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 42,
+   "source": "sources/25-shughlana.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/25-shughlana/lesson.txt"
+   },
+   "closing": {
+    "title": "شارع بعد الغروب",
+    "file": "data/texts/25-shughlana/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الوردية الأولى",
+     "subtitle": "",
+     "file": "data/texts/25-shughlana/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "طبيب في صندوق قمامة",
+     "subtitle": "",
+     "file": "data/texts/25-shughlana/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "معلمة في برج",
+     "subtitle": "",
+     "file": "data/texts/25-shughlana/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الاستثناء",
+     "subtitle": "",
+     "file": "data/texts/25-shughlana/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "بطاقة الأداء",
+     "subtitle": "",
+     "file": "data/texts/25-shughlana/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "آخر تبديل",
+     "subtitle": "",
+     "file": "data/texts/25-shughlana/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "لحد الغروب",
+     "subtitle": "",
+     "file": "data/texts/25-shughlana/ch07.txt"
+    }
+   ],
+   "back": "covers/25-shughlana-back.webp",
+   "quote": "التبديل لا يغيّر الشغل، التبديل يغيّر من يقف فيه."
+  },
+  {
+   "slug": "40-ta5yeer",
+   "title": "تأخير سبع سنين",
+   "tagline": "تأليف حمدي خالد",
+   "genre": "خيال علمي",
+   "cover": "covers/40-ta5yeer-front.webp",
+   "dedication": [
+    "إلى من وقف عند باب لم يعرف اسمه.",
+    "وإلى من عاد ليسأل من أين رأى الباب."
+   ],
+   "added": "2026-12-13",
+   "order": 43,
+   "source": "sources/40-ta5yeer.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/40-ta5yeer/lesson.txt"
+   },
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/40-ta5yeer/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "رسالة بلغت سن الرشد",
+     "subtitle": "",
+     "file": "data/texts/40-ta5yeer/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "عمر العيّنة",
+     "subtitle": "",
+     "file": "data/texts/40-ta5yeer/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "مقعد على الأرض",
+     "subtitle": "",
+     "file": "data/texts/40-ta5yeer/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "صوت لا يُردّ إليه",
+     "subtitle": "",
+     "file": "data/texts/40-ta5yeer/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "جدول غير مكتمل",
+     "subtitle": "",
+     "file": "data/texts/40-ta5yeer/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ولايتان في اتجاهين",
+     "subtitle": "",
+     "file": "data/texts/40-ta5yeer/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "وراء آخر نافذة للبث",
+     "subtitle": "",
+     "file": "data/texts/40-ta5yeer/ch07.txt"
+    }
+   ],
+   "back": "covers/40-ta5yeer-back.webp",
+   "quote": "لا تردي عليّ كأني ما زلت في الثالثة عشرة."
   }
  ]
 }

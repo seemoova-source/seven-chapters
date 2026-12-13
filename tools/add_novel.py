@@ -177,7 +177,7 @@ def parse(path):
         elif len(t) <= 70 and not tagline:
             tagline = t
 
-    chapters, lesson, end = [], None, []
+    chapters, lesson, closing, end = [], None, None, []
     for n, (k, label, ttl) in enumerate(starts):
         stop_k = starts[n + 1][0] if n + 1 < len(starts) else len(ne)
         s = k + 1
@@ -187,14 +187,23 @@ def parse(path):
             s += 1
         body = [t for i, t in ne[s:stop_k] if t.strip() and not ORNAMENT_RE.match(t)]
 
-        # «الدرس المستفاد» / «الخاتمة» في آخر الرواية: قسم لوحده
+        # «الخاتمة» و«الدرس المستفاد» في آخر الرواية: كل واحد قسم لوحده
         if n + 1 == len(starts):
-            cut = next((j for j, t in enumerate(body) if LESSON_RE.match(t)), None)
-            if cut is not None:
-                rest = [t for t in body[cut + 1:] if t.strip() and not ORNAMENT_RE.match(t)]
-                rest = [t for t in rest if t.strip() != title and not t.strip().startswith("تأليف") and t.strip() != "تمت"]
-                lesson = {"title": body[cut].strip(), "paras": rest}
-                body = body[:cut]
+            cuts = [j for j, t in enumerate(body) if LESSON_RE.match(t)]
+            if cuts:
+                def clean(paras):
+                    out = [t for t in paras if t.strip() and not ORNAMENT_RE.match(t)]
+                    return [t for t in out if t.strip() != title
+                            and not t.strip().startswith("تأليف") and t.strip() != "تمت"]
+                if len(cuts) >= 2:
+                    a, b = cuts[0], cuts[1]
+                    closing = {"title": body[a].strip(), "paras": clean(body[a + 1:b])}
+                    lesson = {"title": body[b].strip(), "paras": clean(body[b + 1:])}
+                else:
+                    a = cuts[0]
+                    closing = None
+                    lesson = {"title": body[a].strip(), "paras": clean(body[a + 1:])}
+                body = body[:cuts[0]]
 
         # آخر سطرين «تمت» و«تأليف حمدي خالد»
         while body and (body[-1].strip() in ("تمت", AUTHOR, title) or body[-1].strip().startswith("تأليف")):
@@ -206,7 +215,7 @@ def parse(path):
         chapters.append({"label": label, "title": ttl, "subtitle": sub, "paras": body})
 
     return {"title": title, "dedication": dedication, "chapters": chapters,
-            "lesson": lesson, "genre": genre, "tagline": tagline,
+            "lesson": lesson, "closing": closing, "genre": genre, "tagline": tagline,
             "end": [e for e in (end or ["تمت"]) if e != title], "all": [t for i, t in ne]}
 
 
@@ -267,6 +276,13 @@ def add(args):
         chapters.append({"label": c["label"], "title": c["title"],
                          "subtitle": c.get("subtitle", ""), "file": rel})
 
+    closing = None
+    if parsed.get("closing"):
+        rel = "data/texts/%s/closing.txt" % slug
+        with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
+            f.write("\n".join(parsed["closing"]["paras"]) + "\n")
+        closing = {"title": parsed["closing"]["title"], "file": rel}
+
     lesson = None
     if parsed["lesson"]:
         rel = "data/texts/%s/lesson.txt" % slug
@@ -288,7 +304,8 @@ def add(args):
 
     if existing:
         existing.update({"chapters": chapters, "dedication": parsed["dedication"],
-                         "end": parsed["end"], "lesson": lesson, "source": source_rel,
+                         "end": parsed["end"], "lesson": lesson, "closing": closing,
+                         "source": source_rel,
                          "genre": genre, "tagline": tagline})
         if args.cover:
             existing["cover"] = cover
@@ -299,13 +316,15 @@ def add(args):
                  "cover": cover, "dedication": parsed["dedication"],
                  "added": args.date or datetime.date.today().isoformat(),
                  "order": order, "source": source_rel, "end": parsed["end"],
-                 "lesson": lesson, "chapters": chapters}
+                 "lesson": lesson, "closing": closing, "chapters": chapters}
         data["novels"].append(novel)
         print("تمت إضافة: %s  (%s)  %d فصل / %d فقرة" % (title, slug, len(chapters), total))
     save_data(data)
 
     print("النوع:", genre or "—", "| الغلاف:", novel["cover"],
           "→", "موجود" if os.path.exists(os.path.join(ROOT, novel["cover"])) else "ناقص (إطار مؤقت)")
+    if closing:
+        print("قسم الخاتمة:", closing["title"], len(parsed["closing"]["paras"]), "فقرة")
     if lesson:
         print("قسم الدرس المستفاد:", lesson["title"], len(parsed["lesson"]["paras"]), "فقرة")
 
