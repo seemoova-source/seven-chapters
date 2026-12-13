@@ -5542,6 +5542,76 @@
    ],
    "back": "covers/85-hessa-back.webp",
    "quote": "قالت: «وجدت أن الماء لا ينتهي في الترعة. الماء ينتهي في الغرفة التي يُقسَّم فيها»."
+  },
+  {
+   "slug": "87-kheima",
+   "title": "خيمة في الحقل",
+   "tagline": "فرقة مسرح متنقل تبحث عن قرية تصفق",
+   "genre": "رواية دراما شعبية",
+   "cover": "covers/87-kheima-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 83,
+   "source": "sources/87-kheima.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/87-kheima/lesson.txt"
+   },
+   "closing": {
+    "title": "الحقل الفارغ",
+    "file": "data/texts/87-kheima/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الخيمة التي لا تقف",
+     "subtitle": "",
+     "file": "data/texts/87-kheima/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الدور الذي لا يحبه أحد",
+     "subtitle": "",
+     "file": "data/texts/87-kheima/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "قرية بلا ساحة",
+     "subtitle": "",
+     "file": "data/texts/87-kheima/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الحبل الذي انقطع",
+     "subtitle": "",
+     "file": "data/texts/87-kheima/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الممثل الذي رحل",
+     "subtitle": "",
+     "file": "data/texts/87-kheima/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ليلة العرض",
+     "subtitle": "",
+     "file": "data/texts/87-kheima/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "حين طُويت الخيمة",
+     "subtitle": "",
+     "file": "data/texts/87-kheima/ch07.txt"
+    }
+   ],
+   "back": "covers/87-kheima-back.webp",
+   "quote": "— لأنني في ١٩٦٢ رأيت رجلًا يقف وحده. — قال. — وأنا أردت أن يكون في كل قرية رجل يقف.",
+   "place": "القاهرة",
+   "place_hits": 5
   }
  ]
 }

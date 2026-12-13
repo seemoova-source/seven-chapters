@@ -22,6 +22,11 @@
     "hits": 8
    },
    {
+    "slug": "87-kheima",
+    "title": "خيمة في الحقل",
+    "hits": 5
+   },
+   {
     "slug": "17-wasla",
     "title": "آخر وصلة",
     "hits": 4
@@ -525,6 +530,13 @@
     "hits": 3
    }
   ],
+  "السويس": [
+   {
+    "slug": "87-kheima",
+    "title": "خيمة في الحقل",
+    "hits": 5
+   }
+  ],
   "المنوفية": [
    {
     "slug": "12-maqad",
@@ -608,6 +620,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 82,
- "novels_placed": 76
+ "novels_total": 83,
+ "novels_placed": 77
 }
