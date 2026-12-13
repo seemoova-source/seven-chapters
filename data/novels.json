@@ -2364,7 +2364,11 @@
    "back": "covers/37-hedoom-back.webp",
    "quote": "ومن يجد شيئًا في يده ثم لا يسأل عنه، يتركه لغيره، وقد يأتي غيره بعد أربع عشرة سنة.",
    "place": "الإسكندرية",
-   "place_hits": 3
+   "place_hits": 3,
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/37-hedoom/closing.txt"
+   }
   },
   {
    "slug": "18-mehal",
@@ -2865,7 +2869,10 @@
     "title": "الدرس المستفاد",
     "file": "data/texts/49-mokalma/lesson.txt"
    },
-   "closing": null,
+   "closing": {
+    "title": "الخاتمة",
+    "file": "data/texts/49-mokalma/closing.txt"
+   },
    "chapters": [
     {
      "label": "الفصل الأول",
