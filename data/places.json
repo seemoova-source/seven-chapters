@@ -17,6 +17,11 @@
     "hits": 4
    },
    {
+    "slug": "53-habl",
+    "title": "حبل غسيل على السطح",
+    "hits": 4
+   },
+   {
     "slug": "29-soar",
     "title": "تلات صور لنفس الدقيقة",
     "hits": 3
@@ -239,6 +244,11 @@
     "hits": 2
    },
    {
+    "slug": "53-habl",
+    "title": "حبل غسيل على السطح",
+    "hits": 2
+   },
+   {
     "slug": "25-riha",
     "title": "خريطة للريحة",
     "hits": 1
@@ -372,6 +382,6 @@
    "title": "مصنع المطر"
   }
  ],
- "novels_total": 51,
- "novels_placed": 48
+ "novels_total": 52,
+ "novels_placed": 49
 }

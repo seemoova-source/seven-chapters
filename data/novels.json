@@ -3408,6 +3408,76 @@
    ],
    "back": "covers/52-masna3-back.webp",
    "quote": "الرقم لا يبتسم، ولكن الرقم لا يكذب."
+  },
+  {
+   "slug": "53-habl",
+   "title": "حبل غسيل على السطح",
+   "tagline": "سبع شقق، وحبل واحد، ولغة لا يعرفها الرجال",
+   "genre": "اجتماعية",
+   "cover": "covers/53-habl-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 52,
+   "source": "sources/53-habl.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/53-habl/lesson.txt"
+   },
+   "closing": {
+    "title": "صوت المفتاح في الباب",
+    "file": "data/texts/53-habl/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "حبل واحد لسبع شقق",
+     "subtitle": "",
+     "file": "data/texts/53-habl/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "قميص أخضر في الفجر",
+     "subtitle": "",
+     "file": "data/texts/53-habl/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "عقد السطح",
+     "subtitle": "",
+     "file": "data/texts/53-habl/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "غسيل لا ينشف",
+     "subtitle": "",
+     "file": "data/texts/53-habl/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "زوجة الطابق الأول",
+     "subtitle": "",
+     "file": "data/texts/53-habl/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "باب السطح",
+     "subtitle": "",
+     "file": "data/texts/53-habl/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما يبقى على الحبل",
+     "subtitle": "",
+     "file": "data/texts/53-habl/ch07.txt"
+    }
+   ],
+   "back": "covers/53-habl-back.webp",
+   "quote": "في الشتاء التالي، سُمع صوت مفتاح في باب الطابق الأول.",
+   "place": "القاهرة",
+   "place_hits": 4
   }
  ]
 }
