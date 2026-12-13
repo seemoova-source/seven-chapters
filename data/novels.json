@@ -5054,6 +5054,74 @@
    ],
    "back": "covers/79-harara-back.webp",
    "quote": "لأنني في هذا المصنع من تسع سنوات، وأنا لم أرَ الفرن باردًا. — يقول ماجد. — وأنا الآن أراه باردًا، وأنا خائف."
+  },
+  {
+   "slug": "78-yoqas",
+   "title": "ما يُقاس باليد",
+   "tagline": "ثلاثون عاملة، ووردية ليل، وسجل واحد",
+   "genre": "رواية دراما عمالية",
+   "cover": "covers/78-yoqas-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 76,
+   "source": "sources/78-yoqas.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/78-yoqas/lesson.txt"
+   },
+   "closing": {
+    "title": "الواقية الصغيرة",
+    "file": "data/texts/78-yoqas/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "خيط ينقطع في الليل",
+     "subtitle": "",
+     "file": "data/texts/78-yoqas/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الرقم الذي في الجدول",
+     "subtitle": "",
+     "file": "data/texts/78-yoqas/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "بيت في شارع المصنع",
+     "subtitle": "",
+     "file": "data/texts/78-yoqas/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ورقة اللجنة",
+     "subtitle": "",
+     "file": "data/texts/78-yoqas/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "صباح الفحص",
+     "subtitle": "",
+     "file": "data/texts/78-yoqas/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الأجر الذي ضاع",
+     "subtitle": "",
+     "file": "data/texts/78-yoqas/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما بقي في الوردية",
+     "subtitle": "",
+     "file": "data/texts/78-yoqas/ch07.txt"
+    }
+   ],
+   "back": "covers/78-yoqas-back.webp",
+   "quote": "فسكت الرجل طويلًا، ثم ضحك ضحكة قصيرة، وقال: أنتِ تريدين أن يكون السجل شاهدًا، لا سجلًا."
   }
  ]
 }

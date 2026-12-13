@@ -426,6 +426,12 @@
     "title": "سبع ليال في المصنع",
     "hits": 0,
     "by": "أجواء"
+   },
+   {
+    "slug": "78-yoqas",
+    "title": "ما يُقاس باليد",
+    "hits": 0,
+    "by": "أجواء"
    }
   ],
   "الدقهلية": [
@@ -547,6 +553,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 75,
- "novels_placed": 69
+ "novels_total": 76,
+ "novels_placed": 70
 }
