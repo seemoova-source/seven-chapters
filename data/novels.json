@@ -3270,6 +3270,76 @@
    ],
    "back": "covers/44-leqaa-back.webp",
    "quote": "المسودة ليست وعدًا، إنها فقط الورقة التي نجرّب عليها الشجاعة."
+  },
+  {
+   "slug": "51-mafsalat",
+   "title": "مصلحة المفقودات",
+   "tagline": "رجل يعيد الأشياء، وصندوق لا يعود صاحبه",
+   "genre": "غموض",
+   "cover": "covers/51-mafsalat-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 50,
+   "source": "sources/51-mafsalat.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/51-mafsalat/lesson.txt"
+   },
+   "closing": {
+    "title": "باب المصلحة",
+    "file": "data/texts/51-mafsalat/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "رفّ الأشياء التي لا يعرفها أحد",
+     "subtitle": "",
+     "file": "data/texts/51-mafsalat/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "امرأة تصف صندوقًا",
+     "subtitle": "",
+     "file": "data/texts/51-mafsalat/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "حارس الليل",
+     "subtitle": "",
+     "file": "data/texts/51-mafsalat/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "مفتاح بلا رقم",
+     "subtitle": "",
+     "file": "data/texts/51-mafsalat/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "تذكرة بتاريخ ممحو",
+     "subtitle": "",
+     "file": "data/texts/51-mafsalat/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "محطة في الجنوب",
+     "subtitle": "",
+     "file": "data/texts/51-mafsalat/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما يُعاد متأخرًا",
+     "subtitle": "",
+     "file": "data/texts/51-mafsalat/ch07.txt"
+    }
+   ],
+   "back": "covers/51-mafsalat-back.webp",
+   "quote": "وفي السنة العشرين، صار لا ينتظره، ولكن الصندوق بقي.",
+   "place": "أسوان",
+   "place_hits": 15
   }
  ]
 }

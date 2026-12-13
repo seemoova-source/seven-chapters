@@ -2,6 +2,11 @@
  "by_gov": {
   "القاهرة": [
    {
+    "slug": "51-mafsalat",
+    "title": "مصلحة المفقودات",
+    "hits": 11
+   },
+   {
     "slug": "19-arabiya",
     "title": "أول عربية",
     "hits": 8
@@ -173,6 +178,11 @@
     "hits": 5
    },
    {
+    "slug": "51-mafsalat",
+    "title": "مصلحة المفقودات",
+    "hits": 5
+   },
+   {
     "slug": "14-athr",
     "title": "اللي ما سابش أثر",
     "hits": 4
@@ -254,6 +264,11 @@
     "slug": "19-arabiya",
     "title": "أول عربية",
     "hits": 16
+   },
+   {
+    "slug": "51-mafsalat",
+    "title": "مصلحة المفقودات",
+    "hits": 15
    }
   ],
   "الغربية": [
@@ -353,6 +368,6 @@
    "title": "أرض بلا صدى"
   }
  ],
- "novels_total": 49,
- "novels_placed": 47
+ "novels_total": 50,
+ "novels_placed": 48
 }
