@@ -3614,6 +3614,74 @@
    ],
    "back": "covers/55-saba-back.webp",
    "quote": "في الليلة الأولى، كان في جيب عبد الرحمن مفتاحان."
+  },
+  {
+   "slug": "56-korsi-sitr",
+   "title": "كل شيء يُقال على الكرسي",
+   "tagline": "مشّاطة في حيّ صغير تعرف أسرار النساء قبل أزواجهن",
+   "genre": "ساخرة",
+   "cover": "covers/56-korsi-sitr-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 55,
+   "source": "sources/56-korsi-sitr.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/56-korsi-sitr/lesson.txt"
+   },
+   "closing": {
+    "title": "آخر زبونة",
+    "file": "data/texts/56-korsi-sitr/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "ست نساء وموس واحد",
+     "subtitle": "",
+     "file": "data/texts/56-korsi-sitr/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الزبونة التي لا تتكلم",
+     "subtitle": "",
+     "file": "data/texts/56-korsi-sitr/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "سرّ يُقال مرة واحدة",
+     "subtitle": "",
+     "file": "data/texts/56-korsi-sitr/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ليلة في القاعة",
+     "subtitle": "",
+     "file": "data/texts/56-korsi-sitr/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ثلاثة أيام بعد العرس",
+     "subtitle": "",
+     "file": "data/texts/56-korsi-sitr/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الفرن يتكلم",
+     "subtitle": "",
+     "file": "data/texts/56-korsi-sitr/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الموسم الجديد",
+     "subtitle": "",
+     "file": "data/texts/56-korsi-sitr/ch07.txt"
+    }
+   ],
+   "back": "covers/56-korsi-sitr-back.webp",
+   "quote": "والكرسي في الكوافير له قواعد، وأنا وضعتُ القواعد بنفسي، وأول قاعدة: لا أبدأ أنا الكلام."
   }
  ]
 }
