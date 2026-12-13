@@ -27,6 +27,11 @@
     "hits": 3
    },
    {
+    "slug": "66-arbah",
+    "title": "سنة بلا أرباح",
+    "hits": 3
+   },
+   {
     "slug": "28-rasm",
     "title": "حصة رسم",
     "hits": 2
@@ -432,6 +437,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 62,
- "novels_placed": 56
+ "novels_total": 63,
+ "novels_placed": 57
 }
