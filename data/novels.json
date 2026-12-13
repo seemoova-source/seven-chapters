@@ -3818,6 +3818,74 @@
    ],
    "back": "covers/60-melh-back.webp",
    "quote": "فسكتتُّ، وقلتُ: «أنا لا أعرف إن كانت تُحبّني». فقالت: «أنا لا أعرف أيضًا، ولكنني لا أُريد لكِ شيئًا سيّئًا، وهذا أقرب شيء إلى الحبّ في هذه المدينة»."
+  },
+  {
+   "slug": "62-anwar",
+   "title": "البيت الذي لا يُطفئ أنواره",
+   "tagline": "أسرة تنتقل إلى بيت يُشترط أن يبقى فيه النور دائمًا",
+   "genre": "رعب نفسي",
+   "cover": "covers/62-anwar-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 58,
+   "source": "sources/62-anwar.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/62-anwar/lesson.txt"
+   },
+   "closing": {
+    "title": "الفجر",
+    "file": "data/texts/62-anwar/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "أول ليلة في البيت",
+     "subtitle": "",
+     "file": "data/texts/62-anwar/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الفاتورة",
+     "subtitle": "",
+     "file": "data/texts/62-anwar/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الجار الذي لا ينام",
+     "subtitle": "",
+     "file": "data/texts/62-anwar/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الغرفة التي لا مفتاح لها",
+     "subtitle": "",
+     "file": "data/texts/62-anwar/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ما فعله الجدّ",
+     "subtitle": "",
+     "file": "data/texts/62-anwar/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "سبع ليالٍ",
+     "subtitle": "",
+     "file": "data/texts/62-anwar/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "النور الذي اخترناه",
+     "subtitle": "",
+     "file": "data/texts/62-anwar/ch07.txt"
+    }
+   ],
+   "back": "covers/62-anwar-back.webp",
+   "quote": "وقال لنا صاحب المكتب، وكان رجلًا في الستين اسمه عمّ فؤاد: «البيت رخيص لسبب واحد، وأنا سأقوله قبل التوقيع». فقلنا: «قل». فقال: «البيت لا يُطفأ نوره»."
   }
  ]
 }

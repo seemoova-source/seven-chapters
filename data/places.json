@@ -59,6 +59,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "62-anwar",
+    "title": "البيت الذي لا يُطفئ أنواره",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "13-shaqqa",
     "title": "الشقة اللي بتمشي",
     "hits": 0,
@@ -400,6 +406,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 57,
- "novels_placed": 51
+ "novels_total": 58,
+ "novels_placed": 52
 }
