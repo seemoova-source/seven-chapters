@@ -82,6 +82,11 @@
     "hits": 1
    },
    {
+    "slug": "91-sarir",
+    "title": "سرير واحد",
+    "hits": 1
+   },
+   {
     "slug": "70-mowajjih",
     "title": "من يُوجّه ولا يجدّف",
     "hits": 1
@@ -558,6 +563,13 @@
     "hits": 5
    }
   ],
+  "بني سويف": [
+   {
+    "slug": "91-sarir",
+    "title": "سرير واحد",
+    "hits": 2
+   }
+  ],
   "المنوفية": [
    {
     "slug": "12-maqad",
@@ -645,6 +657,6 @@
    "title": "جلسةٌ بعد الغداء"
   }
  ],
- "novels_total": 87,
- "novels_placed": 80
+ "novels_total": 88,
+ "novels_placed": 81
 }

@@ -5856,7 +5856,7 @@
     "file": "data/texts/88-jalsa/lesson.txt"
    },
    "closing": {
-    "title": "الخاتمة",
+    "title": "الرصيف أمام المحكمة",
     "file": "data/texts/88-jalsa/closing.txt"
    },
    "chapters": [
@@ -5903,7 +5903,80 @@
      "file": "data/texts/88-jalsa/ch07.txt"
     }
    ],
-   "quote": "القضية لا تُبنى على كل ما حدث، بل على ما يستطيع أحد أن يثبته، وبين الاثنين مسافة يعرفها المحامون وحدهم."
+   "quote": "ابنك يدفع الغرامة، والغرامة أهون من الحبس، وهذا كل ما أستطيع أن أفعله.",
+   "back": "covers/88-jalsa-back.webp"
+  },
+  {
+   "slug": "91-sarir",
+   "title": "سرير واحد",
+   "tagline": "طبيب في أول ليلة، وعشرة مصابين، وغرفة عمليات واحدة",
+   "genre": "رواية دراما طبية",
+   "cover": "covers/91-sarir-front.webp",
+   "dedication": [
+    "إلى كل من وقف في ممر مستشفى في الثالثة صباحًا، وفي يده قرار أكبر منه.",
+    "وإلى الذين انتظروا على سرير في الممر، ولم يجدوا من يشرح لهم لماذا.",
+    "وإلى من حمل ثمن اختياره في يده، ولم يضعه على غيره."
+   ],
+   "added": "2026-12-14",
+   "order": 88,
+   "source": "sources/91-sarir.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/91-sarir/lesson.txt"
+   },
+   "closing": {
+    "title": "ممر في الصباح",
+    "file": "data/texts/91-sarir/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "مفتاح غرفة الأطباء",
+     "subtitle": "",
+     "file": "data/texts/91-sarir/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "عشرة على باب واحد",
+     "subtitle": "",
+     "file": "data/texts/91-sarir/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "دقيقتان قبل الحادية عشرة",
+     "subtitle": "",
+     "file": "data/texts/91-sarir/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الرجل الذي صرخ في الممر",
+     "subtitle": "",
+     "file": "data/texts/91-sarir/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ما قلته في الصباح",
+     "subtitle": "",
+     "file": "data/texts/91-sarir/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الطفلة التي عاشت يومين",
+     "subtitle": "",
+     "file": "data/texts/91-sarir/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "من دفع الثمن",
+     "subtitle": "",
+     "file": "data/texts/91-sarir/ch07.txt"
+    }
+   ],
+   "back": "covers/91-sarir-back.webp",
+   "quote": "قالها لنفسه، ثم جرّبه مرة أخرى، ثم نظر في الممر، فلم يجد أحدًا."
   }
  ]
 }
