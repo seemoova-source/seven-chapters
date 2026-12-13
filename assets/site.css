@@ -857,3 +857,47 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.challenge,.challenge .cbar i{transition:none}}
 [data-theme="light"] .challenge{background:rgba(255,252,244,.92);border-color:#d8c79a}
 .challenge .ctx[hidden],.challenge .cdone[hidden]{display:none}
+
+/* ---------- خريطة مصر ---------- */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(18px,3vw,34px);
+  align-items:center;margin:clamp(24px,4vw,44px) 0}
+.egmap{margin:0;padding:clamp(10px,2vw,20px);border:1px solid var(--line);border-radius:18px;
+  background:radial-gradient(120% 90% at 70% 20%,rgba(201,164,76,.07),transparent 60%),rgba(255,255,255,.015)}
+.egmap svg{display:block;width:100%;height:auto;overflow:visible}
+.egmap figcaption{margin-top:12px;font-family:var(--ui);font-size:.66rem;line-height:1.9;color:var(--muted);text-align:center}
+.egmap .lic{display:block;font-size:.58rem;opacity:.6;letter-spacing:.04em}
+.govs .gv{fill:rgba(255,255,255,.035);stroke:rgba(201,164,76,.35);stroke-width:1.1;
+  transition:fill .3s,stroke .3s;cursor:default}
+.govs .gv:hover{stroke:var(--gold-hi)}
+.govs .g1{fill:rgba(201,164,76,.16);stroke:rgba(201,164,76,.55)}
+.govs .g2{fill:rgba(201,164,76,.30);stroke:rgba(201,164,76,.7)}
+.govs .g3{fill:rgba(201,164,76,.46);stroke:var(--gold-hi)}
+.govs .gv[data-gov]:hover{fill:rgba(201,164,76,.5)}
+.pins .pin{cursor:pointer}
+.pins .pin circle{fill:#0a0908;stroke:var(--gold-hi);stroke-width:2.4}
+.pins .pin text{fill:var(--gold-hi);font-family:var(--ui);font-size:22px;text-anchor:middle;pointer-events:none}
+.pins .pin.lv3 circle{fill:var(--gold);stroke:#f0dca6}
+.pins .pin.lv3 text{fill:#0a0908}
+.pins .pin:focus{outline:none}
+.pins .pin:focus circle{stroke:#fff}
+.mapside .mapnote{font-family:var(--ui);font-size:.8rem;line-height:2;color:var(--muted);margin:0 0 18px}
+.maplegend{display:grid;gap:10px;font-family:var(--ui);font-size:.72rem;color:var(--muted)}
+.maplegend span{display:flex;align-items:center;gap:9px}
+.maplegend .sw{width:20px;height:12px;border-radius:3px;border:1px solid rgba(201,164,76,.6)}
+.maplegend .sw.g1{background:rgba(201,164,76,.16)}
+.maplegend .sw.g2{background:rgba(201,164,76,.30)}
+.maplegend .sw.g3{background:rgba(201,164,76,.46)}
+.govcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(12px,2vw,20px);margin:clamp(20px,4vw,40px) 0}
+.govcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.02);
+  transition:border-color .3s,box-shadow .3s}
+.govcard.flash{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 24px 48px -34px #000}
+.govcard h3{margin:0;font-family:var(--display);font-size:1.05rem;color:var(--gold-hi);font-weight:400}
+.govcard .gc-n{margin:4px 0 10px;font-family:var(--ui);font-size:.66rem;letter-spacing:.12em;color:var(--muted)}
+.govcard .gc-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.govcard .gc-list a{font-family:var(--ui);font-size:.82rem;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.govcard .gc-list a:hover{color:var(--gold-hi);border-color:var(--gold-deep)}
+.govcard .gc-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.govcard .gc-list i{font-style:normal;font-family:var(--ui);font-size:.66rem;color:var(--gold-deep)}
+@media (max-width:860px){.mapwrap{grid-template-columns:1fr}}
+[data-theme="light"] .govs .gv{stroke:rgba(140,108,30,.5)}
+[data-theme="light"] .pins .pin circle{fill:#fffaf0}

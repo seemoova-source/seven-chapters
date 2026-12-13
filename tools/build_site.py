@@ -95,6 +95,11 @@ def genre_label(novel):
     return g if g.startswith("رواية") else "رواية " + g
 
 
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def load():
     with open(DATA, encoding="utf-8") as f:
         return json.load(f)
@@ -148,7 +153,7 @@ def display_order(novels):
 # ---------------------------------------------------------------- chrome
 
 NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
-       ("quotes.html", "اقتباسات", "quotes"),
+       ("quotes.html", "اقتباسات", "quotes"), ("map.html", "الخريطة", "map"),
        ("index.html#most-read", "الأكثر قراءة", ""), ("about.html", "عن الكاتب", "about"),
        ("suggest.html", "اقترح فكرة", "suggest")]
 
@@ -532,6 +537,150 @@ def page_genres(data):
 
 # ---------------------------------------------------------------- quotes
 
+# ---------------------------------------------------------------- الخريطة
+
+def _paths(rings):
+    out = []
+    for r in rings:
+        out.append("M" + " L".join("%g,%g" % (x, y) for x, y in r) + " Z")
+    return " ".join(out)
+
+
+def page_map(data):
+    geo = load_json(os.path.join(ROOT, "data", "egypt.json"))
+    places = load_json(os.path.join(ROOT, "data", "places.json"))
+    by_gov = places.get("by_gov", {})
+    total = places.get("novels_total", len(data["novels"]))
+    placed = places.get("novels_placed", 0)
+    counts = {g: len(v) for g, v in by_gov.items()}
+
+    def level(n):
+        if n <= 0:
+            return 0
+        if n == 1:
+            return 1
+        if n <= 3:
+            return 2
+        return 3
+
+    def centroid(ring):
+        a = cx = cy = 0.0
+        for i in range(len(ring)):
+            x1, y1 = ring[i]
+            x2, y2 = ring[(i + 1) % len(ring)]
+            f = x1 * y2 - x2 * y1
+            a += f
+            cx += (x1 + x2) * f
+            cy += (y1 + y2) * f
+        if abs(a) < 1e-6:
+            xs = [q[0] for q in ring]; ys = [q[1] for q in ring]
+            return (sum(xs) / len(xs), sum(ys) / len(ys))
+        a *= 0.5
+        return (cx / (6 * a), cy / (6 * a))
+
+    shapes, spots = [], []
+    for g in geo["govs"]:
+        ar = g["ar"]
+        n = counts.get(ar, 0)
+        shapes.append('<path class="gv g%d" d="%s" data-gov="%s"><title>%s%s</title></path>'
+                      % (level(n), _paths(g["rings"]), esc(ar), esc(ar),
+                         (" — %s رواية" % ar_digits(n)) if n else " — مفيش رواية بتذكرها"))
+        if n:
+            cx, cy = centroid(max(g["rings"], key=len))
+            spots.append([ar, cx, cy, n])
+
+    for i in range(len(spots)):
+        for j in range(i):
+            for _ in range(8):
+                dx, dy = spots[i][1] - spots[j][1], spots[i][2] - spots[j][2]
+                d = (dx * dx + dy * dy) ** 0.5
+                if d >= 46:
+                    break
+                if d < 1:
+                    dx, dy, d = 1.0, -1.0, 1.414
+                spots[i][1] += dx / d * 16
+                spots[i][2] += dy / d * 16
+
+    pins = []
+    for ar, cx, cy, n in spots:
+        pins.append('<g class="pin lv%d" data-gov="%s" tabindex="0" role="button" aria-label="%s">'
+                    '<circle cx="%.1f" cy="%.1f" r="23"></circle>'
+                    '<text x="%.1f" y="%.1f">%s</text></g>'
+                    % (level(n), esc(ar), esc(ar), cx, cy, cx, cy + 8, ar_digits(n)))
+
+    order = sorted(by_gov.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    cards = []
+    for gov, items in order:
+        links = "".join('<li><a href="n/%s.html">%s</a><i>%s</i></li>'
+                        % (esc(it["slug"]), esc(it["title"]), ar_digits(it["hits"]))
+                        for it in items)
+        cards.append('<article class="govcard" id="gov-%s"><h3>%s</h3><p class="gc-n">%s</p>'
+                     '<ol class="gc-list">%s</ol></article>'
+                     % (esc(gov), esc(gov),
+                        count_phrase(len(items), "رواية واحدة", "روايتين", "%s روايات", "%s رواية"), links))
+
+    body = """  <header class="page-head">
+    <p class="kicker">الخريطة</p>
+    <h1 class="page-title">مصر في الروايات</h1>
+    <p class="page-sub">%(sub)s</p>
+  </header>
+
+  <div class="mapwrap">
+    <figure class="egmap">
+      <svg viewBox="0 0 %(w)g %(h)g" role="img" aria-label="خريطة مصر ومحافظاتها">
+        <g class="govs">%(shapes)s</g>
+        <g class="pins">%(pins)s</g>
+      </svg>
+      <figcaption>المحافظات اللي فيها أسماء أماكن في الروايات ملوّنة، والرقم عدد الروايات اللي بتذكرها.
+        <span class="lic">%(lic)s</span></figcaption>
+    </figure>
+
+    <aside class="mapside">
+      <p class="mapnote">الأرقام دي من غير أي تخمين: بنقرا أسماء الأماكن المكتوبة جوّه النص نفسه.
+        و%(rest)s رواية ما بتذكرش أي مكان في مصر، فمش على الخريطة.</p>
+      <div class="maplegend">
+        <span><i class="sw g1"></i>رواية واحدة</span>
+        <span><i class="sw g2"></i>٢–٣ روايات</span>
+        <span><i class="sw g3"></i>٤ روايات أو أكتر</span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="govcards">%(cards)s</section>
+
+  <script>
+  (function(){
+    var wrap = document.querySelector('.mapwrap');
+    if (!wrap) return;
+    function go(name){
+      var el = document.getElementById('gov-' + name);
+      if (!el) return;
+      el.scrollIntoView({behavior: 'smooth', block: 'center'});
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    }
+    wrap.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('[data-gov]') : null;
+      if (t) go(t.getAttribute('data-gov'));
+    });
+    wrap.addEventListener('keydown', function(e){
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var t = e.target.closest ? e.target.closest('[data-gov]') : null;
+      if (t) { e.preventDefault(); go(t.getAttribute('data-gov')); }
+    });
+  })();
+  </script>""" % {
+        "sub": "%s رواية من %s بتذكر أماكن في مصر، على %s محافظة. دوس على المحافظة تشوف الروايات."
+               % (ar_digits(placed), ar_digits(total), ar_digits(len(order))),
+        "w": geo["w"], "h": geo["h"], "shapes": "".join(shapes), "pins": "".join(pins),
+        "lic": esc(geo.get("license", "")), "rest": ar_digits(total - placed),
+        "cards": "\n".join(cards),
+    }
+    return page("مصر في الروايات — %s" % SITE_TITLE,
+                "خريطة مصر والمحافظات اللي الروايات بتذكر أماكن فيها.",
+                body, active="map", canonical="map.html")
+
+
+
 def page_quotes(data):
     novels = [n for n in display_order(data["novels"]) if (n.get("quote") or "").strip()]
     cards = []
@@ -727,7 +876,7 @@ def write_qr(novels):
 
 def write_meta(data):
     novels = data["novels"]
-    urls = ["index.html", "genres.html", "quotes.html", "about.html", "suggest.html"] + \
+    urls = ["index.html", "genres.html", "quotes.html", "map.html", "about.html", "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -837,6 +986,7 @@ def build():
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),
         "quotes.html": page_quotes(data),
+        "map.html": page_map(data),
     }
     for name, html_text in pages.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
