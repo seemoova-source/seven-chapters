@@ -930,3 +930,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .notify .nt-seen{color:var(--gold-deep)}
 .notify .nt-act{display:flex;gap:10px;flex-wrap:wrap}
 [data-theme="light"] .notify{background:#fffaf0;border-color:#e0d3ae}
+.chap .say.resume{border-color:var(--gold);background:rgba(201,164,76,.14)}
+.chap .say-note{display:inline-flex;align-items:center;gap:8px;margin-top:10px;
+  font-family:var(--ui);font-size:.66rem;color:var(--gold-deep)}
+.chap .say-copy{border:1px solid var(--line-2);background:transparent;color:var(--gold-hi);
+  font-family:var(--ui);font-size:.62rem;padding:4px 10px;border-radius:999px;cursor:pointer}
+.chap .say-copy:hover{border-color:var(--gold)}

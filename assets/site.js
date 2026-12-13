@@ -298,7 +298,58 @@
   var sayBtns = [].slice.call(document.querySelectorAll('[data-say]'));
   if (sayBtns.length) {
     var synth = window.speechSynthesis || null;
-    var activeSay = null;
+    var activeSay = null, sayVoice = null;
+    var saySlug = slugFromPath() || location.pathname;
+    var LAST_KEY = 'sc-listen-' + saySlug, VOICE_KEY = 'sc-voice';
+
+    function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function pickVoice() {
+      if (!synth || !synth.getVoices) return null;
+      var vs = synth.getVoices() || [];
+      var want = saved(VOICE_KEY);
+      if (want) {
+        for (var i = 0; i < vs.length; i++) if (vs[i].name === want) return vs[i];
+      }
+      for (var j = 0; j < vs.length; j++) {
+        if (/^ar/i.test(vs[j].lang) || /arab/i.test(vs[j].name)) return vs[j];
+      }
+      return null;
+    }
+    sayVoice = pickVoice();
+    if (synth && synth.addEventListener) {
+      synth.addEventListener('voiceschanged', function () {
+        if (!sayVoice) { sayVoice = pickVoice(); sayBtns.forEach(clearNote); }
+      });
+    }
+
+    function note(btn, msg) {
+      var n = btn.parentNode.querySelector('.say-note');
+      if (!n) {
+        n = document.createElement('span');
+        n.className = 'say-note';
+        btn.parentNode.appendChild(n);
+      }
+      n.textContent = msg;
+      return n;
+    }
+    function clearNote(btn) {
+      var n = btn.parentNode.querySelector('.say-note');
+      if (n) n.remove();
+    }
+    function chapterText(btn) {
+      var sec = document.getElementById(btn.getAttribute('data-say'));
+      if (!sec) return '';
+      return [].slice.call(sec.querySelectorAll('p'))
+        .map(function (p) { return p.textContent; }).join(' ').replace(/\s+/g, ' ').trim();
+    }
+    function copyText(txt) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function () { toast('اتنسخ نص الفصل'); },
+          function () { toast('مش قادر أنسخ، اختار النص بيدك'); });
+      } else { toast('مش قادر أنسخ، اختار النص بيدك'); }
+    }
     function stopSay() {
       try { if (synth) synth.cancel(); } catch (e) {}
       if (activeSay) {
@@ -307,62 +358,56 @@
         activeSay = null;
       }
     }
+
+    // الفصل اللي وقفت عنده
+    var lastCh = saved(LAST_KEY);
+    if (lastCh) {
+      var back = sayBtns.filter(function (b) { return b.getAttribute('data-say') === lastCh; })[0];
+      if (back) { back.textContent = '♪ كمّل من هنا'; back.classList.add('resume'); }
+    }
+
     sayBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (activeSay === btn) { stopSay(); return; }
+        var txt = chapterText(btn);
+        if (!txt) return;
         if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
-          toast('المتصفح ده مش بيدعم القراءة الصوتية');
+          note(btn, 'القراءة الصوتية مش متاحة على المتصفح ده — ');
+          copyText(txt);
           return;
         }
-        var sec = document.getElementById(btn.getAttribute('data-say'));
-        if (!sec) return;
-        var ps = [].slice.call(sec.querySelectorAll('p'));
-        var txt = ps.map(function (p) { return p.textContent; }).join(' ').replace(/\s+/g, ' ').trim();
-        if (!txt) return;
+        if (!sayVoice) sayVoice = pickVoice();
+        if (!sayVoice) {
+          var n = note(btn, 'الصوت العربي مش متاح على الجهاز — ');
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'say-copy';
+          b.textContent = 'انسخ نص الفصل';
+          b.addEventListener('click', function () { copyText(txt); });
+          if (!n.querySelector('.say-copy')) n.appendChild(b);
+          toast('الصوت العربي مش متاح على الجهاز');
+          return;
+        }
         stopSay();
+        clearNote(btn);
         var u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'ar-EG';
+        u.lang = sayVoice.lang || 'ar-EG';
+        try { u.voice = sayVoice; } catch (e) {}
         u.rate = 0.95;
-        var v = (synth.getVoices() || []).filter(function (x) { return /^ar/i.test(x.lang); })[0];
-        if (v) u.voice = v;
         u.onend = stopSay;
-        u.onerror = function () { stopSay(); toast('مفيش صوت عربي متاح على الجهاز ده'); };
+        u.onerror = function () {
+          stopSay();
+          note(btn, 'الصوت العربي مش متاح على الجهاز — ');
+        };
         activeSay = btn;
         btn.classList.add('on');
         btn.textContent = '■ إيقاف';
+        keep(VOICE_KEY, sayVoice.name);
+        keep(LAST_KEY, btn.getAttribute('data-say'));
         try { synth.speak(u); } catch (e) { stopSay(); }
       });
     });
     window.addEventListener('pagehide', stopSay);
-  }
-
-  /* ---------------- بلّغني بالجديد ---------------- */
-  var nt = document.getElementById('notify');
-  if (nt) {
-    var feedUrl = new URL('feed.xml', location.href).href;
-    var cp = nt.querySelector('[data-feed-copy]');
-    if (cp) cp.addEventListener('click', function () {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(feedUrl).then(function () { toast('اتنسخ لينك الخلاصة'); },
-          function () { toast(feedUrl); });
-      } else { toast(feedUrl); }
-    });
-    var lastKey = 'sc-lastvisit';
-    var last = parseInt(localStorage.getItem(lastKey) || '0', 10) || 0;
-    var cards = [].slice.call(document.querySelectorAll('.card-wrap[data-added]'));
-    var fresh = cards.filter(function (c) {
-      var d = Date.parse(c.getAttribute('data-added'));
-      return d && last && d > last;
-    });
-    var seen = document.getElementById('nt-seen');
-    if (fresh.length && seen) {
-      seen.hidden = false;
-      document.getElementById('nt-count').textContent = fresh.length;
-      document.getElementById('nt-list').textContent = '— ' + fresh.slice(0, 3).map(function (c) {
-        return c.getAttribute('data-title');
-      }).join('، ') + (fresh.length > 3 ? ' وغيرهم' : '');
-    }
-    try { localStorage.setItem(lastKey, String(Date.now())); } catch (e) {}
   }
 
   /* ---------------- تحدي الفصول ---------------- */
