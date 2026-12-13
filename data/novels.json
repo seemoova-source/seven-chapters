@@ -3682,6 +3682,74 @@
    ],
    "back": "covers/56-korsi-sitr-back.webp",
    "quote": "والكرسي في الكوافير له قواعد، وأنا وضعتُ القواعد بنفسي، وأول قاعدة: لا أبدأ أنا الكلام."
+  },
+  {
+   "slug": "58-hares",
+   "title": "حارس الظلال",
+   "tagline": "مدينة تُسلّم ظلالها عند البوابة كل فجر",
+   "genre": "فانتازية",
+   "cover": "covers/58-hares-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 56,
+   "source": "sources/58-hares.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/58-hares/lesson.txt"
+   },
+   "closing": {
+    "title": "أول ظلّ",
+    "file": "data/texts/58-hares/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "ظلّ ناقص",
+     "subtitle": "",
+     "file": "data/texts/58-hares/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الرجل الذي يعدّ الظلال",
+     "subtitle": "",
+     "file": "data/texts/58-hares/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ليلة بلا ظلّ",
+     "subtitle": "",
+     "file": "data/texts/58-hares/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "بيت الحارس",
+     "subtitle": "",
+     "file": "data/texts/58-hares/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الظلّ الذي رجع",
+     "subtitle": "",
+     "file": "data/texts/58-hares/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "المدينة التي رأت نفسها",
+     "subtitle": "",
+     "file": "data/texts/58-hares/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "شمسٌ جديدة",
+     "subtitle": "",
+     "file": "data/texts/58-hares/ch07.txt"
+    }
+   ],
+   "back": "covers/58-hares-back.webp",
+   "quote": "في مدينة صغيرة على حافة الصحراء، كان لكل إنسان ظلّ، وكان الظلّ لا يمشي مع صاحبه، بل يبقى في مكان واحد."
   }
  ]
 }
