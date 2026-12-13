@@ -139,6 +139,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "79-harara",
+    "title": "حرارة ثابتة",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "46-raseed",
     "title": "رصيد الغلط",
     "hits": 0,
@@ -541,6 +547,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 74,
- "novels_placed": 68
+ "novels_total": 75,
+ "novels_placed": 69
 }

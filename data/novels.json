@@ -4986,6 +4986,74 @@
    ],
    "back": "covers/77-ardey-back.webp",
    "quote": "ثم كتبت: «وفيها امرأة كانت تنظف السلّم اثني عشر سنة، ولم تكن في عدد»."
+  },
+  {
+   "slug": "79-harara",
+   "title": "حرارة ثابتة",
+   "tagline": "فرن زجاج لا يُطفأ منذ أحد عشر سنة، ورجل يقف أمامه كل ليلة",
+   "genre": "رواية صناعية",
+   "cover": "covers/79-harara-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 75,
+   "source": "sources/79-harara.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/79-harara/lesson.txt"
+   },
+   "closing": {
+    "title": "ما بقي في الرمل",
+    "file": "data/texts/79-harara/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الفرن لا يُطفأ",
+     "subtitle": "",
+     "file": "data/texts/79-harara/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "وردية الليل",
+     "subtitle": "",
+     "file": "data/texts/79-harara/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الطوبة التي سقطت",
+     "subtitle": "",
+     "file": "data/texts/79-harara/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "درجة واحدة كل ساعة",
+     "subtitle": "",
+     "file": "data/texts/79-harara/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الرمل الذي ينقص",
+     "subtitle": "",
+     "file": "data/texts/79-harara/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "من يوقف الحرارة",
+     "subtitle": "",
+     "file": "data/texts/79-harara/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "أول زجاج بعد الإصلاح",
+     "subtitle": "",
+     "file": "data/texts/79-harara/ch07.txt"
+    }
+   ],
+   "back": "covers/79-harara-back.webp",
+   "quote": "لأنني في هذا المصنع من تسع سنوات، وأنا لم أرَ الفرن باردًا. — يقول ماجد. — وأنا الآن أراه باردًا، وأنا خائف."
   }
  ]
 }
