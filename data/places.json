@@ -188,6 +188,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "69-meftah",
+    "title": "مفتاح القاعة",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "03-jumhur",
     "title": "من غير جمهور",
     "hits": 0,
@@ -502,6 +508,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 69,
- "novels_placed": 63
+ "novels_total": 70,
+ "novels_placed": 64
 }

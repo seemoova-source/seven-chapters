@@ -4642,6 +4642,74 @@
    ],
    "back": "covers/67-qaaet-back.webp",
    "quote": "وكان في الورقة اسم، وكان: «حسن عبد العال، بائع مأكولات، متهم بإتلاف مال عام، وبمقاومة موظف عام أثناء تأدية عمله»."
+  },
+  {
+   "slug": "69-meftah",
+   "title": "مفتاح القاعة",
+   "tagline": "ضابطة بيانو تُصلح آلةً قبل أن تُغلق القاعة",
+   "genre": "رواية دراما موسيقية",
+   "cover": "covers/69-meftah-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 70,
+   "source": "sources/69-meftah.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/69-meftah/lesson.txt"
+   },
+   "closing": {
+    "title": "الصوت الباقي",
+    "file": "data/texts/69-meftah/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "مفتاح في الجيب",
+     "subtitle": "",
+     "file": "data/texts/69-meftah/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "القاعة التي تُغلق",
+     "subtitle": "",
+     "file": "data/texts/69-meftah/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "وتر مشدود",
+     "subtitle": "",
+     "file": "data/texts/69-meftah/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "لوح مشقوق",
+     "subtitle": "",
+     "file": "data/texts/69-meftah/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "خمس دقائق قبل الصعود",
+     "subtitle": "",
+     "file": "data/texts/69-meftah/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الأصوات التي لا تُسمع",
+     "subtitle": "",
+     "file": "data/texts/69-meftah/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "بعد التصفيق",
+     "subtitle": "",
+     "file": "data/texts/69-meftah/ch07.txt"
+    }
+   ],
+   "back": "covers/69-meftah-back.webp",
+   "quote": "وكتبت: «الآلة صالحة. والشق مغلق. والأوتار الثلاثة جديدة. والمفاتيح تحتاج تنظيمًا في الصيف»."
   }
  ]
 }
