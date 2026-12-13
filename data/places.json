@@ -42,6 +42,11 @@
     "hits": 2
    },
    {
+    "slug": "60-melh",
+    "title": "ملح وضوء",
+    "hits": 2
+   },
+   {
     "slug": "21-khetab",
     "title": "خطاب من غير بريد",
     "hits": 1
@@ -400,6 +405,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 56,
- "novels_placed": 50
+ "novels_total": 57,
+ "novels_placed": 51
 }

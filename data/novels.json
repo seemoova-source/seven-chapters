@@ -3750,6 +3750,74 @@
    ],
    "back": "covers/58-hares-back.webp",
    "quote": "في مدينة صغيرة على حافة الصحراء، كان لكل إنسان ظلّ، وكان الظلّ لا يمشي مع صاحبه، بل يبقى في مكان واحد."
+  },
+  {
+   "slug": "60-melh",
+   "title": "ملح وضوء",
+   "tagline": "امرأة تبيع بيت أمها، ورجل يُصلح مراكب ليست له",
+   "genre": "رومانسية",
+   "cover": "covers/60-melh-front.webp",
+   "dedication": [],
+   "added": "2026-12-13",
+   "order": 57,
+   "source": "sources/60-melh.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/60-melh/lesson.txt"
+   },
+   "closing": {
+    "title": "المدّ",
+    "file": "data/texts/60-melh/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "البيت الذي يشبه أمها",
+     "subtitle": "",
+     "file": "data/texts/60-melh/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الرجل الذي يُصلح المراكب",
+     "subtitle": "",
+     "file": "data/texts/60-melh/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ليلة الملح",
+     "subtitle": "",
+     "file": "data/texts/60-melh/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "العرض الثالث",
+     "subtitle": "",
+     "file": "data/texts/60-melh/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ابنة الحادية عشرة",
+     "subtitle": "",
+     "file": "data/texts/60-melh/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ما لا يُقال في الصيف",
+     "subtitle": "",
+     "file": "data/texts/60-melh/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "مدّ آخر",
+     "subtitle": "",
+     "file": "data/texts/60-melh/ch07.txt"
+    }
+   ],
+   "back": "covers/60-melh-back.webp",
+   "quote": "فسكتتُّ، وقلتُ: «أنا لا أعرف إن كانت تُحبّني». فقالت: «أنا لا أعرف أيضًا، ولكنني لا أُريد لكِ شيئًا سيّئًا، وهذا أقرب شيء إلى الحبّ في هذه المدينة»."
   }
  ]
 }
