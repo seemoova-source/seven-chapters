@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""يتأكد إن كل سطر في ملفات الوورد ظاهر بالحرف في صفحات الموقع.
+
+    python3 tools/verify_site.py                      # يتأكد من كل رواية عندها ملف مصدر
+    python3 tools/verify_site.py --docx ملف.docx --title "اسم الرواية"
+
+بيقارن كل فقرة في الملف بالصفحة المبنية n/<slug>.html، وبيطبع أي سطر ناقص.
+"""
+import argparse, html, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOC_RE = re.compile(r"^\s*\d+\.\s+")
+
+
+def paragraphs(path):
+    if path.lower().endswith(".docx"):
+        import docx
+        return [p.text for p in docx.Document(path).paragraphs]
+    with open(path, encoding="utf-8") as f:
+        return [ln.rstrip("\n") for ln in f]
+
+
+def check(docx_path, novel):
+    page_path = os.path.join(ROOT, "n", novel["slug"] + ".html")
+    with open(page_path, encoding="utf-8") as f:
+        page = html.unescape(f.read())
+    ps = [p.strip() for p in paragraphs(docx_path)]
+    ps = [p for p in ps if p and not TOC_RE.match(p)]
+    missing = [p for p in ps if p not in page]
+    return len(ps), missing
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--docx")
+    ap.add_argument("--title")
+    args = ap.parse_args()
+
+    data = json.load(open(os.path.join(ROOT, "data", "novels.json"), encoding="utf-8"))
+    novels = data["novels"]
+
+    if args.docx:
+        target = next((n for n in novels if n["title"] == args.title), None)
+        if not target:
+            raise SystemExit("الرواية مش موجودة في الملف: %s" % args.title)
+        total, missing = check(args.docx, target)
+        print("%s: %d سطر، ناقص %d" % (target["title"], total, len(missing)))
+        for m in missing[:10]:
+            print("   -", m[:80])
+        return 0 if not missing else 1
+
+    bad = 0
+    for n in novels:
+        src = n.get("source")
+        if not src or not os.path.exists(os.path.join(ROOT, src)):
+            print("— %-22s (مفيش ملف مصدر محفوظ)" % n["title"])
+            continue
+        total, missing = check(os.path.join(ROOT, src), n)
+        bad += len(missing)
+        print("%s %-22s %4d سطر، ناقص %d" % ("OK " if not missing else "!! ", n["title"], total, len(missing)))
+        for m in missing[:5]:
+            print("     -", m[:80])
+    print("الإجمالي الناقص:", bad)
+    return 0 if not bad else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
