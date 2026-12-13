@@ -613,7 +613,8 @@ def page_map(data):
     cards = []
     for gov, items in order:
         links = "".join('<li><a href="n/%s.html">%s</a><i>%s</i></li>'
-                        % (esc(it["slug"]), esc(it["title"]), ar_digits(it["hits"]))
+                        % (esc(it["slug"]), esc(it["title"]),
+                           ar_digits(it["hits"]) if it.get("hits") else "")
                         for it in items)
         cards.append('<article class="govcard" id="gov-%s"><h3>%s</h3><p class="gc-n">%s</p>'
                      '<ol class="gc-list">%s</ol></article>'
@@ -643,7 +644,7 @@ def page_map(data):
         <g class="govs">%(shapes)s</g>
         <g class="pins">%(pins)s</g>
       </svg>
-      <figcaption>المحافظات اللي فيها أسماء أماكن في الروايات ملوّنة، والرقم عدد الروايات اللي بتذكرها.
+      <figcaption><span class="fine">توزيع المحافظات ترجيح من أجواء كل رواية.</span>
         <span class="lic">%(lic)s</span></figcaption>
     </figure>
 
@@ -681,7 +682,7 @@ def page_map(data):
     });
   })();
   </script>""" % {
-        "sub": "%s رواية على %s محافظة، والدوس على المحافظة بيوريك رواياتها."
+        "sub": "%s رواية على %s محافظة. دوس على المحافظة تشوف رواياتها."
                % (ar_digits(total), ar_digits(len(order))),
         "w": geo["w"], "h": geo["h"], "shapes": "".join(shapes), "pins": "".join(pins),
         "lic": esc(geo.get("license", "")),

@@ -73,6 +73,19 @@ def main():
         print("%-12s %-30s %s" % (slug, title, " | ".join("%s:%d" % t for t in top) or "—"))
     for gov in per:
         per[gov].sort(key=lambda x: -x["hits"])
+    # محافظات متحددة من أجواء النص (data/places_manual.json)
+    man_path = os.path.join(ROOT, "data", "places_manual.json")
+    manual = {}
+    if os.path.exists(man_path):
+        manual = {k: v for k, v in json.load(open(man_path, encoding="utf-8")).items() if not k.startswith("_")}
+    titles = {n["slug"]: n["title"] for n in data["novels"]}
+    mapped = {it["slug"] for g in per.values() for it in g}
+    for slug, gov in manual.items():
+        if slug in mapped or slug not in titles:
+            continue
+        per.setdefault(gov, []).append({"slug": slug, "title": titles[slug], "hits": 0, "by": "أجواء"})
+    for gov in per:
+        per[gov].sort(key=lambda x: (x["hits"] == 0, -x["hits"], x["title"]))
     mapped = {it["slug"] for g in per.values() for it in g}
     opens = [{"slug": slug, "title": title} for slug, title, _ in rows if slug not in mapped]
     out = {"by_gov": per, "open": opens, "novels_total": len(rows), "novels_placed": len(mapped)}

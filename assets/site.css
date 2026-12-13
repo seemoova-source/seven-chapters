@@ -919,3 +919,4 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .openspot .gc-list{list-style:none;padding:0;margin:0}
 .openspot .gc-list a{font-family:var(--ui);font-size:.82rem;color:var(--ink);text-decoration:none}
 .openspot .gc-list a:hover{color:var(--gold-hi)}
+.egmap figcaption .fine{display:block;font-size:.62rem;color:var(--gold-deep);letter-spacing:.06em;margin-bottom:6px}
