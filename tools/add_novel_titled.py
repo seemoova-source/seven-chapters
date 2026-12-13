@@ -13,6 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import add_novel as A
 
 END_MARKERS = ("تمت", "تمّت")
+ORDINAL = ["الفصل الأول", "الفصل الثاني", "الفصل الثالث", "الفصل الرابع",
+           "الفصل الخامس", "الفصل السادس", "الفصل السابع", "الفصل الثامن"]
 SKIP_LINES = ("إهداء", "الإهداء", "الفهرس", "فهرس المحتويات")
 
 
@@ -142,7 +144,9 @@ def main():
     chapters = []
     for i, c in enumerate(st["chapters"], 1):
         rel = write("data/texts/%s/ch%02d.txt" % (args.slug, i), c["paras"], "الفصل %d" % i)
-        chapters.append({"label": "", "title": c["title"], "subtitle": "", "file": rel})
+        # «الفصل الأول» سطر تصميم فوق عنوان الفصل (مش من نص الرواية)
+        chapters.append({"label": ORDINAL[i - 1] if i <= len(ORDINAL) else "", "title": c["title"],
+                         "subtitle": "", "file": rel})
     closing = {"title": st["closing"]["title"],
                "file": write("data/texts/%s/closing.txt" % args.slug, st["closing"]["paras"], "الخاتمة")}
     lesson = {"title": st["lesson"]["title"],

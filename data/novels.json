@@ -5218,43 +5218,43 @@
    },
    "chapters": [
     {
-     "label": "",
+     "label": "الفصل الأول",
      "title": "غرزة تنحرف عن الطريق",
      "subtitle": "",
      "file": "data/texts/74-qafaz/ch01.txt"
     },
     {
-     "label": "",
+     "label": "الفصل الثاني",
      "title": "ما يعرفه القماش",
      "subtitle": "",
      "file": "data/texts/74-qafaz/ch02.txt"
     },
     {
-     "label": "",
+     "label": "الفصل الثالث",
      "title": "نموذج أول",
      "subtitle": "",
      "file": "data/texts/74-qafaz/ch03.txt"
     },
     {
-     "label": "",
+     "label": "الفصل الرابع",
      "title": "ليل أطول من الخيط",
      "subtitle": "",
      "file": "data/texts/74-qafaz/ch04.txt"
     },
     {
-     "label": "",
+     "label": "الفصل الخامس",
      "title": "حين يصمت الآباء",
      "subtitle": "",
      "file": "data/texts/74-qafaz/ch05.txt"
     },
     {
-     "label": "",
+     "label": "الفصل السادس",
      "title": "البروفة",
      "subtitle": "",
      "file": "data/texts/74-qafaz/ch06.txt"
     },
     {
-     "label": "",
+     "label": "الفصل السابع",
      "title": "تصفيق متأخر",
      "subtitle": "",
      "file": "data/texts/74-qafaz/ch07.txt"
@@ -5402,6 +5402,74 @@
    ],
    "back": "covers/83-dalil-back.webp",
    "quote": "— الدليل رجل يمشي وهو لا يعرف، ويعرف أنه لا يعرف. — قال سالم. — والفرق بينه وبين الضائع أنه يعرف أن هناك طريقًا."
+  },
+  {
+   "slug": "82-lawh",
+   "title": "اللوحُ الثالث",
+   "tagline": "ورشةٌ مدرسية، وأربعة أولاد، ودفترٌ فيه أخطاء",
+   "genre": "رواية دراما مدرسية",
+   "cover": "covers/82-lawh-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 81,
+   "source": "sources/82-lawh.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/82-lawh/lesson.txt"
+   },
+   "closing": {
+    "title": "ما يبقى من اللوح",
+    "file": "data/texts/82-lawh/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "خشبٌ لا يكفي",
+     "subtitle": "",
+     "file": "data/texts/82-lawh/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "اللوح الذي في المخزن",
+     "subtitle": "",
+     "file": "data/texts/82-lawh/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الورقة الموقّعة",
+     "subtitle": "",
+     "file": "data/texts/82-lawh/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "يد ياسين",
+     "subtitle": "",
+     "file": "data/texts/82-lawh/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ليلة في الورشة",
+     "subtitle": "",
+     "file": "data/texts/82-lawh/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "يوم المسابقة",
+     "subtitle": "",
+     "file": "data/texts/82-lawh/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ورشة في الحارة",
+     "subtitle": "",
+     "file": "data/texts/82-lawh/ch07.txt"
+    }
+   ],
+   "back": "covers/82-lawh-back.webp",
+   "quote": "والدفتر هو الشيء الذي أريده أن يبقى. لأن الورشة إذا كُتب فيها الخطأ، صار الخطأ درسًا. وإذا لم يُكتب، صار الخطأ عادة."
   }
  ]
 }

@@ -476,6 +476,12 @@
     "title": "آخر طبق قبل الفجر",
     "hits": 0,
     "by": "أجواء"
+   },
+   {
+    "slug": "82-lawh",
+    "title": "اللوحُ الثالث",
+    "hits": 0,
+    "by": "أجواء"
    }
   ],
   "مطروح": [
@@ -594,6 +600,6 @@
    "title": "حارس الظلال"
   }
  ],
- "novels_total": 80,
- "novels_placed": 74
+ "novels_total": 81,
+ "novels_placed": 75
 }
