@@ -6093,6 +6093,81 @@
    ],
    "back": "covers/90-aqaba-back.webp",
    "quote": "وتفرّقت العنزة الأولى، ثم الثانية، ثم تحرّك القطيع كله، فجريت الكلاب، وصاح داوود، ووقف في مكانه يرفع عصاه بلا سبب."
+  },
+  {
+   "slug": "92-aqmesha",
+   "title": "أقمشة سيد عبد الرحمن",
+   "tagline": "دكانٌ في سوق الجملة، وابنٌ يريد أن يخرج، ولافتةٌ لا تريد أن تُغيَّر",
+   "genre": "رواية دراما تجارية",
+   "cover": "covers/92-aqmesha-front.webp",
+   "dedication": [
+    "إلى من فتح دكانه في السادسة والنصف، ولم ينتظر أن يشكره أحد.",
+    "وإلى من عرف الزبون باسمه قبل أن يعرف سعره.",
+    "وإلى الأسماء التي تبقى على اللافتات بعد أن يذهب أصحابها.",
+    "الفصل الأول"
+   ],
+   "added": "2026-12-14",
+   "order": 90,
+   "source": "sources/92-aqmesha.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/92-aqmesha/lesson.txt"
+   },
+   "closing": {
+    "title": "فاتورة أول الشهر",
+    "file": "data/texts/92-aqmesha/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "اللافتة تُنظَّف كل جمعة",
+     "subtitle": "",
+     "file": "data/texts/92-aqmesha/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "زبونة تعرف اسم أبي",
+     "subtitle": "",
+     "file": "data/texts/92-aqmesha/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "سعر الأونلاين وسعر الدكان",
+     "subtitle": "",
+     "file": "data/texts/92-aqmesha/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "دين لا يكتبه أحد",
+     "subtitle": "",
+     "file": "data/texts/92-aqmesha/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "عرض الشركة",
+     "subtitle": "",
+     "file": "data/texts/92-aqmesha/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ما فعله أبي بخصم صغير",
+     "subtitle": "",
+     "file": "data/texts/92-aqmesha/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "طلبية الساعة السادسة",
+     "subtitle": "",
+     "file": "data/texts/92-aqmesha/ch07.txt"
+    }
+   ],
+   "back": "covers/92-aqmesha-back.webp",
+   "quote": "قلت له في أول جمعة بعد أن دفنّا أبي: يا عم حلمي، اللافتة نظيفة.",
+   "place": "القاهرة",
+   "place_hits": 3
   }
  ]
 }

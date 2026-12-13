@@ -42,6 +42,11 @@
     "hits": 4
    },
    {
+    "slug": "92-aqmesha",
+    "title": "أقمشة سيد عبد الرحمن",
+    "hits": 3
+   },
+   {
     "slug": "29-soar",
     "title": "تلات صور لنفس الدقيقة",
     "hits": 3
@@ -661,6 +666,6 @@
    "title": "العقبة"
   }
  ],
- "novels_total": 89,
- "novels_placed": 81
+ "novels_total": 90,
+ "novels_placed": 82
 }
