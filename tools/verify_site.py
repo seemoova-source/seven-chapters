@@ -26,8 +26,10 @@ def check(docx_path, novel):
     page_path = os.path.join(ROOT, "n", novel["slug"] + ".html")
     with open(page_path, encoding="utf-8") as f:
         page = html.unescape(f.read())
-    ps = [p.strip() for p in paragraphs(docx_path)]
-    LABELS = {"رواية", "رواية قصيرة", "تأليف", "حمدي خالد", "تمت"}
+    # فقرة فيها فاصل سطر جوه الوورد بتتطبع في الصفحة سطر سطر، فبنقارن كل سطر لوحده
+    ps = [ln.strip() for p in paragraphs(docx_path) for ln in p.split("\n")]
+    LABELS = {"رواية", "رواية قصيرة", "تأليف", "حمدي خالد", "تمت", "تمّت",
+              "إهداء", "الإهداء", "الفهرس", "فهرس المحتويات"}
     ps = [p for p in ps if p and not TOC_RE.match(p) and not ORNAMENT_RE.match(p)
           and p not in LABELS and not p.startswith("تأليف")]
     missing = [p for p in ps if p not in page]
