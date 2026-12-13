@@ -949,3 +949,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .foot .install{margin:0 auto 16px;display:block}
 .foot .offline{margin:10px 0 0;font-size:.72rem;letter-spacing:.04em;color:var(--gold);opacity:.85}
 .novel-page .foot{padding-bottom:66px}
+
+/* عناوين الرواية والفصول والخاتمة: خط نَسخي واضح.
+   خط العناوين الكاليجرافي (Aref Ruqaa) كان بيرسم «الماء» و«سماء» بشكل مش مقروء. */
+.n-title,.chap .h h2,.chap .h .sub{font-family:'Amiri','Noto Naskh Arabic',serif}
+.n-title{font-size:clamp(1.95rem,6.4vw,3.1rem);line-height:1.6}
+.chap .h h2{font-size:clamp(1.62rem,5.2vw,2.15rem);line-height:1.75}
