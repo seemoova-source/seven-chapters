@@ -13,6 +13,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "novels.json")
 BASE_URL = "https://seemoova-source.github.io/seven-chapters"
+ALL_SLUGS = []  # سلاجات كل الروايات، بتتحقن في الصفحات لزر «رواية عشوائية»
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E"
            "%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E")
@@ -188,6 +189,7 @@ def topbar(prefix, active=""):
     return """<header class="topbar">
   <a class="brand" href="%(p)sindex.html">%(site)s</a>
   <nav class="nav">%(links)s</nav>
+  <button class="icon-btn rnd-btn" type="button" data-random data-prefix="%(p)s" aria-label="رواية عشوائية" title="رواية عشوائية">رواية عشوائية <span aria-hidden="true">✦</span></button>
   <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>""" % {"p": prefix, "site": SITE_TITLE, "links": links}
 
@@ -229,12 +231,13 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 %(body)s
 </main>
 <a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
+<script type="application/json" id="sc-novels">%(slugs)s</script>
 <script src="%(p)sassets/site.js"></script>
 </body>
 </html>
 """ % {"overlay": overlay, "title": esc(title), "desc": esc(desc), "og": og, "can": can, "fav": FAVICON,
        "p": prefix, "extra": extra_head, "topbar": topbar(prefix, active), "body": body,
-       "site": SITE_TITLE, "body_class": body_class}
+       "site": SITE_TITLE, "body_class": body_class, "slugs": json.dumps(ALL_SLUGS, ensure_ascii=False)}
 
 
 def foot(prefix=""):
@@ -293,7 +296,22 @@ def page_index(data):
         '<a class="mini" href="n/%s.html">%s<span>%s</span></a>' % (n["slug"], cover_block(n), esc(n["title"]))
         for n in latest)
 
-    body = """  <header class="mast">
+    dates = published_dates()
+    newest = sorted([n for n in novels if dates.get(n["slug"])],
+                    key=lambda n: (dates[n["slug"]], n.get("order", 0)), reverse=True)[:3]
+    new_items = "\n".join(
+        '<a class="new-item" href="n/%s.html">%s<span class="ni-t">%s</span>'
+        '<span class="ni-d">%s</span></a>'
+        % (n["slug"], cover_block(n, sizes="88px"), esc(n["title"]), ar_date(dates[n["slug"]]))
+        for n in newest)
+    new_strip = ("""  <section class="newstrip" aria-labelledby="new-h">
+    <h2 id="new-h">جديد</h2>
+    <div class="new-row">%s</div>
+  </section>
+
+""" % new_items) if newest else ""
+
+    body = new_strip + """  <header class="mast">
     <p class="kicker">تأليف %(author)s</p>
     <h1 class="site-title">%(site)s</h1>
     <p class="tag">%(intro)s</p>
@@ -1033,6 +1051,20 @@ def write_author_photo():
 
 # ---------------------------------------------------------------- build
 
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+             "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def ar_date(iso):
+    """«١٤ ديسمبر» من تاريخ ISO. بيرجع فاضي لو التاريخ مش مفهوم."""
+    import datetime as _d
+    try:
+        dt = _d.datetime.fromisoformat(iso)
+    except Exception:
+        return ""
+    return "%s %s" % (ar_digits(dt.day), AR_MONTHS[dt.month - 1])
+
+
 def published_dates():
     """تواريخ النشر من git: أول كوميت فيه الرواية. مفيش تواريخ مقدّرة."""
     fp = os.path.join(ROOT, "data", "published_dates.json")
@@ -1100,6 +1132,8 @@ def build():
     site = data["site"]
     novels = data["novels"]
     ordered = display_order(novels)
+    global ALL_SLUGS
+    ALL_SLUGS = [n["slug"] for n in novels]
     os.makedirs(os.path.join(ROOT, "n"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
 
@@ -1143,7 +1177,9 @@ def build():
     import datetime as _dt
     items = []
     dates = published_dates()
-    feed_order = sorted(novels, key=lambda x: (1, dates.get(x["slug"], "")) if dates.get(x["slug"]) else (0, ""),
+    feed_order = sorted(novels,
+                        key=lambda x: ((1, dates.get(x["slug"], ""), x.get("order", 0))
+                                       if dates.get(x["slug"]) else (0, "", x.get("order", 0))),
                         reverse=True)
     for n in feed_order:
         url = "%s/n/%s.html" % (BASE_URL, n["slug"])

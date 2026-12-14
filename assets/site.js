@@ -780,6 +780,23 @@
     setTimeout(function () { location.href = pick.getAttribute('href'); }, 220);
   });
 
+  /* ---------------- رواية عشوائية من الهيدر (كل الصفحات) ---------------- */
+  var rndBtns = [].slice.call(document.querySelectorAll('[data-random]'));
+  if (rndBtns.length) {
+    var slugList = [];
+    try { slugList = JSON.parse(document.getElementById('sc-novels').textContent); } catch (e) {}
+    if (slugList.length) {
+      rndBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var prefix = btn.getAttribute('data-prefix') || '';
+          var slug = slugList[Math.floor(Math.random() * slugList.length)];
+          btn.classList.add('spin');
+          setTimeout(function () { location.href = prefix + 'n/' + slug + '.html'; }, 200);
+        });
+      });
+    }
+  }
+
   /* ---------------- الافتتاحية السينمائية ---------------- */
   var intro = document.getElementById('intro');
   if (intro) {
