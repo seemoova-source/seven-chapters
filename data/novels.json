@@ -835,7 +835,8 @@
       "source": "sources/13-shaqqa.docx",
       "genre": "تشويقية",
       "lesson": null,
-      "quote": "وأنا لم أُصبغ في بيت أحد، لكنني صبغت في دكان لا يصلح، لأن الإيجار في السوق عالٍ."
+      "quote": "وأنا لم أُصبغ في بيت أحد، لكنني صبغت في دكان لا يصلح، لأن الإيجار في السوق عالٍ.",
+      "back": "covers/13-shaqqa-back.webp"
     },
     {
       "slug": "14-athr",
@@ -1381,7 +1382,7 @@
       "slug": "21-khetab",
       "title": "خطاب من غير بريد",
       "tagline": "ورقةٌ تُقرأ بالأصابع قبل الفجر",
-      "genre": "إنسانية",
+      "genre": "مغامرة",
       "cover": "covers/21-khetab-front.webp",
       "dedication": [],
       "added": "2026-12-13",
@@ -1444,7 +1445,8 @@
       "closing": {
         "title": "أول عدد كتبه بيده",
         "file": "data/texts/21-khetab/ch08.txt"
-      }
+      },
+      "back": "covers/21-khetab-back.webp"
     },
     {
       "slug": "22-sheta",
@@ -1517,7 +1519,7 @@
       "slug": "20-shaft",
       "title": "شِفت يوم الخميس",
       "tagline": "مصنعٌ يعرف كل شيء إلا الاسم",
-      "genre": "واقعية",
+      "genre": "خيال علمي",
       "cover": "covers/20-shaft-front.webp",
       "dedication": [],
       "added": "2026-12-13",
@@ -1580,7 +1582,8 @@
       "closing": {
         "title": "ما قاله المِقصّ في الصباح",
         "file": "data/texts/20-shaft/ch08.txt"
-      }
+      },
+      "back": "covers/20-shaft-back.webp"
     },
     {
       "slug": "25-riha",
