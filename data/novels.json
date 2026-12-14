@@ -6763,6 +6763,74 @@
    ],
    "back": "covers/106-naghma-back.webp",
    "quote": "في الطابق الأخير من عمارة في حيّ قديم، كان في السطح غرفة صغيرة بُنيت قبل ثلاثين سنة لتكون مخزنًا، ثم صارت غرفة دروس."
+  },
+  {
+   "slug": "108-qayd",
+   "title": "قيد الغياب",
+   "tagline": "القاهرة ١٩٤٢: بنت، وشنطة، وورقة",
+   "genre": "بوليسية تاريخية",
+   "cover": "covers/108-qayd-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 99,
+   "source": "sources/108-qayd.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/108-qayd/lesson.txt"
+   },
+   "closing": {
+    "title": "الملف في الرفّ",
+    "file": "data/texts/108-qayd/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الطفلة التي لم تُقَيَّد",
+     "subtitle": "",
+     "file": "data/texts/108-qayd/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "ظلام منتصف الليل",
+     "subtitle": "",
+     "file": "data/texts/108-qayd/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "صوت في السطوح",
+     "subtitle": "",
+     "file": "data/texts/108-qayd/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الرجل الذي يبيع الأخبار",
+     "subtitle": "",
+     "file": "data/texts/108-qayd/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الخط الذي في الورق",
+     "subtitle": "",
+     "file": "data/texts/108-qayd/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ليلة القبض",
+     "subtitle": "",
+     "file": "data/texts/108-qayd/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما كتبه الكاتب",
+     "subtitle": "",
+     "file": "data/texts/108-qayd/ch07.txt"
+    }
+   ],
+   "back": "covers/108-qayd-back.webp",
+   "quote": "يكتب ما يقوله الناس، ويكتب ما يقوله الضابط، ويكتب ما لم يقله أحد لأنه لم يكن هناك من يسأله."
   }
  ]
 }
