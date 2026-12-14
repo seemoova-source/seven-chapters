@@ -6495,7 +6495,10 @@
    "tagline": "أربعة عشر بيتًا، وخزان واحد، وحساب مكتوب",
    "genre": "كوارث",
    "cover": "covers/95-hissa-binaia-front.webp",
-   "dedication": [],
+   "dedication": [
+    "إلى الذين يحسبون نصيبهم من الماء قبل أن يشربوه،",
+    "وإلى كل بيت واقف في طابور طويل ولا يعرف متى ينتهي."
+   ],
    "added": "2026-12-14",
    "order": 95,
    "source": "sources/95-hissa-binaia.docx",
