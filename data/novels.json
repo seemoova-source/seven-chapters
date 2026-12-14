@@ -6831,6 +6831,142 @@
    ],
    "back": "covers/108-qayd-back.webp",
    "quote": "يكتب ما يقوله الناس، ويكتب ما يقوله الضابط، ويكتب ما لم يقله أحد لأنه لم يكن هناك من يسأله."
+  },
+  {
+   "slug": "rasael-address",
+   "title": "رسائل إلى عنوان خطأ",
+   "tagline": "القاهرة ١٩٨٧: ظرف، ومكتب بريد، وامرأة لم تردّ",
+   "genre": "رسائلية",
+   "cover": "covers/rasael-address-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 102,
+   "source": "sources/rasael-address.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/rasael-address/lesson.txt"
+   },
+   "closing": {
+    "title": "آخر ظرف",
+    "file": "data/texts/rasael-address/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الظرف الذي عاد ثلاث مرات",
+     "subtitle": "",
+     "file": "data/texts/rasael-address/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "خط لم أعهد",
+     "subtitle": "",
+     "file": "data/texts/rasael-address/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "عنوان لا يسكنه أحد",
+     "subtitle": "",
+     "file": "data/texts/rasael-address/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ما كتبته أمي ولم تقرأه",
+     "subtitle": "",
+     "file": "data/texts/rasael-address/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "طابع بلا سعر",
+     "subtitle": "",
+     "file": "data/texts/rasael-address/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "رسالة لا تُرسَل",
+     "subtitle": "",
+     "file": "data/texts/rasael-address/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "عنوان جديد",
+     "subtitle": "",
+     "file": "data/texts/rasael-address/ch07.txt"
+    }
+   ],
+   "back": "covers/rasael-address-back.webp",
+   "quote": "أعمل في قسم المرتجعات بمكتب بريد حلوان منذ سبع سنوات، وأعرف الورق أكثر مما أعرف الناس."
+  },
+  {
+   "slug": "asmaa-wrists",
+   "title": "الأسماء على المعاصم",
+   "tagline": "القاهرة ١٩٧٣: مستشفى، وورقة، واسم بلا صاحبه",
+   "genre": "حرب",
+   "cover": "covers/asmaa-wrists-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 103,
+   "source": "sources/asmaa-wrists.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/asmaa-wrists/lesson.txt"
+   },
+   "closing": {
+    "title": "ما بعد الإذاعة",
+    "file": "data/texts/asmaa-wrists/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "صباح السادس من أكتوبر",
+     "subtitle": "",
+     "file": "data/texts/asmaa-wrists/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "الطابور الأول",
+     "subtitle": "",
+     "file": "data/texts/asmaa-wrists/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الغرفة ٤",
+     "subtitle": "",
+     "file": "data/texts/asmaa-wrists/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الجندي الذي لا اسم له",
+     "subtitle": "",
+     "file": "data/texts/asmaa-wrists/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "المرأة التي جاءت تسأل",
+     "subtitle": "",
+     "file": "data/texts/asmaa-wrists/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الكذبة التي أنقذت أحدًا",
+     "subtitle": "",
+     "file": "data/texts/asmaa-wrists/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ليلة الهدوء",
+     "subtitle": "",
+     "file": "data/texts/asmaa-wrists/ch07.txt"
+    }
+   ],
+   "back": "covers/asmaa-wrists-back.webp",
+   "quote": "في صباح السادس من أكتوبر سنة ثلاثة وسبعين، استيقظ سيد عبد الجواد قبل المنبه بثلث ساعة، وهذه عادة قديمة في الرجال الذين يعملون بالوردية الأولى."
   }
  ]
 }
