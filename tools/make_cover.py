@@ -167,6 +167,15 @@ def build(slug, bg_path, out_path, title, genre, chapters, tagline=None):
     paste_glow(base, layer, mask, (x, top), glow=30, strength=0.6)
     y_bottom = top + layer.height
 
+    # soft dark band behind the rule + genre line so gold reads on any photo
+    band = Image.new('L', (W, H), 0)
+    db = ImageDraw.Draw(band)
+    db.rectangle([120, y_bottom + 20, W - 120, y_bottom + 240], fill=110)
+    band = band.filter(ImageFilter.GaussianBlur(55))
+    bl = Image.new('RGBA', (W, H), (3, 2, 2, 0))
+    bl.putalpha(band)
+    base.alpha_composite(bl)
+
     rule(base, y_bottom + 70)
     gfont = ImageFont.truetype(FONT_R, 64)
     gd = ImageDraw.Draw(base)
