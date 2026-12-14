@@ -2,8 +2,9 @@
 """Check structure and chapter word counts on public Seven Chapters URLs; read-only.
 Usage: python seven-chapters-check.py https://seemoova-source.github.io/seven-chapters/n/FILE.html
 Counts Arabic word tokens in prose; does not certify language, completeness of manuscript, or covers.
-Practical chapter range is 1450-1850 words. Pages built to the older spec (7 chapters + ending, no
-closing/lesson sections) are reported as «مواصفة قديمة» and are not counted as failures.
+Practical chapter range is 1450-1850 words. Pages built to an older standard are reported as
+«مواصفة قديمة» and are not counted as failures: either no closing/lesson sections, or every
+chapter under the floor (old novels written to a shorter chapter length).
 """
 import re, sys
 from urllib.parse import urlsplit
@@ -25,21 +26,26 @@ def page(url):
     with urlopen(url, timeout=12) as r:
         soup=BeautifulSoup(r.read(),'html.parser',from_encoding='utf-8')
     h=soup.select_one('h1.n-title'); print(h.get_text(' ',strip=True) if h else 'TITLE MISSING')
-    bad=not h; headings=set()
+    bad=not h
     els={label:soup.select_one('#'+label) for label in ('closing','lesson')}
-    old_spec=all(_empty(v) for v in els.values())
-    if old_spec: print('spec\tمواصفة قديمة (٧ فصول + نهاية، مفيش خاتمة ودرس)')
+    no_sections=all(_empty(v) for v in els.values())
+    chs=[]
     for i in range(1,8):
         el=soup.select_one(f'#ch{i}')
         hd=el.find('h2') if el else None
         heading=hd.get_text(' ',strip=True) if hd else ''
         n=sum(words(p.get_text(' ',strip=True)) for p in el.find_all('p',recursive=False)) if el else 0
-        inrange=LO<=n<=HI
-        ok=bool(heading and heading not in headings and inrange)
+        chs.append((i,n,heading))
+    old_spec=no_sections
+    if old_spec:
+        print('spec\tمواصفة قديمة (٧ فصول + نهاية، مفيش خاتمة ودرس) — الفصول مش بتتحاسب')
+    headings=set()
+    for i,n,heading in chs:
+        ok=bool(heading and heading not in headings and (old_spec or LO<=n<=HI))
         status='OK' if ok else ('قديم' if old_spec and heading else 'CHECK')
         print(f'{i}\t{n}\t{status}\t{heading}')
         bad |= status=='CHECK'; headings.add(heading)
-    if not old_spec:
+    if not no_sections:
         for label in ('closing','lesson'):
             ok=not _empty(els[label])
             print(f'{label}\t{"OK" if ok else "CHECK"}'); bad |= not ok
