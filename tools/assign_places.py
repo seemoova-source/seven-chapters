@@ -59,7 +59,8 @@ def main():
         ranked = sorted(scan(n["slug"]).items(), key=lambda kv: -kv[1])
         _mp = os.path.join(ROOT, "data", "places_manual.json")
         _man = json.load(open(_mp, encoding="utf-8")) if os.path.exists(_mp) else {}
-        if n["slug"] in set(_man.get("_authoritative", [])) and _man.get(n["slug"]):
+        _auth = {k for k in _man if not k.startswith("_")} | set(_man.get("_authoritative", []))
+        if n["slug"] in _auth and _man.get(n["slug"]):
             n["place"] = _man[n["slug"]]
             n["place_hits"] = dict(ranked).get(n["place"], 0)
         elif ranked and ranked[0][1] >= 3:
@@ -85,9 +86,8 @@ def main():
         manual = {k: v for k, v in json.load(open(man_path, encoding="utf-8")).items() if not k.startswith("_")}
     # إشارة ضعيفة (أقل من ٣) في رواية ليها مكان متحدد من الأجواء تسيب المكان للأجواء
     # + روايات معلّمة "_authoritative": مكانها اليدوي بيغلب أي إشارة في النص
-    auth = set()
-    if os.path.exists(man_path):
-        auth = set(json.load(open(man_path, encoding="utf-8")).get("_authoritative", []))
+    # كل مكان مكتوب بالإيد في places_manual.json بيغلب أي إشارة في النص
+    auth = set(manual) | set(json.load(open(man_path, encoding="utf-8")).get("_authoritative", [])) if os.path.exists(man_path) else set()
     for gov in list(per):
         per[gov] = [it for it in per[gov]
                     if not (it["slug"] in manual and it.get("hits", 0) < 3)
