@@ -7,610 +7,711 @@
     <description>روايات جديدة، كل واحدة من سبعة إلى ثمانية فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.</description>
     <language>ar</language>
     <item>
-      <title>من يفتح الأقفاص</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/72-aqfas.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/72-aqfas.html</guid>
-      <description>حارس في حديقة حيوان، وحديقة تُفرَّغ، وليلة واحدة</description>
-    </item>
-    <item>
-      <title>قاعة الانتظار</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/67-qaaet.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/67-qaaet.html</guid>
-      <description>محامية في أول قضية، ورصيف يحاكم مدينة</description>
-    </item>
-    <item>
-      <title>مفتاح القاعة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/69-meftah.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/69-meftah.html</guid>
-      <description>ضابطة بيانو تُصلح آلةً قبل أن تُغلق القاعة</description>
-    </item>
-    <item>
-      <title>شهادة ثانية</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/76-shehada.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/76-shehada.html</guid>
-      <description>كاتب محاضر، وقاعة صغيرة، وجملة لم تُكتب</description>
-    </item>
-    <item>
-      <title>مكتب الرسائل الميتة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/71-rasael.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/71-rasael.html</guid>
-      <description>موظفة بريد تُرجع خطابًا، فيبدأ مراسلة سنة كاملة</description>
-    </item>
-    <item>
-      <title>المعلّمة التي لا يعرفها أحد</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/75-moallema.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/75-moallema.html</guid>
-      <description>باحث يجمع ثلاثين شهادة عن امرأة واحدة</description>
-    </item>
-    <item>
-      <title>الطابق الأرضي</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/77-ardey.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/77-ardey.html</guid>
-      <description>بوّاب يكتب سجلًا كل ليلة ولا أحد يقرأه</description>
-    </item>
-    <item>
-      <title>حرارة ثابتة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/79-harara.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/79-harara.html</guid>
-      <description>فرن زجاج لا يُطفأ منذ أحد عشر سنة، ورجل يقف أمامه كل ليلة</description>
-    </item>
-    <item>
-      <title>ما يُقاس باليد</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/78-yoqas.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/78-yoqas.html</guid>
-      <description>ثلاثون عاملة، ووردية ليل، وسجل واحد</description>
-    </item>
-    <item>
-      <title>من يعرف الصدأ</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/81-sada.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/81-sada.html</guid>
-      <description>ولد يدخل ورشة دراجات في الثالثة عشرة ويخرج منها رجلًا</description>
-    </item>
-    <item>
-      <title>قفاز ليدين</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/74-qafaz.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/74-qafaz.html</guid>
-      <description>ما تعجز عنه اليد تكتبه الغرزة</description>
-    </item>
-    <item>
-      <title>الوتر الرابع</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/80-watar.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/80-watar.html</guid>
-      <description>دكانٌ صغير، وآلةٌ في الأمانة، وأذنٌ تذهب</description>
-    </item>
-    <item>
-      <title>دليل الطريق</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/83-dalil.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/83-dalil.html</guid>
-      <description>رجل يعبر الصحراء ثلاثين مرة، وفي المرة الأخيرة يضلّ</description>
-    </item>
-    <item>
-      <title>اللوحُ الثالث</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/82-lawh.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/82-lawh.html</guid>
-      <description>ورشةٌ مدرسية، وأربعة أولاد، ودفترٌ فيه أخطاء</description>
-    </item>
-    <item>
-      <title>حصة الماء</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/85-hessa.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/85-hessa.html</guid>
-      <description>ما يتبقى من الأرض حين يشحّ الماء</description>
-    </item>
-    <item>
-      <title>خيمة في الحقل</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/87-kheima.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/87-kheima.html</guid>
-      <description>فرقة مسرح متنقل تبحث عن قرية تصفق</description>
-    </item>
-    <item>
-      <title>ليلة صافية</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/89-leila-safeya.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/89-leila-safeya.html</guid>
-      <description>طالب في أسيوط يرصد نجمًا، وأستاذه يريد أن يكون اسمه أولًا</description>
-    </item>
-    <item>
-      <title>الغرفة الرابعة عشرة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/84-ghorfa-14.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/84-ghorfa-14.html</guid>
-      <description>فندقٌ يُباع، وسبعُ ورقات، وليلةٌ واحدة</description>
-    </item>
-    <item>
-      <title>أمينة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/86-amina.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/86-amina.html</guid>
-      <description>مركبٌ تُباع، ورجلٌ لا يُشترى</description>
-    </item>
-    <item>
-      <title>جلسةٌ بعد الغداء</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/88-jalsa.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/88-jalsa.html</guid>
-      <description>قضيةٌ واحدة، ومحامٍ ليس بطلًا، وشاهدٌ لا يصحّ</description>
-    </item>
-    <item>
-      <title>سرير واحد</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/91-sarir.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/91-sarir.html</guid>
-      <description>طبيب في أول ليلة، وعشرة مصابين، وغرفة عمليات واحدة</description>
-    </item>
-    <item>
-      <title>العقبة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/90-aqaba.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/90-aqaba.html</guid>
-      <description>ما يدفعه الجبل حين يُشقّ فيه طريق</description>
-    </item>
-    <item>
-      <title>أقمشة سيد عبد الرحمن</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/92-aqmesha.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/92-aqmesha.html</guid>
-      <description>دكانٌ في سوق الجملة، وابنٌ يريد أن يخرج، ولافتةٌ لا تريد أن تُغيَّر</description>
-    </item>
-    <item>
-      <title>الوصل</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/94-elsawel.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/94-elsawel.html</guid>
-      <description>بستان ليمون على حد المدينة، وشريكان، وماء ليس لهما</description>
-    </item>
-    <item>
-      <title>الكوتة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/96-kota.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/96-kota.html</guid>
-      <description>ستة أفدنة، وشحنة واحدة، ورجل يملك الطريق</description>
-    </item>
-    <item>
-      <title>الرصيف الثالث</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/98-rasif.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/98-rasif.html</guid>
-      <description>ناظر محطة في آخر أسبوع له، ورجل اختفى من قطار، وحادثة لم تُكتب</description>
-    </item>
-    <item>
-      <title>استوديو بلا مستمعين</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/94-estudio.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/94-estudio.html</guid>
-      <description>أربعون سنة من الأصوات، وليلة واحدة ليسمعها أحد</description>
-    </item>
-    <item>
-      <title>حصّة البناية</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/95-hissa-binaia.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/95-hissa-binaia.html</guid>
-      <description>أربعة عشر بيتًا، وخزان واحد، وحساب مكتوب</description>
-    </item>
-    <item>
-      <title>ثلاثة سنتيمترات من السماء</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/96-santimetrat.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/96-santimetrat.html</guid>
-      <description>الضوء الذي لا يكفي للجميع</description>
-    </item>
-    <item>
-      <title>الدخان يعرف الطريق</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/104-smoke.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/104-smoke.html</guid>
-      <description>ثلاثة أجيال، وفرقة واحدة، وكرّاسة سوداء</description>
-    </item>
-    <item>
-      <title>نغمة ناقصة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/106-naghma.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/106-naghma.html</guid>
-      <description>غرفة على السطح، وصوت يفتح، وصوت ينكسر</description>
-    </item>
-    <item>
-      <title>قيد الغياب</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/108-qayd.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/108-qayd.html</guid>
-      <description>القاهرة ١٩٤٢: بنت، وشنطة، وورقة</description>
-    </item>
-    <item>
       <title>رسائل إلى عنوان خطأ</title>
       <link>https://seemoova-source.github.io/seven-chapters/n/110-rasael-address.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/110-rasael-address.html</guid>
+      <pubDate>Mon, 14 Dec 2026 11:41:06 +0200</pubDate>
       <description>القاهرة ١٩٨٧: ظرف، ومكتب بريد، وامرأة لم تردّ</description>
     </item>
     <item>
       <title>الأسماء على المعاصم</title>
       <link>https://seemoova-source.github.io/seven-chapters/n/112-asmaa-wrists.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/112-asmaa-wrists.html</guid>
+      <pubDate>Mon, 14 Dec 2026 11:41:06 +0200</pubDate>
       <description>القاهرة ١٩٧٣: مستشفى، وورقة، واسم بلا صاحبه</description>
     </item>
     <item>
-      <title>البيت الذي قيس مرتين</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/11-bayt.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/11-bayt.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>قيد الغياب</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/108-qayd.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/108-qayd.html</guid>
+      <pubDate>Mon, 14 Dec 2026 10:28:02 +0200</pubDate>
+      <description>القاهرة ١٩٤٢: بنت، وشنطة، وورقة</description>
     </item>
     <item>
-      <title>سنة بلا صور</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/10-suwar.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/10-suwar.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>نغمة ناقصة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/106-naghma.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/106-naghma.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:56:59 +0200</pubDate>
+      <description>غرفة على السطح، وصوت يفتح، وصوت ينكسر</description>
     </item>
     <item>
-      <title>مندوب آخر دور</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/09-mandoub.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/09-mandoub.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>الدخان يعرف الطريق</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/104-smoke.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/104-smoke.html</guid>
+      <pubDate>Mon, 14 Dec 2026 08:53:52 +0200</pubDate>
+      <description>ثلاثة أجيال، وفرقة واحدة، وكرّاسة سوداء</description>
     </item>
     <item>
-      <title>طاولة على الرصيف</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/08-tarabeza.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/08-tarabeza.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>حصّة البناية</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/95-hissa-binaia.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/95-hissa-binaia.html</guid>
+      <pubDate>Mon, 14 Dec 2026 07:52:15 +0200</pubDate>
+      <description>أربعة عشر بيتًا، وخزان واحد، وحساب مكتوب</description>
     </item>
     <item>
-      <title>برد على الدور</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/07-bard.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/07-bard.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>ثلاثة سنتيمترات من السماء</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/96-santimetrat.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/96-santimetrat.html</guid>
+      <pubDate>Mon, 14 Dec 2026 07:52:15 +0200</pubDate>
+      <description>الضوء الذي لا يكفي للجميع</description>
     </item>
     <item>
-      <title>بعد الميزان</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/06-mizan.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/06-mizan.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>استوديو بلا مستمعين</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/94-estudio.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/94-estudio.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:02:59 +0200</pubDate>
+      <description>أربعون سنة من الأصوات، وليلة واحدة ليسمعها أحد</description>
     </item>
     <item>
-      <title>محدش يصفّق</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/05-tasfeeq.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/05-tasfeeq.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>الرصيف الثالث</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/98-rasif.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/98-rasif.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:44:36 +0200</pubDate>
+      <description>ناظر محطة في آخر أسبوع له، ورجل اختفى من قطار، وحادثة لم تُكتب</description>
     </item>
     <item>
-      <title>المدينة على المقاس</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/04-miqas.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/04-miqas.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>الكوتة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/96-kota.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/96-kota.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:43:32 +0200</pubDate>
+      <description>ستة أفدنة، وشحنة واحدة، ورجل يملك الطريق</description>
     </item>
     <item>
-      <title>من غير جمهور</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/03-jumhur.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/03-jumhur.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>الوصل</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/94-elsawel.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/94-elsawel.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:38:14 +0200</pubDate>
+      <description>بستان ليمون على حد المدينة، وشريكان، وماء ليس لهما</description>
     </item>
     <item>
-      <title>آخر طبق قبل الفجر</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/02-tabaq.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/02-tabaq.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>أقمشة سيد عبد الرحمن</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/92-aqmesha.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/92-aqmesha.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:36:07 +0200</pubDate>
+      <description>دكانٌ في سوق الجملة، وابنٌ يريد أن يخرج، ولافتةٌ لا تريد أن تُغيَّر</description>
     </item>
     <item>
-      <title>صوت واحد معترض</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/01-sawt.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/01-sawt.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>العقبة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/90-aqaba.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/90-aqaba.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:35:31 +0200</pubDate>
+      <description>ما يدفعه الجبل حين يُشقّ فيه طريق</description>
     </item>
     <item>
-      <title>مقعد للاعتراض</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/12-maqad.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/12-maqad.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>سرير واحد</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/91-sarir.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/91-sarir.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:31:41 +0200</pubDate>
+      <description>طبيب في أول ليلة، وعشرة مصابين، وغرفة عمليات واحدة</description>
     </item>
     <item>
-      <title>الشقة اللي بتمشي</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/13-shaqqa.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/13-shaqqa.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>جلسةٌ بعد الغداء</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/88-jalsa.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/88-jalsa.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:30:58 +0200</pubDate>
+      <description>قضيةٌ واحدة، ومحامٍ ليس بطلًا، وشاهدٌ لا يصحّ</description>
     </item>
     <item>
-      <title>اللي ما سابش أثر</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/14-athr.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/14-athr.html</guid>
-      <description>حكاية معطف على خشبة مسرح</description>
+      <title>أمينة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/86-amina.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/86-amina.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:28:25 +0200</pubDate>
+      <description>مركبٌ تُباع، ورجلٌ لا يُشترى</description>
     </item>
     <item>
-      <title>قبل ما الحجر ينشف</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/15-hagar.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/15-hagar.html</guid>
-      <description>حجرٌ ومدينةٌ وطبعةٌ لم تُطلب</description>
+      <title>ليلة صافية</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/89-leila-safeya.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/89-leila-safeya.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:26:48 +0200</pubDate>
+      <description>طالب في أسيوط يرصد نجمًا، وأستاذه يريد أن يكون اسمه أولًا</description>
     </item>
     <item>
-      <title>سبع دقائق من المطر</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/16-matar.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/16-matar.html</guid>
-      <description>شارعٌ واحد، وسبعُ عيونٍ تنظر إليه</description>
+      <title>الغرفة الرابعة عشرة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/84-ghorfa-14.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/84-ghorfa-14.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:26:48 +0200</pubDate>
+      <description>فندقٌ يُباع، وسبعُ ورقات، وليلةٌ واحدة</description>
     </item>
     <item>
-      <title>آخر وصلة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/17-wasla.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/17-wasla.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>خيمة في الحقل</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/87-kheima.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/87-kheima.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:22:54 +0200</pubDate>
+      <description>فرقة مسرح متنقل تبحث عن قرية تصفق</description>
     </item>
     <item>
-      <title>التمن بعد الاستعمال</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/23-taman.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/23-taman.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>حصة الماء</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/85-hessa.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/85-hessa.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:19:42 +0200</pubDate>
+      <description>ما يتبقى من الأرض حين يشحّ الماء</description>
     </item>
     <item>
-      <title>من الدور السابع للأرضي</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/24-dawr.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/24-dawr.html</guid>
-      <description>سجلُّ صيانةٍ لمصعدٍ عاش ستين سنة</description>
+      <title>اللوحُ الثالث</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/82-lawh.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/82-lawh.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:17:13 +0200</pubDate>
+      <description>ورشةٌ مدرسية، وأربعة أولاد، ودفترٌ فيه أخطاء</description>
     </item>
     <item>
-      <title>سبعة أيام من غير أسماء</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/18-ayyam.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/18-ayyam.html</guid>
-      <description>حين يصمت الاسم ويبقى الاعتذار</description>
+      <title>الوتر الرابع</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/80-watar.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/80-watar.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:14:05 +0200</pubDate>
+      <description>دكانٌ صغير، وآلةٌ في الأمانة، وأذنٌ تذهب</description>
     </item>
     <item>
-      <title>أول عربية</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/19-arabiya.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/19-arabiya.html</guid>
-      <description>ليلة تغيّرت فيها مواعيد القطر</description>
+      <title>دليل الطريق</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/83-dalil.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/83-dalil.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:14:05 +0200</pubDate>
+      <description>رجل يعبر الصحراء ثلاثين مرة، وفي المرة الأخيرة يضلّ</description>
     </item>
     <item>
-      <title>خطاب من غير بريد</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/21-khetab.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/21-khetab.html</guid>
-      <description>ورقةٌ تُقرأ بالأصابع قبل الفجر</description>
+      <title>قفاز ليدين</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/74-qafaz.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/74-qafaz.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:10:58 +0200</pubDate>
+      <description>ما تعجز عنه اليد تكتبه الغرزة</description>
     </item>
     <item>
-      <title>الشتا اللي نزل جوه</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/22-sheta.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/22-sheta.html</guid>
-      <description>الترمومتر لا يقول كل شيء</description>
+      <title>من يعرف الصدأ</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/81-sada.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/81-sada.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:06:52 +0200</pubDate>
+      <description>ولد يدخل ورشة دراجات في الثالثة عشرة ويخرج منها رجلًا</description>
     </item>
     <item>
-      <title>شِفت يوم الخميس</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/20-shaft.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/20-shaft.html</guid>
-      <description>مصنعٌ يعرف كل شيء إلا الاسم</description>
+      <title>ما يُقاس باليد</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/78-yoqas.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/78-yoqas.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:06:18 +0200</pubDate>
+      <description>ثلاثون عاملة، ووردية ليل، وسجل واحد</description>
     </item>
     <item>
-      <title>خريطة للريحة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/25-riha.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/25-riha.html</guid>
-      <description>رائحة المطر على التراب الساخن ليست رائحة واحدة، بل أربع رائحة تتوالى: تراب جافّ يبتلّ، ثم غبار يثقل،…</description>
+      <title>حرارة ثابتة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/79-harara.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/79-harara.html</guid>
+      <pubDate>Mon, 14 Dec 2026 01:02:25 +0200</pubDate>
+      <description>فرن زجاج لا يُطفأ منذ أحد عشر سنة، ورجل يقف أمامه كل ليلة</description>
     </item>
     <item>
-      <title>القَطْعة الأخيرة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/26-qat3a.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/26-qat3a.html</guid>
-      <description>فرقةٌ صامتة، ومترجمةٌ بين لغتين</description>
+      <title>الطابق الأرضي</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/77-ardey.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/77-ardey.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:55:46 +0200</pubDate>
+      <description>بوّاب يكتب سجلًا كل ليلة ولا أحد يقرأه</description>
     </item>
     <item>
-      <title>اللي شاف الدقايق</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/27-daqayeq.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/27-daqayeq.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>المعلّمة التي لا يعرفها أحد</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/75-moallema.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/75-moallema.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:52:01 +0200</pubDate>
+      <description>باحث يجمع ثلاثين شهادة عن امرأة واحدة</description>
     </item>
     <item>
-      <title>حصة رسم</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/28-rasm.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/28-rasm.html</guid>
-      <description>أول ما يراه التلميذ في حصة الرسم هو الورقة الفارغة، وهذا أسوأ ما في الحصة.</description>
+      <title>مكتب الرسائل الميتة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/71-rasael.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/71-rasael.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:45:16 +0200</pubDate>
+      <description>موظفة بريد تُرجع خطابًا، فيبدأ مراسلة سنة كاملة</description>
     </item>
     <item>
-      <title>تلات صور لنفس الدقيقة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/29-soar.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/29-soar.html</guid>
-      <description>في الأعراس، كل شيء يحدث مرتين: مرة في الواقع، ومرة في الصور.</description>
+      <title>شهادة ثانية</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/76-shehada.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/76-shehada.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:41:13 +0200</pubDate>
+      <description>كاتب محاضر، وقاعة صغيرة، وجملة لم تُكتب</description>
     </item>
     <item>
-      <title>إدارة الأعذار</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/45-e3zar.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/45-e3zar.html</guid>
-      <description>في السابعة والنصف صباحًا، وقف سامي عبد اللطيف أمام شباك سبعة، ووضع أمامه ثلاثة أقلام،…</description>
+      <title>مفتاح القاعة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/69-meftah.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/69-meftah.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:39:19 +0200</pubDate>
+      <description>ضابطة بيانو تُصلح آلةً قبل أن تُغلق القاعة</description>
     </item>
     <item>
-      <title>جزيرة على الورق</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/22-jazeera.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/22-jazeera.html</guid>
-      <description>حين تصير الخريطة أرضًا</description>
+      <title>قاعة الانتظار</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/67-qaaet.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/67-qaaet.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:18:44 +0200</pubDate>
+      <description>محامية في أول قضية، ورصيف يحاكم مدينة</description>
     </item>
     <item>
-      <title>رصيد الغلط</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/46-raseed.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/46-raseed.html</guid>
-      <description>اسمي نادية عبد الحميد، وأنا مدرّسة لغة عربية في مدرسة الحرية الإعدادية، ولي عشر غلطات في السنة.</description>
+      <title>من يفتح الأقفاص</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/72-aqfas.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/72-aqfas.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:02:10 +0200</pubDate>
+      <description>حارس في حديقة حيوان، وحديقة تُفرَّغ، وليلة واحدة</description>
     </item>
     <item>
-      <title>النهر يرجع لوحده</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/47-nahr.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/47-nahr.html</guid>
-      <description>يقف حمزة على رصيف الترعة في الخامسة صباحًا، وفي يده ورقة، وعلى الورقة جدول،…</description>
+      <title>ساعة الطوارئ</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/65-saet.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/65-saet.html</guid>
+      <pubDate>Sun, 13 Dec 2026 23:50:06 +0200</pubDate>
+      <description>طبيبة مناوبة، ومولد يسكت في منتصف الليل</description>
     </item>
     <item>
-      <title>الوش التاني للبرونز</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/17-bronze.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/17-bronze.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>من يُوجّه ولا يجدّف</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/70-mowajjih.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/70-mowajjih.html</guid>
+      <pubDate>Sun, 13 Dec 2026 23:32:31 +0200</pubDate>
+      <description>فتاة في مقدمة القارب، وثمانية رجال يجدّفون خلفها</description>
     </item>
     <item>
-      <title>الكيلو الناقص</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/23-kilo.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/23-kilo.html</guid>
-      <description>ما يفعله فرق صغير بيقين الناس</description>
+      <title>شراع مرقّع</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/63-sheraa.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/63-sheraa.html</guid>
+      <pubDate>Sun, 13 Dec 2026 23:17:19 +0200</pubDate>
+      <description>رئيس مركب يرفض أن يبيع، وابن يريد أن يسافر</description>
     </item>
     <item>
-      <title>الهدوم اللي ما نشفتش</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/37-hedoom.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/37-hedoom.html</guid>
-      <description>مغسلةٌ في محطة قطر، وشنطةٌ لم يعرف لها صاحب</description>
+      <title>مقعد في آخر العربة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/68-maq3ad.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/68-maq3ad.html</guid>
+      <pubDate>Sun, 13 Dec 2026 23:08:16 +0200</pubDate>
+      <description>رحلة إلى قرية علّمت رجلًا أن يُعلّم</description>
     </item>
     <item>
-      <title>محل للاسم فقط</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/18-mehal.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/18-mehal.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>سنة بلا أرباح</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/66-arbah.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/66-arbah.html</guid>
+      <pubDate>Sun, 13 Dec 2026 23:02:06 +0200</pubDate>
+      <description>ورشة صغيرة، ووصية، ورجل تعلّم أن يحسب ما لا يُحسب</description>
     </item>
     <item>
-      <title>وقت مستقطع</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/24-waqt.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/24-waqt.html</guid>
-      <description>آخر مباراة في صالة تُهدَم</description>
+      <title>حِساب الميّة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/61-hesab.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/61-hesab.html</guid>
+      <pubDate>Sun, 13 Dec 2026 22:51:59 +0200</pubDate>
+      <description>مهندس يعدّ ساعات انقطاع الماء، وقرية لا تشتكي</description>
     </item>
     <item>
-      <title>بيت اليوم الواحد</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/38-bayt-yom.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/38-bayt-yom.html</guid>
-      <description>حيٌّ يتبادل أهله البيوت يومًا في السنة، ورجلٌ واحد يرفض أن يخرج</description>
+      <title>آخر زفّة في الشارع</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/59-zaffa.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/59-zaffa.html</guid>
+      <pubDate>Sun, 13 Dec 2026 22:47:46 +0200</pubDate>
+      <description>فرقة مزمار ترفض أن تعزف، وشارع يريد أن يرقص</description>
     </item>
     <item>
-      <title>لما النشرة تقطع</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/19-nashra.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/19-nashra.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>عربة البطيخ</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/57-arabet.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/57-arabet.html</guid>
+      <pubDate>Sun, 13 Dec 2026 22:17:53 +0200</pubDate>
+      <description>أب وابن، ورصيف واحد، وحساب لا يعرفه أحد</description>
     </item>
     <item>
-      <title>ميراث النافذة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/39-merath.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/39-merath.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>لو لم تُبنَ السدّ</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/64-sadd.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/64-sadd.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:53:44 +0200</pubDate>
+      <description>قرية كانت ستغرق، فبُنيت على غير ما قُدّر لها</description>
     </item>
     <item>
-      <title>شغلانة لحد الغروب</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/25-shughlana.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/25-shughlana.html</guid>
-      <description>مكتب يبدّل حياة الناس ليوم واحد</description>
+      <title>البيت الذي لا يُطفئ أنواره</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/62-anwar.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/62-anwar.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:48:21 +0200</pubDate>
+      <description>أسرة تنتقل إلى بيت يُشترط أن يبقى فيه النور دائمًا</description>
     </item>
     <item>
-      <title>تأخير سبع سنين</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/40-ta5yeer.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/40-ta5yeer.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>ملح وضوء</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/60-melh.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/60-melh.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:35:07 +0200</pubDate>
+      <description>امرأة تبيع بيت أمها، ورجل يُصلح مراكب ليست له</description>
     </item>
     <item>
-      <title>المكالمة اللي اتسجلت ساكتة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/49-mokalma.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/49-mokalma.html</guid>
-      <description>امرأة تعمل في تحرير الصوت، ومكالمة صامتة كل ليلة</description>
+      <title>حارس الظلال</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/58-hares.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/58-hares.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:26:45 +0200</pubDate>
+      <description>مدينة تُسلّم ظلالها عند البوابة كل فجر</description>
     </item>
     <item>
-      <title>الكرسي اللي بيستنى</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/41-korsi.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/41-korsi.html</guid>
-      <description>تأليف حمدي خالد</description>
+      <title>كل شيء يُقال على الكرسي</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/56-korsi-sitr.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/56-korsi-sitr.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:18:07 +0200</pubDate>
+      <description>مشّاطة في حيّ صغير تعرف أسرار النساء قبل أزواجهن</description>
     </item>
     <item>
-      <title>أرض بلا صدى</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/42-ard-sada.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/42-ard-sada.html</guid>
-      <description>حين صار الصدى ملكًا لأحد</description>
+      <title>سبع ليال في المصنع</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/55-saba.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/55-saba.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:17:26 +0200</pubDate>
+      <description>حارس واحد، وماكينة تُفكّ كل ليلة</description>
+    </item>
+    <item>
+      <title>الحبل الذي يربط الجبلين</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/54-habl-jabal.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/54-habl-jabal.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:10:31 +0200</pubDate>
+      <description>امرأة تعود إلى قريتها لتُعيد حبل العبور قبل الشتاء</description>
+    </item>
+    <item>
+      <title>حبل غسيل على السطح</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/53-habl.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/53-habl.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:06:21 +0200</pubDate>
+      <description>سبع شقق، وحبل واحد، ولغة لا يعرفها الرجال</description>
+    </item>
+    <item>
+      <title>مصنع المطر</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/52-masna3.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/52-masna3.html</guid>
+      <pubDate>Sun, 13 Dec 2026 21:02:53 +0200</pubDate>
+      <description>مهندس في مصنع يعرف أن المطر يُصنع، ويكتشف أنه يُسرق</description>
+    </item>
+    <item>
+      <title>مصلحة المفقودات</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/51-mafsalat.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/51-mafsalat.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:56:21 +0200</pubDate>
+      <description>رجل يعيد الأشياء، وصندوق لا يعود صاحبه</description>
+    </item>
+    <item>
+      <title>لقاء قابل للتعديل</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/44-leqaa.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/44-leqaa.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:46:45 +0200</pubDate>
+      <description>دعوتان كل جمعة، وواحدة لا تُرسل</description>
     </item>
     <item>
       <title>آخر راكب في الترام</title>
       <link>https://seemoova-source.github.io/seven-chapters/n/43-taram.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/43-taram.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:36:25 +0200</pubDate>
       <description>إسكندرية، وخطٌّ يقسم المدينة نصفين</description>
     </item>
     <item>
       <title>بلاغ بالرجوع</title>
       <link>https://seemoova-source.github.io/seven-chapters/n/50-balagh.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/50-balagh.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:36:25 +0200</pubDate>
       <description>أربعة بلاغات غياب، ورجل واحد يفتحها ويُغلقها</description>
     </item>
     <item>
-      <title>لقاء قابل للتعديل</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/44-leqaa.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/44-leqaa.html</guid>
-      <description>دعوتان كل جمعة، وواحدة لا تُرسل</description>
+      <title>أرض بلا صدى</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/42-ard-sada.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/42-ard-sada.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:25:59 +0200</pubDate>
+      <description>حين صار الصدى ملكًا لأحد</description>
     </item>
     <item>
-      <title>مصلحة المفقودات</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/51-mafsalat.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/51-mafsalat.html</guid>
-      <description>رجل يعيد الأشياء، وصندوق لا يعود صاحبه</description>
+      <title>المكالمة اللي اتسجلت ساكتة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/49-mokalma.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/49-mokalma.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:22:42 +0200</pubDate>
+      <description>امرأة تعمل في تحرير الصوت، ومكالمة صامتة كل ليلة</description>
     </item>
     <item>
-      <title>مصنع المطر</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/52-masna3.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/52-masna3.html</guid>
-      <description>مهندس في مصنع يعرف أن المطر يُصنع، ويكتشف أنه يُسرق</description>
+      <title>الكرسي اللي بيستنى</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/41-korsi.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/41-korsi.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:22:42 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
     <item>
-      <title>حبل غسيل على السطح</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/53-habl.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/53-habl.html</guid>
-      <description>سبع شقق، وحبل واحد، ولغة لا يعرفها الرجال</description>
+      <title>شغلانة لحد الغروب</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/25-shughlana.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/25-shughlana.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:18:13 +0200</pubDate>
+      <description>مكتب يبدّل حياة الناس ليوم واحد</description>
     </item>
     <item>
-      <title>الحبل الذي يربط الجبلين</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/54-habl-jabal.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/54-habl-jabal.html</guid>
-      <description>امرأة تعود إلى قريتها لتُعيد حبل العبور قبل الشتاء</description>
+      <title>تأخير سبع سنين</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/40-ta5yeer.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/40-ta5yeer.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:18:13 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
     <item>
-      <title>سبع ليال في المصنع</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/55-saba.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/55-saba.html</guid>
-      <description>حارس واحد، وماكينة تُفكّ كل ليلة</description>
+      <title>ميراث النافذة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/39-merath.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/39-merath.html</guid>
+      <pubDate>Sun, 13 Dec 2026 20:11:06 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
     <item>
-      <title>كل شيء يُقال على الكرسي</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/56-korsi-sitr.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/56-korsi-sitr.html</guid>
-      <description>مشّاطة في حيّ صغير تعرف أسرار النساء قبل أزواجهن</description>
+      <title>بيت اليوم الواحد</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/38-bayt-yom.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/38-bayt-yom.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:59:55 +0200</pubDate>
+      <description>حيٌّ يتبادل أهله البيوت يومًا في السنة، ورجلٌ واحد يرفض أن يخرج</description>
     </item>
     <item>
-      <title>حارس الظلال</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/58-hares.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/58-hares.html</guid>
-      <description>مدينة تُسلّم ظلالها عند البوابة كل فجر</description>
+      <title>لما النشرة تقطع</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/19-nashra.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/19-nashra.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:59:55 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
     <item>
-      <title>ملح وضوء</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/60-melh.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/60-melh.html</guid>
-      <description>امرأة تبيع بيت أمها، ورجل يُصلح مراكب ليست له</description>
+      <title>وقت مستقطع</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/24-waqt.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/24-waqt.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:49:45 +0200</pubDate>
+      <description>آخر مباراة في صالة تُهدَم</description>
     </item>
     <item>
-      <title>البيت الذي لا يُطفئ أنواره</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/62-anwar.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/62-anwar.html</guid>
-      <description>أسرة تنتقل إلى بيت يُشترط أن يبقى فيه النور دائمًا</description>
+      <title>محل للاسم فقط</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/18-mehal.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/18-mehal.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:29:51 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
     <item>
-      <title>لو لم تُبنَ السدّ</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/64-sadd.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/64-sadd.html</guid>
-      <description>قرية كانت ستغرق، فبُنيت على غير ما قُدّر لها</description>
+      <title>الهدوم اللي ما نشفتش</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/37-hedoom.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/37-hedoom.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:23:31 +0200</pubDate>
+      <description>مغسلةٌ في محطة قطر، وشنطةٌ لم يعرف لها صاحب</description>
     </item>
     <item>
-      <title>عربة البطيخ</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/57-arabet.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/57-arabet.html</guid>
-      <description>أب وابن، ورصيف واحد، وحساب لا يعرفه أحد</description>
+      <title>الكيلو الناقص</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/23-kilo.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/23-kilo.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:20:05 +0200</pubDate>
+      <description>ما يفعله فرق صغير بيقين الناس</description>
     </item>
     <item>
-      <title>آخر زفّة في الشارع</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/59-zaffa.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/59-zaffa.html</guid>
-      <description>فرقة مزمار ترفض أن تعزف، وشارع يريد أن يرقص</description>
+      <title>الوش التاني للبرونز</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/17-bronze.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/17-bronze.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:18:47 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
     <item>
-      <title>حِساب الميّة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/61-hesab.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/61-hesab.html</guid>
-      <description>مهندس يعدّ ساعات انقطاع الماء، وقرية لا تشتكي</description>
+      <title>النهر يرجع لوحده</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/47-nahr.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/47-nahr.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:17:00 +0200</pubDate>
+      <description>يقف حمزة على رصيف الترعة في الخامسة صباحًا، وفي يده ورقة، وعلى الورقة جدول،…</description>
     </item>
     <item>
-      <title>سنة بلا أرباح</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/66-arbah.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/66-arbah.html</guid>
-      <description>ورشة صغيرة، ووصية، ورجل تعلّم أن يحسب ما لا يُحسب</description>
+      <title>رصيد الغلط</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/46-raseed.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/46-raseed.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:12:10 +0200</pubDate>
+      <description>اسمي نادية عبد الحميد، وأنا مدرّسة لغة عربية في مدرسة الحرية الإعدادية، ولي عشر غلطات في السنة.</description>
     </item>
     <item>
-      <title>مقعد في آخر العربة</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/68-maq3ad.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/68-maq3ad.html</guid>
-      <description>رحلة إلى قرية علّمت رجلًا أن يُعلّم</description>
+      <title>إدارة الأعذار</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/45-e3zar.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/45-e3zar.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:11:14 +0200</pubDate>
+      <description>في السابعة والنصف صباحًا، وقف سامي عبد اللطيف أمام شباك سبعة، ووضع أمامه ثلاثة أقلام،…</description>
     </item>
     <item>
-      <title>شراع مرقّع</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/63-sheraa.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/63-sheraa.html</guid>
-      <description>رئيس مركب يرفض أن يبيع، وابن يريد أن يسافر</description>
+      <title>جزيرة على الورق</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/22-jazeera.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/22-jazeera.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:11:14 +0200</pubDate>
+      <description>حين تصير الخريطة أرضًا</description>
     </item>
     <item>
-      <title>من يُوجّه ولا يجدّف</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/70-mowajjih.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/70-mowajjih.html</guid>
-      <description>فتاة في مقدمة القارب، وثمانية رجال يجدّفون خلفها</description>
+      <title>اللي شاف الدقايق</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/27-daqayeq.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/27-daqayeq.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:03:43 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
     <item>
-      <title>ساعة الطوارئ</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/65-saet.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/65-saet.html</guid>
-      <description>طبيبة مناوبة، ومولد يسكت في منتصف الليل</description>
+      <title>حصة رسم</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/28-rasm.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/28-rasm.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:03:43 +0200</pubDate>
+      <description>أول ما يراه التلميذ في حصة الرسم هو الورقة الفارغة، وهذا أسوأ ما في الحصة.</description>
+    </item>
+    <item>
+      <title>تلات صور لنفس الدقيقة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/29-soar.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/29-soar.html</guid>
+      <pubDate>Sun, 13 Dec 2026 19:03:43 +0200</pubDate>
+      <description>في الأعراس، كل شيء يحدث مرتين: مرة في الواقع، ومرة في الصور.</description>
+    </item>
+    <item>
+      <title>قبل ما الحجر ينشف</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/15-hagar.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/15-hagar.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>حجرٌ ومدينةٌ وطبعةٌ لم تُطلب</description>
+    </item>
+    <item>
+      <title>سبع دقائق من المطر</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/16-matar.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/16-matar.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>شارعٌ واحد، وسبعُ عيونٍ تنظر إليه</description>
+    </item>
+    <item>
+      <title>آخر وصلة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/17-wasla.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/17-wasla.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>التمن بعد الاستعمال</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/23-taman.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/23-taman.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>من الدور السابع للأرضي</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/24-dawr.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/24-dawr.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>سجلُّ صيانةٍ لمصعدٍ عاش ستين سنة</description>
+    </item>
+    <item>
+      <title>سبعة أيام من غير أسماء</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/18-ayyam.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/18-ayyam.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>حين يصمت الاسم ويبقى الاعتذار</description>
+    </item>
+    <item>
+      <title>أول عربية</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/19-arabiya.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/19-arabiya.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>ليلة تغيّرت فيها مواعيد القطر</description>
+    </item>
+    <item>
+      <title>خطاب من غير بريد</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/21-khetab.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/21-khetab.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>ورقةٌ تُقرأ بالأصابع قبل الفجر</description>
+    </item>
+    <item>
+      <title>الشتا اللي نزل جوه</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/22-sheta.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/22-sheta.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>الترمومتر لا يقول كل شيء</description>
+    </item>
+    <item>
+      <title>شِفت يوم الخميس</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/20-shaft.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/20-shaft.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>مصنعٌ يعرف كل شيء إلا الاسم</description>
+    </item>
+    <item>
+      <title>خريطة للريحة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/25-riha.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/25-riha.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>رائحة المطر على التراب الساخن ليست رائحة واحدة، بل أربع رائحة تتوالى: تراب جافّ يبتلّ، ثم غبار يثقل،…</description>
+    </item>
+    <item>
+      <title>القَطْعة الأخيرة</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/26-qat3a.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/26-qat3a.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
+      <description>فرقةٌ صامتة، ومترجمةٌ بين لغتين</description>
+    </item>
+    <item>
+      <title>اللي ما سابش أثر</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/14-athr.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/14-athr.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:42:14 +0200</pubDate>
+      <description>حكاية معطف على خشبة مسرح</description>
+    </item>
+    <item>
+      <title>البيت الذي قيس مرتين</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/11-bayt.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/11-bayt.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>سنة بلا صور</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/10-suwar.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/10-suwar.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>مندوب آخر دور</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/09-mandoub.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/09-mandoub.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>طاولة على الرصيف</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/08-tarabeza.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/08-tarabeza.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>برد على الدور</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/07-bard.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/07-bard.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>بعد الميزان</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/06-mizan.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/06-mizan.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>محدش يصفّق</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/05-tasfeeq.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/05-tasfeeq.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>المدينة على المقاس</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/04-miqas.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/04-miqas.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>من غير جمهور</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/03-jumhur.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/03-jumhur.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>آخر طبق قبل الفجر</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/02-tabaq.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/02-tabaq.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>صوت واحد معترض</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/01-sawt.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/01-sawt.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>مقعد للاعتراض</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/12-maqad.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/12-maqad.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
+    </item>
+    <item>
+      <title>الشقة اللي بتمشي</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/13-shaqqa.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/13-shaqqa.html</guid>
+      <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
+      <description>تأليف حمدي خالد</description>
     </item>
   </channel>
 </rss>

@@ -1033,6 +1033,24 @@ def write_author_photo():
 
 # ---------------------------------------------------------------- build
 
+def published_dates():
+    """تواريخ النشر من git: أول كوميت فيه الرواية. مفيش تواريخ مقدّرة."""
+    fp = os.path.join(ROOT, "data", "published_dates.json")
+    if not os.path.exists(fp):
+        return {}
+    with open(fp, encoding="utf-8") as f:
+        return json.load(f).get("published", {})
+
+
+def rfc822(iso):
+    import datetime as _d
+    from email.utils import format_datetime
+    try:
+        return format_datetime(_d.datetime.fromisoformat(iso))
+    except Exception:
+        return ""
+
+
 def load_redirects():
     """روابط قديمة (اسم الملف القديم) → السلاج الحالي."""
     fp = os.path.join(ROOT, "data", "redirects.json")
@@ -1124,15 +1142,21 @@ def build():
     # خلاصة RSS
     import datetime as _dt
     items = []
-    for n in sorted(novels, key=lambda x: str(x.get("added", "")), reverse=True):
+    dates = published_dates()
+    feed_order = sorted(novels, key=lambda x: (1, dates.get(x["slug"], "")) if dates.get(x["slug"]) else (0, ""),
+                        reverse=True)
+    for n in feed_order:
         url = "%s/n/%s.html" % (BASE_URL, n["slug"])
+        stamp = rfc822(dates.get(n["slug"], "")) if dates.get(n["slug"]) else ""
+        pub = "      <pubDate>%s</pubDate>\n" % stamp if stamp else ""
         items.append("    <item>\n"
                      "      <title>%s</title>\n"
                      "      <link>%s</link>\n"
                      "      <guid isPermaLink=\"true\">%s</guid>\n"
+                     "%s"
                      "      <description>%s</description>\n"
                      "    </item>"
-                     % (esc(n["title"]), url, url, esc(n.get("tagline") or n["title"])))
+                     % (esc(n["title"]), url, url, pub, esc(n.get("tagline") or n["title"])))
     feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
             '  <channel>\n'
