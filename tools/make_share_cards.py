@@ -82,7 +82,10 @@ def pick_quote(novel):
 
 def card_html(novel, quote):
     fsize = 62 if len(quote) <= 95 else 56 if len(quote) <= 125 else 50 if len(quote) <= 160 else 44
-    cover = os.path.relpath(os.path.join(ROOT, novel["cover"].replace(".webp", ".png")), TMP)
+    webp = os.path.join(ROOT, novel["cover"])
+    png = os.path.join(ROOT, novel["cover"].replace(".webp", ".png"))
+    src = webp if os.path.exists(webp) else png
+    cover = os.path.relpath(src, TMP)
     tpl = """<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
