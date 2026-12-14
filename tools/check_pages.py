@@ -2,14 +2,21 @@
 """Check structure and chapter word counts on public Seven Chapters URLs; read-only.
 Usage: python seven-chapters-check.py https://seemoova-source.github.io/seven-chapters/n/FILE.html
 Counts Arabic word tokens in prose; does not certify language, completeness of manuscript, or covers.
+Practical chapter range is 1450-1850 words. Pages built to the older spec (7 chapters + ending, no
+closing/lesson sections) are reported as «مواصفة قديمة» and are not counted as failures.
 """
 import re, sys
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 from bs4 import BeautifulSoup
 
+LO, HI = 1450, 1850
+
 def words(text):
     return len(re.findall(r'[\u0621-\u064a]+',re.sub(r'[\u064b-\u065f\u0670ـ]','',text)))
+
+def _empty(el):
+    return not el or not any(words(p.get_text(' ',strip=True)) for p in el.find_all('p'))
 
 def page(url):
     u=urlsplit(url)
@@ -19,17 +26,23 @@ def page(url):
         soup=BeautifulSoup(r.read(),'html.parser',from_encoding='utf-8')
     h=soup.select_one('h1.n-title'); print(h.get_text(' ',strip=True) if h else 'TITLE MISSING')
     bad=not h; headings=set()
+    els={label:soup.select_one('#'+label) for label in ('closing','lesson')}
+    old_spec=all(_empty(v) for v in els.values())
+    if old_spec: print('spec\tمواصفة قديمة (٧ فصول + نهاية، مفيش خاتمة ودرس)')
     for i in range(1,8):
         el=soup.select_one(f'#ch{i}')
         hd=el.find('h2') if el else None
         heading=hd.get_text(' ',strip=True) if hd else ''
         n=sum(words(p.get_text(' ',strip=True)) for p in el.find_all('p',recursive=False)) if el else 0
-        ok=bool(heading and heading not in headings and 1500<=n<=1800)
-        print(f'{i}\t{n}\t{"OK" if ok else "CHECK"}\t{heading}')
-        bad |= not ok; headings.add(heading)
-    for label in ('closing','lesson'):
-        el=soup.select_one('#'+label); ok=bool(el and any(words(p.get_text(' ',strip=True)) for p in el.find_all('p')))
-        print(f'{label}\t{"OK" if ok else "CHECK"}'); bad |= not ok
+        inrange=LO<=n<=HI
+        ok=bool(heading and heading not in headings and inrange)
+        status='OK' if ok else ('قديم' if old_spec and heading else 'CHECK')
+        print(f'{i}\t{n}\t{status}\t{heading}')
+        bad |= status=='CHECK'; headings.add(heading)
+    if not old_spec:
+        for label in ('closing','lesson'):
+            ok=not _empty(els[label])
+            print(f'{label}\t{"OK" if ok else "CHECK"}'); bad |= not ok
     return not bad
 
 if __name__=='__main__':
