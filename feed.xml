@@ -7,6 +7,13 @@
     <description>روايات جديدة، كل واحدة من سبعة إلى ثمانية فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.</description>
     <language>ar</language>
     <item>
+      <title>امرأة في ألف بيت</title>
+      <link>https://seemoova-source.github.io/seven-chapters/n/107-emraa-alf-bayt.html</link>
+      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/107-emraa-alf-bayt.html</guid>
+      <pubDate>Mon, 14 Dec 2026 14:29:52 +0200</pubDate>
+      <description>القاهرة ١٩٩٣: صندوق، وقابلة، وأربعون ورقة</description>
+    </item>
+    <item>
       <title>العلبة التي لا اسم لها</title>
       <link>https://seemoova-source.github.io/seven-chapters/n/105-alelba.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/105-alelba.html</guid>
@@ -733,12 +740,6 @@
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/11-bayt.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
       <description>تأليف حمدي خالد</description>
-    </item>
-    <item>
-      <title>امرأة في ألف بيت</title>
-      <link>https://seemoova-source.github.io/seven-chapters/n/107-emraa-alf-bayt.html</link>
-      <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/107-emraa-alf-bayt.html</guid>
-      <description>القاهرة ١٩٩٣: صندوق، وقابلة، وأربعون ورقة</description>
     </item>
   </channel>
 </rss>
