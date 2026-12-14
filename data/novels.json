@@ -7217,6 +7217,76 @@
    "quote": "في الخامسة والنصف صباحًا، كان الدرب الأحمر نائمًا إلا من قط وورّاق يفتح دكانه.",
    "place": "القاهرة",
    "place_hits": 5
+  },
+  {
+   "slug": "105-alelba",
+   "title": "العلبة التي لا اسم لها",
+   "tagline": "القاهرة ١٩٩٥: معمل، ورقم، وثلاثون في المئة",
+   "genre": "علمية",
+   "cover": "covers/105-alelba-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 106,
+   "source": "sources/105-alelba.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/105-alelba/lesson.txt"
+   },
+   "closing": {
+    "title": "ما بعد التحليل",
+    "file": "data/texts/105-alelba/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "العلبة التي لا اسم لها",
+     "subtitle": "",
+     "file": "data/texts/105-alelba/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "المعمل رقم ٣",
+     "subtitle": "",
+     "file": "data/texts/105-alelba/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "الرقم الذي لا يتكرر",
+     "subtitle": "",
+     "file": "data/texts/105-alelba/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الطفل الذي كان يأخذ الدواء",
+     "subtitle": "",
+     "file": "data/texts/105-alelba/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "من يعرف",
+     "subtitle": "",
+     "file": "data/texts/105-alelba/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الورقة التي لم تُنشر",
+     "subtitle": "",
+     "file": "data/texts/105-alelba/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الجرعة الأخيرة",
+     "subtitle": "",
+     "file": "data/texts/105-alelba/ch07.txt"
+    }
+   ],
+   "back": "covers/105-alelba-back.webp",
+   "quote": "في صباح يوم الأحد، وقف مروان عبد الحكيم في صيدلية أبيه، وهو ينظر إلى علبة كرتونية صغيرة موضوعة على المنضدة، وكانت العلبة زرقاء، وكان عليها اسم دواء، وكانت مطبوعة طباعة رخيصة، وكانت في طرفها خدش أبيض.",
+   "place": "القاهرة",
+   "place_hits": 5
   }
  ]
 }

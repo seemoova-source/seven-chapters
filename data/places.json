@@ -42,6 +42,11 @@
     "hits": 5
    },
    {
+    "slug": "105-alelba",
+    "title": "العلبة التي لا اسم لها",
+    "hits": 5
+   },
+   {
     "slug": "87-kheima",
     "title": "خيمة في الحقل",
     "hits": 5
@@ -732,6 +737,6 @@
    "title": "نغمة ناقصة"
   }
  ],
- "novels_total": 103,
- "novels_placed": 93
+ "novels_total": 104,
+ "novels_placed": 94
 }
