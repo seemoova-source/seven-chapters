@@ -36,7 +36,9 @@ def page(url):
         heading=hd.get_text(' ',strip=True) if hd else ''
         n=sum(words(p.get_text(' ',strip=True)) for p in el.find_all('p',recursive=False)) if el else 0
         chs.append((i,n,heading))
-    old_spec=no_sections
+    nums=sorted(n for _,n,_ in chs)
+    median=nums[len(nums)//2] if nums else 0
+    old_spec=no_sections or (median<LO and (max(nums) if nums else 0)<=HI)
     if old_spec:
         print('spec\tمواصفة قديمة (٧ فصول + نهاية، مفيش خاتمة ودرس) — الفصول مش بتتحاسب')
     headings=set()
@@ -47,7 +49,10 @@ def page(url):
         bad |= status=='CHECK'; headings.add(heading)
     if not no_sections:
         for label in ('closing','lesson'):
-            ok=not _empty(els[label])
+            el=els[label]
+            if el is None:
+                print(f'{label}\tمش موجود في الصفحة'); continue
+            ok=not _empty(el)
             print(f'{label}\t{"OK" if ok else "CHECK"}'); bad |= not ok
     return not bad
 
