@@ -1033,6 +1033,50 @@ def write_author_photo():
 
 # ---------------------------------------------------------------- build
 
+def load_redirects():
+    """روابط قديمة (اسم الملف القديم) → السلاج الحالي."""
+    fp = os.path.join(ROOT, "data", "redirects.json")
+    if not os.path.exists(fp):
+        return []
+    with open(fp, encoding="utf-8") as f:
+        data = json.load(f)
+    return [r for r in data.get("redirects", []) if r.get("from") and r.get("to")]
+
+
+def write_redirects(novels):
+    """صفحة تحويل دائمة لكل رابط قديم: canonical + refresh + تحويل فوري.
+
+    GitHub Pages مابيعملش 301 من السيرفر، فأقرب حاجة إن الصفحة نفسها تحوّل
+    فورًا وتقول لمحركات البحث إن العنوان الصح هو الجديد (noindex + canonical).
+    """
+    slugs = {n["slug"] for n in novels}
+    wrote = 0
+    for r in load_redirects():
+        if r["to"] not in slugs:
+            print("تحويل مرفوض: %s → %s (السلاج الجديد مش موجود)" % (r["from"], r["to"]))
+            continue
+        if r["from"] in slugs:
+            print("تحويل متجاهل: %s بقى سلاج حقيقي" % r["from"])
+            continue
+        target = "%s.html" % r["to"]
+        head = ('<meta name="robots" content="noindex,follow">\n'
+                '<meta http-equiv="refresh" content="0; url=%s">\n'
+                '<script>location.replace("%s" + location.hash);</script>\n' % (target, target))
+        body = ('  <header class="page-head">\n'
+                '    <p class="kicker">تحويل</p>\n'
+                '    <h1 class="page-title">%s</h1>\n'
+                '    <p class="page-sub">الصفحة دي اتغيّر عنوانها. بنوديك على الجديدة.</p>\n'
+                '  </header>\n'
+                '  <p style="text-align:center"><a class="act primary" href="%s">افتح الصفحة</a></p>\n'
+                % (esc(r.get("title") or r["to"]), target))
+        with open(os.path.join(ROOT, "n", r["from"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(page("%s — %s" % (r.get("title") or "", SITE_TITLE),
+                         "الصفحة اتغيّر عنوانها", body, prefix="../",
+                         canonical="n/%s" % target, extra_head=head))
+        wrote += 1
+    return wrote
+
+
 def build():
     data = load()
     site = data["site"]
@@ -1051,6 +1095,8 @@ def build():
         next_n = ordered[i + 1] if i + 1 < len(ordered) else None
         with open(os.path.join(ROOT, "n", n["slug"] + ".html"), "w", encoding="utf-8") as f:
             f.write(page_novel(n, prev_n, next_n, site))
+
+    n_redirects = write_redirects(novels)
 
     pages = {
         "index.html": page_index(data),
@@ -1103,12 +1149,13 @@ def build():
         f.write(feed)
 
     keep = {n["slug"] + ".html" for n in novels}
+    keep |= {r["from"] + ".html" for r in load_redirects()}
     for fn in os.listdir(os.path.join(ROOT, "n")):
         if fn.endswith(".html") and fn not in keep:
             os.remove(os.path.join(ROOT, "n", fn))
 
-    print("بُني الموقع: %d رواية، %d فصل، %d صفحة" % (len(novels),
-          sum(len(n["chapters"]) for n in novels), len(pages) + len(novels) + 1))
+    print("بُني الموقع: %d رواية، %d فصل، %d صفحة، %d تحويل" % (len(novels),
+          sum(len(n["chapters"]) for n in novels), len(pages) + len(novels) + 1, n_redirects))
     return len(novels)
 
 

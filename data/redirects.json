@@ -1,0 +1,7 @@
+{
+  "_comment": "روابط قديمة لازم توصل للصفحة الصح. المفتاح = اسم الملف القديم في n/ بدون .html، والقيمة = السلاج الحالي.",
+  "redirects": [
+    {"from": "rasael-address", "to": "110-rasael-address", "title": "رسائل إلى عنوان خطأ"},
+    {"from": "asmaa-wrists", "to": "112-asmaa-wrists", "title": "الأسماء على المعاصم"}
+  ]
+}
