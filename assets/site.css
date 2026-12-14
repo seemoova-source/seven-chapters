@@ -796,7 +796,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .qacts .act{flex:1 1 auto;justify-content:center;text-align:center;font-size:.82rem}
 
 /* ---------- زر رواية عشوائية ---------- */
-.hero-acts{display:flex;justify-content:center;margin-top:18px}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 #random-btn{letter-spacing:.04em}
 #random-btn span{color:var(--gold-hi);font-size:.8em;display:inline-block;transition:transform .35s}
 #random-btn:hover span{transform:rotate(90deg) scale(1.15)}
@@ -994,3 +994,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 @keyframes rndspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rnd-btn.spin span{animation:none}}
 @media (max-width:560px){.rnd-btn{font-size:.66rem;padding:6px 9px}}
+.resume-top{display:none;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.3;text-align:right;max-width:min(100%,320px);text-decoration:none}
+.resume-top:not([hidden]){display:inline-flex}
+.resume-top .rt-k{font-size:.6rem;letter-spacing:.02em;color:var(--muted)}
+.resume-top .rt-v{font-size:.72rem;color:var(--gold);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume-top:hover .rt-v{color:var(--gold-hi)}
+@media (max-width:560px){.resume-top{max-width:100%}.resume-top .rt-v{font-size:.68rem}}

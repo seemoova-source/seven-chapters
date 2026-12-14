@@ -253,6 +253,81 @@
     }, { passive: true });
   }
 
+  /* ---------------- آخر فصل وقف عنده (محفوظ في المتصفح) ---------------- */
+  if (here) {
+    var chs = [].slice.call(document.querySelectorAll('.chap'));
+    var lastChId = '';
+    var chT = 0;
+    var noteCh = function (force) {
+      if (!chs.length) return;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y < 250 && !force) return;
+      var tb = document.querySelector('.topbar');
+      var line = (tb ? tb.getBoundingClientRect().bottom : 0) + 30;
+      var cur = null, i, r;
+      for (i = 0; i < chs.length; i++) {
+        r = chs[i].getBoundingClientRect();
+        if (r.top <= line) cur = chs[i];
+      }
+      if (!cur) cur = chs[0];
+      if (cur.id === lastChId) return;
+      lastChId = cur.id;
+      var hh = cur.querySelector('h2');
+      var kk = cur.querySelector('.h > span');
+      store.set('sc-last', {
+        slug: here,
+        ch: cur.id,
+        ct: hh ? hh.textContent.trim() : '',
+        ck: kk ? kk.textContent.trim() : '',
+        nt: ((document.querySelector('h1') || {}).textContent || '').trim(),
+        at: Date.now()
+      });
+    };
+    noteCh(!!location.hash);
+    window.addEventListener('scroll', function () {
+      if (chT) return;
+      chT = setTimeout(function () { chT = 0; noteCh(false); }, 500);
+    }, { passive: true });
+    window.addEventListener('hashchange', function () {
+      setTimeout(function () { noteCh(true); }, 150);
+    });
+    window.addEventListener('pagehide', function () { noteCh(false); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') noteCh(false);
+    });
+    setTimeout(function () { noteCh(false); }, 1600);
+  }
+
+  /* ---------------- ضبط الهبوط على فصل من لينك ---------------- */
+  if (here && location.hash && location.hash.length > 1) {
+    var fixHash = function () {
+      var t = null;
+      try { t = document.querySelector(location.hash); } catch (e) { t = null; }
+      if (!t) return;
+      var tb = document.querySelector('.topbar');
+      var off = (tb ? tb.getBoundingClientRect().height : 70) + 12;
+      var y = t.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+      if (y > 1) window.scrollTo(0, Math.round(y));
+    };
+    setTimeout(fixHash, 260);
+    setTimeout(fixHash, 1000);
+  }
+
+  /* ---------------- زر «كمّل القراءة» فوق ---------------- */
+  var rt = document.getElementById('resume-top');
+  if (rt && !here) {
+    var lastRead = store.get('sc-last', null);
+    if (lastRead && lastRead.slug && lastRead.ch) {
+      var rtV = document.getElementById('resume-top-v');
+      var bits = [];
+      if (lastRead.nt) bits.push(lastRead.nt);
+      if (lastRead.ck || lastRead.ct) bits.push(lastRead.ck || lastRead.ct);
+      if (rtV) rtV.textContent = bits.join(' — ');
+      rt.href = 'n/' + lastRead.slug + '.html#' + lastRead.ch;
+      rt.hidden = false;
+    }
+  }
+
   /* ---------------- كمّل القراءة (الرئيسية) ---------------- */
   var rh = document.getElementById('resume-home');
   if (rh && !here) {
@@ -274,7 +349,9 @@
           var d = o.pct ? String(o.pct).replace(/[0-9]/g, function (x) {
             return '٠١٢٣٤٥٦٧٨٩'[+x];
           }) + '٪' : 'متابعة';
-          return '<a class="mini rmini" href="n/' + o.slug + '.html">' +
+          var lr = store.get('sc-last', null);
+          var jump = (lr && lr.slug === o.slug && lr.ch) ? '#' + lr.ch : '';
+          return '<a class="mini rmini" href="n/' + o.slug + '.html' + jump + '">' +
             '<img class="cover" src="covers/thumbs/' + o.slug + '-320.webp" alt="" ' +
             'loading="lazy" decoding="async" width="320" height="480">' +
             '<span>' + (o.t || o.slug) + '</span>' +

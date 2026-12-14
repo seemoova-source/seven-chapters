@@ -321,6 +321,10 @@ def page_index(data):
     </div>
     <div class="hero-acts">
       <button class="act primary" id="random-btn" type="button">رواية عشوائية <span aria-hidden="true">✦</span></button>
+      <a class="act resume-top" id="resume-top" href="#" hidden>
+        <span class="rt-k">كمّل القراءة</span>
+        <span class="rt-v" id="resume-top-v"></span>
+      </a>
     </div>
   </header>
 
