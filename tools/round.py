@@ -19,8 +19,10 @@ for s in slugs:
         continue
     d = mc.json.load(open(os.path.join(ROOT, 'data/novels.json'), encoding='utf-8'))
     n = {x['slug']: x for x in d['novels']}[s]
+    g = n.get('genre') or ''
+    g = g if g.startswith('رواية ') else 'رواية ' + g
     mc.build(s, bg, '/downloads/covers-src/%s-new.png' % s, n['title'],
-             'رواية ' + (n.get('genre') or ''), len(n.get('chapters', [])), n.get('tagline'))
+             g, len(n.get('chapters', [])), n.get('tagline'))
     im = Image.open('/downloads/covers-src/%s-new.png' % s).resize((900, 1350), Image.LANCZOS)
     im.save(os.path.join(ROOT, 'covers/%s-front.webp' % s), quality=88, method=6)
     for w in (320, 480):
