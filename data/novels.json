@@ -1307,7 +1307,8 @@
       "closing": {
         "title": "بابٌ مفتوح على الشارع",
         "file": "data/texts/18-ayyam/ch08.txt"
-      }
+      },
+      "back": "covers/18-ayyam-back.webp"
     },
     {
       "slug": "19-arabiya",
@@ -1376,7 +1377,8 @@
       "closing": {
         "title": "صباح المنشية",
         "file": "data/texts/19-arabiya/ch08.txt"
-      }
+      },
+      "back": "covers/19-arabiya-back.webp"
     },
     {
       "slug": "21-khetab",
@@ -1513,7 +1515,8 @@
       "closing": {
         "title": "درجة واحدة في اليد اليمنى",
         "file": "data/texts/22-sheta/ch08.txt"
-      }
+      },
+      "back": "covers/22-sheta-back.webp"
     },
     {
       "slug": "20-shaft",
@@ -1650,7 +1653,8 @@
       "closing": {
         "title": "ما يبقى في المعصم",
         "file": "data/texts/25-riha/ch08.txt"
-      }
+      },
+      "back": "covers/25-riha-back.webp"
     },
     {
       "slug": "26-qat3a",
