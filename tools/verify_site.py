@@ -49,8 +49,10 @@ def check(docx_path, novel):
                 continue
             in_toc = False
         body.append(p)
+    # سطر النوع («رواية فولكلورية»…) بيانات وصفية مش نص رواية، وبيتغيّر مع دمج الأنواع
+    GENRE_LINE = re.compile(r"^رواية\s+[^\s.،]{2,20}(\s+[^\s.،]{2,20}){0,2}$")
     ps = [p for p in body if p and not TOC_RE.match(p) and not ORNAMENT_RE.match(p)
-          and p not in LABELS and not p.startswith("تأليف")]
+          and p not in LABELS and not p.startswith("تأليف") and not GENRE_LINE.match(p)]
     missing = [p for p in ps if p not in page]
     return len(ps), missing
 

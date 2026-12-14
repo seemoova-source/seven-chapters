@@ -6898,7 +6898,9 @@
     }
    ],
    "back": "covers/110-rasael-address-back.webp",
-   "quote": "أعمل في قسم المرتجعات بمكتب بريد حلوان منذ سبع سنوات، وأعرف الورق أكثر مما أعرف الناس."
+   "quote": "أعمل في قسم المرتجعات بمكتب بريد حلوان منذ سبع سنوات، وأعرف الورق أكثر مما أعرف الناس.",
+   "place": "القاهرة",
+   "place_hits": 12
   },
   {
    "slug": "112-asmaa-wrists",
@@ -6966,7 +6968,79 @@
     }
    ],
    "back": "covers/112-asmaa-wrists-back.webp",
-   "quote": "في صباح السادس من أكتوبر سنة ثلاثة وسبعين، استيقظ سيد عبد الجواد قبل المنبه بثلث ساعة، وهذه عادة قديمة في الرجال الذين يعملون بالوردية الأولى."
+   "quote": "في صباح السادس من أكتوبر سنة ثلاثة وسبعين، استيقظ سيد عبد الجواد قبل المنبه بثلث ساعة، وهذه عادة قديمة في الرجال الذين يعملون بالوردية الأولى.",
+   "place": "الجيزة",
+   "place_hits": 11
+  },
+  {
+   "slug": "114-rawi-kadab",
+   "title": "الراوي الذي كذب مرة",
+   "tagline": "القاهرة ١٩٦٥: مقهى، وحكاية، واسم في فم الناس",
+   "genre": "فولكلورية",
+   "cover": "covers/114-rawi-kadab-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 104,
+   "source": "sources/114-rawi-kadab.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/114-rawi-kadab/lesson.txt"
+   },
+   "closing": {
+    "title": "حكاية لم تُحكَ",
+    "file": "data/texts/114-rawi-kadab/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "المقهى الذي يسمع",
+     "subtitle": "",
+     "file": "data/texts/114-rawi-kadab/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "حكاية الرجل الذي باع ظله",
+     "subtitle": "",
+     "file": "data/texts/114-rawi-kadab/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "ما قاله الراوي في الليل",
+     "subtitle": "",
+     "file": "data/texts/114-rawi-kadab/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الحكاية التي تحققت",
+     "subtitle": "",
+     "file": "data/texts/114-rawi-kadab/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الرجل الذي مات بالكلام",
+     "subtitle": "",
+     "file": "data/texts/114-rawi-kadab/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الرجل الذي جاء من الإذاعة",
+     "subtitle": "",
+     "file": "data/texts/114-rawi-kadab/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "الراوي الأخير",
+     "subtitle": "",
+     "file": "data/texts/114-rawi-kadab/ch07.txt"
+    }
+   ],
+   "back": "covers/114-rawi-kadab-back.webp",
+   "quote": "كان مقهى الحاج فتحي في آخر شارع ضيق في حي السيدة زينب، وكان في بابه عتبة عالية يرفع الزبون قدمه عندها، وكان في داخله ثماني طاولات، وفي الحائط مرآة كبيرة فيها شقّ من أعلاها إلى وسطها، وكانت المرآة تعكس",
+   "place": "القاهرة",
+   "place_hits": 9
   }
  ]
 }

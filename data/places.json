@@ -12,6 +12,11 @@
     "hits": 17
    },
    {
+    "slug": "110-rasael-address",
+    "title": "رسائل إلى عنوان خطأ",
+    "hits": 12
+   },
+   {
     "slug": "74-qafaz",
     "title": "قفاز ليدين",
     "hits": 12
@@ -20,6 +25,11 @@
     "slug": "51-mafsalat",
     "title": "مصلحة المفقودات",
     "hits": 11
+   },
+   {
+    "slug": "114-rawi-kadab",
+    "title": "الراوي الذي كذب مرة",
+    "hits": 9
    },
    {
     "slug": "19-arabiya",
@@ -136,6 +146,12 @@
     "by": "أجواء"
    },
    {
+    "slug": "104-smoke",
+    "title": "الدخان يعرف الطريق",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
     "slug": "13-shaqqa",
     "title": "الشقة اللي بتمشي",
     "hits": 0,
@@ -234,6 +250,12 @@
    {
     "slug": "67-qaaet",
     "title": "قاعة الانتظار",
+    "hits": 0,
+    "by": "أجواء"
+   },
+   {
+    "slug": "108-qayd",
+    "title": "قيد الغياب",
     "hits": 0,
     "by": "أجواء"
    },
@@ -343,6 +365,11 @@
     "hits": 3
    },
    {
+    "slug": "114-rawi-kadab",
+    "title": "الراوي الذي كذب مرة",
+    "hits": 2
+   },
+   {
     "slug": "94-elsawel",
     "title": "الوصل",
     "hits": 1
@@ -401,6 +428,11 @@
    }
   ],
   "الجيزة": [
+   {
+    "slug": "112-asmaa-wrists",
+    "title": "الأسماء على المعاصم",
+    "hits": 11
+   },
    {
     "slug": "20-shaft",
     "title": "شِفت يوم الخميس",
@@ -607,6 +639,11 @@
   ],
   "البحيرة": [
    {
+    "slug": "112-asmaa-wrists",
+    "title": "الأسماء على المعاصم",
+    "hits": 3
+   },
+   {
     "slug": "94-elsawel",
     "title": "الوصل",
     "hits": 1
@@ -713,8 +750,12 @@
   {
    "slug": "96-kota",
    "title": "الكوتة"
+  },
+  {
+   "slug": "106-naghma",
+   "title": "نغمة ناقصة"
   }
  ],
- "novels_total": 96,
- "novels_placed": 87
+ "novels_total": 102,
+ "novels_placed": 92
 }
