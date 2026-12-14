@@ -6695,6 +6695,74 @@
    ],
    "back": "covers/104-smoke-back.webp",
    "quote": "وكان البيت من ثلاث طبقات، والطبقة الثالثة من خشب، وكان الدخان يخرج من نافذة واحدة في الطبقة الثانية، وكان أسود، وكان سميكًا، وكان يخرج ببطء، كما يخرج شيء يختنق."
+  },
+  {
+   "slug": "106-naghma",
+   "title": "نغمة ناقصة",
+   "tagline": "غرفة على السطح، وصوت يفتح، وصوت ينكسر",
+   "genre": "دراما موسيقية",
+   "cover": "covers/106-naghma-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 98,
+   "source": "sources/106-naghma.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/106-naghma/lesson.txt"
+   },
+   "closing": {
+    "title": "اللوحتان على الحائط",
+    "file": "data/texts/106-naghma/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "درس على السطح",
+     "subtitle": "",
+     "file": "data/texts/106-naghma/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "صوت لا يخرج",
+     "subtitle": "",
+     "file": "data/texts/106-naghma/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "أم هدى",
+     "subtitle": "",
+     "file": "data/texts/106-naghma/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الطبقة العالية",
+     "subtitle": "",
+     "file": "data/texts/106-naghma/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "ما قاله الجيران",
+     "subtitle": "",
+     "file": "data/texts/106-naghma/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الزفاف",
+     "subtitle": "",
+     "file": "data/texts/106-naghma/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما بعد الغناء",
+     "subtitle": "",
+     "file": "data/texts/106-naghma/ch07.txt"
+    }
+   ],
+   "back": "covers/106-naghma-back.webp",
+   "quote": "في الطابق الأخير من عمارة في حيّ قديم، كان في السطح غرفة صغيرة بُنيت قبل ثلاثين سنة لتكون مخزنًا، ثم صارت غرفة دروس."
   }
  ]
 }
