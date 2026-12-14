@@ -710,6 +710,89 @@
   if (q) {
     q.addEventListener('input', function () { state.text = norm(q.value); applyFilter(); });
   }
+
+  /* ---------------- اقتراحات البحث الفوري ---------------- */
+  var suggBox = document.getElementById('sugg');
+  if (q && suggBox && cardsAll.length) {
+    var sq = function (s) {
+      return norm(s).replace(/(^|\s)ال(?=\S)/g, '$1');
+    };
+    var index = cardsAll.map(function (c) {
+      var slug = c.getAttribute('data-slug') || '';
+      var gEl = c.querySelector('.genre');
+      return {
+        slug: slug,
+        title: (c.getAttribute('data-title') || '').trim(),
+        genre: gEl ? gEl.textContent.trim() : '',
+        nTitle: sq(c.getAttribute('data-title') || ''),
+        nGenre: sq(gEl ? gEl.textContent : '')
+      };
+    });
+    var active = -1;
+
+    function closeSugg() {
+      suggBox.hidden = true;
+      suggBox.innerHTML = '';
+      active = -1;
+      q.setAttribute('aria-expanded', 'false');
+    }
+
+    function paintActive() {
+      var links = [].slice.call(suggBox.querySelectorAll('a'));
+      links.forEach(function (a, i) { a.classList.toggle('on', i === active); });
+    }
+
+    function openSugg() {
+      var term = sq(q.value);
+      if (term.length < 2) { closeSugg(); return; }
+      var words = term.split(' ').filter(Boolean);
+      var hits = [];
+      index.forEach(function (o) {
+        var hay = o.nTitle + ' ' + o.nGenre;
+        var all = words.every(function (w) { return hay.indexOf(w) > -1; });
+        if (!all) return;
+        var score = o.nTitle.indexOf(term) === 0 ? 0 : (o.nTitle.indexOf(term) > -1 ? 1 : 2);
+        hits.push({ o: o, score: score });
+      });
+      hits.sort(function (a, b) { return a.score - b.score || a.o.nTitle.length - b.o.nTitle.length; });
+      hits = hits.slice(0, 6);
+      if (!hits.length) { closeSugg(); return; }
+      suggBox.innerHTML = hits.map(function (h) {
+        return '<li role="option"><a href="n/' + h.o.slug + '.html">' +
+          '<img src="covers/thumbs/' + h.o.slug + '-320.webp" alt="" loading="lazy" decoding="async" width="320" height="480">' +
+          '<span class="s-t">' + h.o.title + '</span>' +
+          '<span class="s-g">' + h.o.genre + '</span></a></li>';
+      }).join('');
+      suggBox.hidden = false;
+      active = -1;
+      q.setAttribute('aria-expanded', 'true');
+    }
+
+    q.addEventListener('input', openSugg);
+    q.addEventListener('focus', function () { if (q.value.trim().length >= 2) openSugg(); });
+    q.addEventListener('keydown', function (e) {
+      var links = [].slice.call(suggBox.querySelectorAll('a'));
+      if (e.key === 'Escape') { closeSugg(); q.blur(); return; }
+      if (suggBox.hidden || !links.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = e.key === 'ArrowDown' ? (active + 1) % links.length : (active <= 0 ? links.length - 1 : active - 1);
+        paintActive();
+      } else if (e.key === 'Enter' && active > -1) {
+        e.preventDefault();
+        location.href = links[active].getAttribute('href');
+      }
+    });
+    suggBox.addEventListener('click', function () { closeSugg(); });
+    document.addEventListener('click', function (e) {
+      if (suggBox.hidden) return;
+      if (e.target === q || suggBox.contains(e.target)) return;
+      closeSugg();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !suggBox.hidden) closeSugg();
+    });
+  }
   /* ?genre= من صفحة الأنواع */
   var gp = new URLSearchParams(location.search).get('genre');
   if (gp && genresBox) {

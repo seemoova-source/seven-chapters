@@ -319,7 +319,8 @@ def page_index(data):
     <p class="tag">%(intro)s</p>
     <div class="count" id="count">%(count)s</div>
     <div class="search">
-      <input id="q" type="search" placeholder="ابحث باسم الرواية أو بالنوع…" aria-label="ابحث باسم الرواية أو بالنوع">
+      <input id="q" type="search" placeholder="ابحث باسم الرواية أو بالنوع…" aria-label="ابحث باسم الرواية أو بالنوع" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+      <ul class="sugg" id="sugg" role="listbox" aria-label="اقتراحات البحث" hidden></ul>
     </div>
     <div class="hero-acts">
       <button class="act primary" id="random-btn" type="button">رواية عشوائية <span aria-hidden="true">✦</span></button>

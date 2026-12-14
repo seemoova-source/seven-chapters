@@ -119,7 +119,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .count::before,.count::after{content:"✦";font-size:.55rem;color:var(--gold-deep)}
 
 /* ---------- بحث ---------- */
-.search{max-width:340px;margin:clamp(18px,3vw,24px) auto 0}
+.search{max-width:340px;margin:clamp(18px,3vw,24px) auto 0;position:relative;z-index:60}
 .search input{
   width:100%;padding:12px 20px;border-radius:999px;
   border:1px solid var(--line-2);
@@ -129,6 +129,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   transition:border-color .3s,box-shadow .3s,background .3s;
 }
 .search input::placeholder{color:#8c7a5d}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .search input:focus{outline:none;border-color:var(--gold);background:rgba(26,21,16,.85);
   box-shadow:0 0 0 4px rgba(201,164,76,.1)}
 
@@ -1050,4 +1051,29 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
   .stats-big{grid-template-columns:1fr}
   .stats-genres a{grid-template-columns:1fr 60px 30px;font-size:.74rem}
   .stat{padding:14px 10px}
+}
+
+/* ---------- اقتراحات البحث الفوري ---------- */
+.sugg{position:absolute;top:calc(100% + 8px);inset-inline:0;margin:0;padding:6px;list-style:none;
+  border:1px solid var(--line-2);border-radius:16px;background:rgba(16,13,10,.97);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 26px 60px -30px #000,0 0 0 1px rgba(201,164,76,.08);
+  max-height:min(58vh,330px);overflow:auto;overscroll-behavior:contain;z-index:70}
+.sugg[hidden]{display:none}
+.sugg li{margin:0}
+.sugg a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:0 10px;
+  align-items:center;padding:7px 8px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.sugg a:hover,.sugg a.on{background:rgba(201,164,76,.1)}
+.sugg img{grid-row:1 / span 2;width:34px;height:51px;object-fit:cover;border-radius:4px;
+  border:1px solid rgba(201,164,76,.18)}
+.sugg .s-t{font-family:var(--ui);font-size:.82rem;line-height:1.5;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.sugg .s-g{font-size:.66rem;color:var(--gold);opacity:.85}
+[data-theme="light"] .sugg{background:rgba(252,247,237,.98);border-color:var(--line-2)}
+[data-theme="light"] .sugg a{color:var(--ink)}
+[data-theme="light"] .sugg a:hover,[data-theme="light"] .sugg a.on{background:rgba(201,164,76,.16)}
+@media (max-width:560px){
+  .sugg{max-height:min(52vh,300px)}
+  .sugg img{width:30px;height:45px}
+  .sugg .s-t{font-size:.78rem}
 }
