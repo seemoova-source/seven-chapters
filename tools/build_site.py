@@ -178,7 +178,8 @@ def display_order(novels):
 
 NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
        ("quotes.html", "اقتباسات", "quotes"), ("map.html", "الخريطة", "map"),
-       ("index.html#most-read", "الأكثر قراءة", ""), ("about.html", "عن الكاتب", "about"),
+       ("index.html#most-read", "الأكثر قراءة", ""), ("stats.html", "الأرقام", "stats"),
+       ("about.html", "عن الكاتب", "about"),
        ("suggest.html", "اقترح فكرة", "suggest")]
 
 
@@ -247,12 +248,13 @@ def foot(prefix=""):
             '<nav class="foot-nav">'
             '<a href="%sindex.html">الروايات</a>'
             '<a href="%sgenres.html">الأنواع</a>'
+            '<a href="%sstats.html">الأرقام</a>'
             '<a href="%sabout.html">عن الكاتب</a>'
             '<a href="%ssuggest.html">اقترح فكرة رواية</a>'
             '</nav>'
             '<p>%s — تأليف حمدي خالد</p>'
             '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
-            '</footer>' % (prefix, prefix, prefix, prefix, SITE_TITLE))
+            '</footer>' % (prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
 
 
 # ---------------------------------------------------------------- home
@@ -899,6 +901,161 @@ def page_about(data):
                 body, active="about", canonical="about.html")
 
 
+# ---------------------------------------------------------------- الأرقام
+
+def _num(n):
+    """رقم عربي بفواصل آلاف: ١٬٠٩٧٬٤٨٧"""
+    return "{:,}".format(int(n)).translate(str.maketrans("0123456789,", "٠١٢٣٤٥٦٧٨٩٬"))
+
+
+def _iso_day(iso):
+    import datetime as _d
+    try:
+        return _d.datetime.fromisoformat(iso)
+    except Exception:
+        return None
+
+
+def page_stats(data):
+    novels = display_order(data["novels"])
+    per_novel = []
+    for n in novels:
+        w = 0
+        for c in n["chapters"]:
+            w += len(" ".join(read_chapter(c["file"])).split())
+        if n.get("closing"):
+            w += len(" ".join(read_chapter(n["closing"]["file"])).split())
+        if n.get("lesson"):
+            w += len(" ".join(read_chapter(n["lesson"]["file"])).split())
+        per_novel.append((w, n))
+
+    total_ch = sum(len(n["chapters"]) for n in novels)
+    total_words = sum(w for w, _ in per_novel)
+    quotes = [n for n in novels if (n.get("quote") or "").strip()]
+    lessons = [n for n in novels if n.get("lesson")]
+
+    genres = {}
+    for n in novels:
+        g = (n.get("genre") or "").strip()
+        if g:
+            genres[g] = genres.get(g, 0) + 1
+    genres_sorted = sorted(genres.items(), key=lambda kv: (-kv[1], kv[0]))
+    gmax = max([c for _, c in genres_sorted] or [1])
+
+    places = load_json(os.path.join(ROOT, "data", "places.json"))
+    by_gov = places.get("by_gov", {})
+    placed = places.get("novels_placed", 0)
+    gov_rows = sorted(((g, len(v)) for g, v in by_gov.items()), key=lambda kv: (-kv[1], kv[0]))
+
+    dates = published_dates()
+    stamped = []
+    for n in novels:
+        dt = _iso_day(dates.get(n["slug"], ""))
+        if dt:
+            stamped.append((dt, n))
+    stamped.sort(key=lambda x: x[0])
+
+    def dlabel(dt):
+        return "%s %s %s" % (ar_digits(dt.day), AR_MONTHS[dt.month - 1], ar_digits(dt.year))
+
+    first_row = last_row = ""
+    if stamped:
+        d0, n0 = stamped[0]
+        d1, n1 = stamped[-1]
+        first_row = ('<li><span>أول رواية نزلت</span><a href="n/%s.html">%s</a><i>%s</i></li>'
+                     % (n0["slug"], esc(n0["title"]), dlabel(d0)))
+        last_row = ('<li><span>آخر رواية نزلت</span><a href="n/%s.html">%s</a><i>%s</i></li>'
+                    % (n1["slug"], esc(n1["title"]), dlabel(d1)))
+
+    longest = max(per_novel, key=lambda x: (x[0], x[1]["title"])) if per_novel else (0, None)
+    shortest = min(per_novel, key=lambda x: (x[0], x[1]["title"])) if per_novel else (0, None)
+
+    def big_card(pair, label):
+        w, n = pair
+        if not n:
+            return ""
+        return ('<a class="stat-big" href="n/%s.html">'
+                '<span class="sb-k">%s</span>'
+                '<img class="cover" src="covers/thumbs/%s-320.webp" alt="" loading="lazy" '
+                'decoding="async" width="320" height="480">'
+                '<b>%s</b><i>%s كلمة · %s</i></a>'
+                % (n["slug"], label, n["slug"], esc(n["title"]), _num(w),
+                   chapter_count(len(n["chapters"]))))
+
+    tiles = [
+        ("الروايات", _num(len(novels))),
+        ("الفصول", _num(total_ch)),
+        ("الكلمات", _num(total_words)),
+        ("الاقتباسات", _num(len(quotes))),
+        ("الدروس المستفادة", _num(len(lessons))),
+        ("الأنواع", _num(len(genres))),
+        ("المحافظات على الخريطة", _num(len(gov_rows))),
+    ]
+    tile_html = "".join('<div class="stat"><b>%s</b><span>%s</span></div>' % (v, k) for k, v in tiles)
+
+    genre_html = "".join(
+        '<li><a href="index.html?genre=%s"><span class="sg-n">%s</span>'
+        '<i class="sg-bar"><b style="width:%.1f%%"></b></i>'
+        '<em>%s</em></a></li>'
+        % (esc(g), esc(genre_name(g)), (c / float(gmax)) * 100.0, _num(c))
+        for g, c in genres_sorted)
+
+    gov_html = "".join(
+        '<li><a href="map.html#gov-%s"><span>%s</span><em>%s</em></a></li>' % (esc(g), esc(g), _num(c))
+        for g, c in gov_rows)
+
+    body = """  <header class="page-head">
+    <p class="kicker">السلسلة كاملة</p>
+    <h1 class="page-title">السلسلة بالأرقام</h1>
+    <p class="page-sub">كل رقم هنا بيتحسب من الروايات نفسها مع كل تحديث للموقع، مفيش رقم مكتوب بالإيد.</p>
+  </header>
+
+  <section class="stats-grid">
+    %s
+  </section>
+
+  <section class="stats-sec">
+    <h2 class="stats-h">أول وآخر رواية</h2>
+    <ul class="stats-dates">
+      %s
+      %s
+    </ul>
+  </section>
+
+  <section class="stats-sec">
+    <h2 class="stats-h">أطول رواية وأقصرها</h2>
+    <div class="stats-big">
+      %s
+      %s
+    </div>
+  </section>
+
+  <section class="stats-sec">
+    <h2 class="stats-h">توزيع الأنواع</h2>
+    <ul class="stats-genres">
+      %s
+    </ul>
+  </section>
+
+  <section class="stats-sec">
+    <h2 class="stats-h">الخريطة</h2>
+    <p class="stats-note">%s رواية ليها مكان على الخريطة، في %s محافظة. الرواية الواحدة ممكن تظهر في أكتر من محافظة لو النص بيسمّي أكتر من مكان.</p>
+    <ul class="stats-govs">
+      %s
+    </ul>
+  </section>
+
+  %s
+""" % (tile_html, first_row, last_row, big_card(longest, "أطول رواية"),
+       big_card(shortest, "أقصر رواية"), genre_html, _num(placed), _num(len(gov_rows)),
+       gov_html, foot(""))
+
+    return page("السلسلة بالأرقام — %s" % SITE_TITLE,
+                "أرقام سلسلة رواية الـ٧ فصول: %s رواية، %s فصل، %s كلمة، وتوزيع الأنواع والمحافظات."
+                % (_num(len(novels)), _num(total_ch), _num(total_words)),
+                body, active="stats", canonical="stats.html")
+
+
 def page_suggest(data):
     body = """  <header class="page-head">
     <p class="kicker">شارك</p>
@@ -970,7 +1127,8 @@ def write_qr(novels):
 
 def write_meta(data):
     novels = data["novels"]
-    urls = ["index.html", "genres.html", "quotes.html", "map.html", "about.html", "suggest.html"] + \
+    urls = ["index.html", "genres.html", "quotes.html", "map.html", "stats.html",
+            "about.html", "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -998,7 +1156,7 @@ def write_meta(data):
         json.dump(manifest, f, ensure_ascii=False, indent=1)
 
     sw = """const CACHE = 'seven-chapters-v1';
-const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
+const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html', './stats.html',
   './assets/site.css', './assets/site.js', './assets/fonts.css', './assets/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -1157,6 +1315,7 @@ def build():
     pages = {
         "index.html": page_index(data),
         "genres.html": page_genres(data),
+        "stats.html": page_stats(data),
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),
         "quotes.html": page_quotes(data),

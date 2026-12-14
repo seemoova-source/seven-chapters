@@ -1,5 +1,5 @@
 const CACHE = 'seven-chapters-v1';
-const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
+const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html', './stats.html',
   './assets/site.css', './assets/site.js', './assets/fonts.css', './assets/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
