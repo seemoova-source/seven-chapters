@@ -57,6 +57,11 @@
     "hits": 4
    },
    {
+    "slug": "107-emraa-alf-bayt",
+    "title": "امرأة في ألف بيت",
+    "hits": 4
+   },
+   {
     "slug": "53-habl",
     "title": "حبل غسيل على السطح",
     "hits": 4
@@ -737,6 +742,6 @@
    "title": "نغمة ناقصة"
   }
  ],
- "novels_total": 104,
- "novels_placed": 94
+ "novels_total": 105,
+ "novels_placed": 95
 }

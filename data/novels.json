@@ -7287,6 +7287,76 @@
    "quote": "في صباح يوم الأحد، وقف مروان عبد الحكيم في صيدلية أبيه، وهو ينظر إلى علبة كرتونية صغيرة موضوعة على المنضدة، وكانت العلبة زرقاء، وكان عليها اسم دواء، وكانت مطبوعة طباعة رخيصة، وكانت في طرفها خدش أبيض.",
    "place": "القاهرة",
    "place_hits": 5
+  },
+  {
+   "slug": "107-emraa-alf-bayt",
+   "title": "امرأة في ألف بيت",
+   "tagline": "القاهرة ١٩٩٣: صندوق، وقابلة، وأربعون ورقة",
+   "genre": "سيرة",
+   "cover": "covers/107-emraa-alf-bayt-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 107,
+   "source": "sources/107-emraa-alf-bayt.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/107-emraa-alf-bayt/lesson.txt"
+   },
+   "closing": {
+    "title": "السيرة التي لم تُكتب",
+    "file": "data/texts/107-emraa-alf-bayt/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الأوراق الأربعون",
+     "subtitle": "",
+     "file": "data/texts/107-emraa-alf-bayt/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "بيت الجدة",
+     "subtitle": "",
+     "file": "data/texts/107-emraa-alf-bayt/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "اليدان",
+     "subtitle": "",
+     "file": "data/texts/107-emraa-alf-bayt/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "الأسماء في الدفتر",
+     "subtitle": "",
+     "file": "data/texts/107-emraa-alf-bayt/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "الولد الذي لم يُسجَّل",
+     "subtitle": "",
+     "file": "data/texts/107-emraa-alf-bayt/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "ما قالته الجارات",
+     "subtitle": "",
+     "file": "data/texts/107-emraa-alf-bayt/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "آخر بيت",
+     "subtitle": "",
+     "file": "data/texts/107-emraa-alf-bayt/ch07.txt"
+    }
+   ],
+   "back": "covers/107-emraa-alf-bayt-back.webp",
+   "quote": "في صيف سنة ألف وتسعمئة وستة وثمانين، ماتت في القاهرة امرأة اسمها زينب عبد الستار، وكانت في السادسة والسبعين، وكانت قد عملت قابلة خمسين سنة، ولم يكن لها ولد ولا زوج، ولم يكن في بيتها إلا سرير، وخزانة، ",
+   "place": "القاهرة",
+   "place_hits": 4
   }
  ]
 }
