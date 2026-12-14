@@ -7,7 +7,7 @@
 
 بيتحقق إن كل فقرة في الملف اتكتبت بالحرف، ومبيكتبش أي حاجة مش موجودة في الملف.
 """
-import argparse, datetime, json, os, shutil, sys
+import argparse, datetime, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import add_novel as A
@@ -35,7 +35,7 @@ def build(path):
                    if not A.ORNAMENT_RE.match(t) and t not in ("رواية", "رواية قصيرة"))
     title = ne[title_k][1]
 
-    toc_k = next((k for k, (i, t) in enumerate(ne) if t in ("الفهرس", "فهرس المحتويات")), None)
+    toc_k = next((k for k, (i, t) in enumerate(ne) if t in ("الفهرس", "فهرس المحتويات", "المحتويات")), None)
     if toc_k is None:
         raise SystemExit("مفيش «الفهرس» في الملف")
     toc, j = [], toc_k + 1
@@ -44,7 +44,11 @@ def build(path):
         if A.ORNAMENT_RE.match(t):
             j += 1
             continue
-        if len(t) > 60 or t[-1] in ".؟!:»…" or t in toc:
+        if len(t) > 60 or t[-1] in ".؟!:»…":
+            break
+        # سطر الفهرس ممكن يبدأ برقم الفصل بالأرقام العربية أو اللاتينية
+        t = re.sub(r"^[\s\u0660-\u0669\u06f0-\u06f9\d]+[\s.\-–]*", "", t).strip()
+        if not t or t in toc:
             break
         toc.append(t)
         j += 1

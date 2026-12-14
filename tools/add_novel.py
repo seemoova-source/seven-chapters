@@ -24,7 +24,7 @@ AUTHOR = "حمدي خالد"
 CHAPTER_RE = re.compile(r"^\s*الفصل\s+\S+\s*$")
 TOC_RE = re.compile(r"^\s*\d+\.\s+")
 ORNAMENT_RE = re.compile(r"^[\s✦✧✶✷✸★☆❖❖◆◇◈*•]+$")
-LESSON_RE = re.compile(r"^\s*(الدرس المستفاد|الدرس|الخاتمة)\s*$")
+LESSON_RE = re.compile(r"^\s*(الدرس المستفاد|الدرس|درس مستفاد|الخاتمة)\s*$")
 GENRE_RE = re.compile(r"^\s*رواية\s+\S{2,20}\s*$")
 
 TRANSLIT = {

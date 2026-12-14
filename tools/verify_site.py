@@ -29,8 +29,27 @@ def check(docx_path, novel):
     # فقرة فيها فاصل سطر جوه الوورد بتتطبع في الصفحة سطر سطر، فبنقارن كل سطر لوحده
     ps = [ln.strip() for p in paragraphs(docx_path) for ln in p.split("\n")]
     LABELS = {"رواية", "رواية قصيرة", "تأليف", "حمدي خالد", "تمت", "تمّت",
-              "إهداء", "الإهداء", "الفهرس", "فهرس المحتويات"}
-    ps = [p for p in ps if p and not TOC_RE.match(p) and not ORNAMENT_RE.match(p)
+              "إهداء", "الإهداء", "الفهرس", "فهرس المحتويات", "المحتويات"}
+    TOC_HEADINGS = {"الفهرس", "فهرس المحتويات", "المحتويات"}
+    section_titles = {c.get("title", "") for c in novel.get("chapters", [])}
+    section_titles |= {(novel.get("closing") or {}).get("title", ""),
+                       (novel.get("lesson") or {}).get("title", ""),
+                       "الخاتمة", "خاتمة", "الدرس المستفاد", "درس مستفاد"}
+    # سطور فهرس المحتويات مش نص رواية: الصفحة بتعمل فهرسها بنفسها
+    body, in_toc = [], False
+    for p in ps:
+        if p in TOC_HEADINGS:
+            in_toc = True
+            continue
+        if in_toc:
+            if not p:
+                continue
+            q = re.sub(r"^[\s\u0660-\u0669\u06f0-\u06f9\d.\-–]+", "", p).strip()
+            if re.match(r"^[\d\u0660-\u0669\s.\-–]+$", p) or q in section_titles or p in section_titles:
+                continue
+            in_toc = False
+        body.append(p)
+    ps = [p for p in body if p and not TOC_RE.match(p) and not ORNAMENT_RE.match(p)
           and p not in LABELS and not p.startswith("تأليف")]
     missing = [p for p in ps if p not in page]
     return len(ps), missing

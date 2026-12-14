@@ -92,6 +92,11 @@
     "hits": 1
    },
    {
+    "slug": "95-hissa-binaia",
+    "title": "حصّة البناية",
+    "hits": 1
+   },
+   {
     "slug": "21-khetab",
     "title": "خطاب من غير بريد",
     "hits": 1
@@ -407,6 +412,11 @@
     "hits": 2
    },
    {
+    "slug": "96-santimetrat",
+    "title": "ثلاثة سنتيمترات من السماء",
+    "hits": 2
+   },
+   {
     "slug": "53-habl",
     "title": "حبل غسيل على السطح",
     "hits": 2
@@ -615,6 +625,11 @@
     "hits": 2
    },
    {
+    "slug": "96-santimetrat",
+    "title": "ثلاثة سنتيمترات من السماء",
+    "hits": 1
+   },
+   {
     "slug": "83-dalil",
     "title": "دليل الطريق",
     "hits": 0,
@@ -700,6 +715,6 @@
    "title": "الكوتة"
   }
  ],
- "novels_total": 94,
- "novels_placed": 85
+ "novels_total": 96,
+ "novels_placed": 87
 }
