@@ -42,6 +42,11 @@
     "hits": 7
    },
    {
+    "slug": "116-arbain",
+    "title": "أربعون سنة على نار هادئة",
+    "hits": 5
+   },
+   {
     "slug": "87-kheima",
     "title": "خيمة في الحقل",
     "hits": 5
@@ -481,6 +486,11 @@
     "hits": 15
    },
    {
+    "slug": "116-arbain",
+    "title": "أربعون سنة على نار هادئة",
+    "hits": 7
+   },
+   {
     "slug": "68-maq3ad",
     "title": "مقعد في آخر العربة",
     "hits": 6
@@ -558,6 +568,11 @@
     "slug": "80-watar",
     "title": "الوتر الرابع",
     "hits": 5
+   },
+   {
+    "slug": "116-arbain",
+    "title": "أربعون سنة على نار هادئة",
+    "hits": 2
    },
    {
     "slug": "20-shaft",
@@ -756,6 +771,6 @@
    "title": "نغمة ناقصة"
   }
  ],
- "novels_total": 102,
- "novels_placed": 92
+ "novels_total": 103,
+ "novels_placed": 93
 }

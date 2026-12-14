@@ -7041,6 +7041,76 @@
    "quote": "كان مقهى الحاج فتحي في آخر شارع ضيق في حي السيدة زينب، وكان في بابه عتبة عالية يرفع الزبون قدمه عندها، وكان في داخله ثماني طاولات، وفي الحائط مرآة كبيرة فيها شقّ من أعلاها إلى وسطها، وكانت المرآة تعكس",
    "place": "القاهرة",
    "place_hits": 9
+  },
+  {
+   "slug": "116-arbain",
+   "title": "أربعون سنة على نار هادئة",
+   "tagline": "القاهرة اليوم: مطبخ، وقدر، ووصفة رجل مات",
+   "genre": "طعام",
+   "cover": "covers/116-arbain-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 105,
+   "source": "sources/116-arbain.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/116-arbain/lesson.txt"
+   },
+   "closing": {
+    "title": "الطعم الأخير",
+    "file": "data/texts/116-arbain/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "القدر الذي لا يغلي",
+     "subtitle": "",
+     "file": "data/texts/116-arbain/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "رائحة الحارة",
+     "subtitle": "",
+     "file": "data/texts/116-arbain/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "بيت الباشا",
+     "subtitle": "",
+     "file": "data/texts/116-arbain/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "أربع ملاعق",
+     "subtitle": "",
+     "file": "data/texts/116-arbain/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "المطعم الجديد",
+     "subtitle": "",
+     "file": "data/texts/116-arbain/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "الملح الذي زاد",
+     "subtitle": "",
+     "file": "data/texts/116-arbain/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "النار الهادئة",
+     "subtitle": "",
+     "file": "data/texts/116-arbain/ch07.txt"
+    }
+   ],
+   "back": "covers/116-arbain-back.webp",
+   "quote": "في الخامسة والنصف صباحًا، كان الدرب الأحمر نائمًا إلا من قط وورّاق يفتح دكانه.",
+   "place": "أسوان",
+   "place_hits": 7
   }
  ]
 }
