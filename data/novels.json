@@ -6627,6 +6627,74 @@
    ],
    "back": "covers/96-santimetrat-back.webp",
    "quote": "لم تكن الشمس غائبة. كانت هناك على شاشة المحطة، قرصًا يبيضُّ طرفه كلما خفَّضت ليان سطوع الصورة."
+  },
+  {
+   "slug": "104-smoke",
+   "title": "الدخان يعرف الطريق",
+   "tagline": "ثلاثة أجيال، وفرقة واحدة، وكرّاسة سوداء",
+   "genre": "ملحمية",
+   "cover": "covers/104-smoke-front.webp",
+   "dedication": [],
+   "added": "2026-12-14",
+   "order": 97,
+   "source": "sources/104-smoke.docx",
+   "end": [
+    "تمت"
+   ],
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/104-smoke/lesson.txt"
+   },
+   "closing": {
+    "title": "الكرّاسة في الدرج",
+    "file": "data/texts/104-smoke/closing.txt"
+   },
+   "chapters": [
+    {
+     "label": "الفصل الأول",
+     "title": "الحريق الأول",
+     "subtitle": "",
+     "file": "data/texts/104-smoke/ch01.txt"
+    },
+    {
+     "label": "الفصل الثاني",
+     "title": "سُلَّم قصير",
+     "subtitle": "",
+     "file": "data/texts/104-smoke/ch02.txt"
+    },
+    {
+     "label": "الفصل الثالث",
+     "title": "باب مغلق في الطابق الثالث",
+     "subtitle": "",
+     "file": "data/texts/104-smoke/ch03.txt"
+    },
+    {
+     "label": "الفصل الرابع",
+     "title": "ابن يلبس الخوذة",
+     "subtitle": "",
+     "file": "data/texts/104-smoke/ch04.txt"
+    },
+    {
+     "label": "الفصل الخامس",
+     "title": "صوت الأم في اللاسلكي",
+     "subtitle": "",
+     "file": "data/texts/104-smoke/ch05.txt"
+    },
+    {
+     "label": "الفصل السادس",
+     "title": "حريق في بيتنا",
+     "subtitle": "",
+     "file": "data/texts/104-smoke/ch06.txt"
+    },
+    {
+     "label": "الفصل السابع",
+     "title": "ما يبقى بعد الدخان",
+     "subtitle": "",
+     "file": "data/texts/104-smoke/ch07.txt"
+    }
+   ],
+   "back": "covers/104-smoke-back.webp",
+   "quote": "وكان البيت من ثلاث طبقات، والطبقة الثالثة من خشب، وكان الدخان يخرج من نافذة واحدة في الطبقة الثانية، وكان أسود، وكان سميكًا، وكان يخرج ببطء، كما يخرج شيء يختنق."
   }
  ]
 }
