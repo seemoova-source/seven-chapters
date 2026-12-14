@@ -962,9 +962,9 @@ def page_stats(data):
     if stamped:
         d0, n0 = stamped[0]
         d1, n1 = stamped[-1]
-        first_row = ('<li><span>أول رواية نزلت</span><a href="n/%s.html">%s</a><i>%s</i></li>'
+        first_row = ('<li><span>أول رواية اتنشرت على الموقع</span><a href="n/%s.html">%s</a><i>%s</i></li>'
                      % (n0["slug"], esc(n0["title"]), dlabel(d0)))
-        last_row = ('<li><span>آخر رواية نزلت</span><a href="n/%s.html">%s</a><i>%s</i></li>'
+        last_row = ('<li><span>آخر رواية اتنشرت</span><a href="n/%s.html">%s</a><i>%s</i></li>'
                     % (n1["slug"], esc(n1["title"]), dlabel(d1)))
 
     longest = max(per_novel, key=lambda x: (x[0], x[1]["title"])) if per_novel else (0, None)
@@ -1015,7 +1015,8 @@ def page_stats(data):
   </section>
 
   <section class="stats-sec">
-    <h2 class="stats-h">أول وآخر رواية</h2>
+    <h2 class="stats-h">أول وآخر رواية على الموقع</h2>
+    <p class="stats-note">التواريخ دي تواريخ نشر الرواية على الموقع، مش تواريخ كتابتها.</p>
     <ul class="stats-dates">
       %s
       %s

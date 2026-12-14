@@ -1017,7 +1017,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .stats-dates{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .stats-dates li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 15px;
   border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
-.stats-dates span{font-size:.68rem;color:var(--muted);min-width:62px}
+.stats-dates span{font-size:.68rem;color:var(--muted);min-width:118px}
 .stats-dates a{color:var(--ink);text-decoration:none;font-size:.86rem;border-bottom:1px solid transparent}
 .stats-dates a:hover{color:var(--gold);border-bottom-color:var(--line-2)}
 .stats-dates i{margin-inline-start:auto;font-style:normal;font-size:.7rem;color:var(--gold)}
