@@ -987,3 +987,98 @@
     });
   }
 })();
+
+/* ---------------- زر التثبيت على الشاشة (PWA) ---------------- */
+(function () {
+  'use strict';
+  if (window.__scInstallLoaded) return;
+  window.__scInstallLoaded = true;
+
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var mobile = (window.matchMedia && window.matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 900) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var deferred = null;
+  window.__scPwa = { standalone: standalone, mobile: mobile, iOS: iOS, shown: false, deferred: false };
+
+  var HIDE_KEY = 'sc-install-hide';
+  function hiddenRecently() {
+    try {
+      var t = JSON.parse(localStorage.getItem(HIDE_KEY) || '0');
+      return t && (Date.now() - t) < 1000 * 60 * 60 * 24 * 30;
+    } catch (e) { return false; }
+  }
+
+  var wrap = null, btn = null, hint = null, xb = null;
+
+  function build() {
+    if (wrap || !document.body) return;
+    var css = document.createElement('style');
+    css.id = 'sc-install-style';
+    css.textContent =
+      '.sc-install{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9998;display:flex;align-items:center;gap:7px;direction:rtl}' +
+      '.sc-install[hidden]{display:none}' +
+      '#scInstallBtn{padding:11px 20px;white-space:nowrap;border:1px solid #c9a44c;border-radius:999px;background:linear-gradient(180deg,#221c10,#100d08);color:#f3e2b4;font:600 13.5px/1.2 "Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,232,161,.14);cursor:pointer}' +
+      '#scInstallBtn:hover,#scInstallBtn:focus-visible{background:linear-gradient(180deg,#2e2515,#171208);outline:2px solid #e6c976;outline-offset:3px}' +
+      '#scInstallX{width:26px;height:26px;border-radius:50%;border:1px solid rgba(201,164,76,.5);background:#100d08;color:#e8d6a8;font:15px/1 system-ui;padding:0;cursor:pointer}' +
+      '.sc-install-hint{position:absolute;bottom:calc(100% + 8px);right:0;width:max-content;max-width:78vw;padding:9px 13px;border:1px solid rgba(201,164,76,.4);border-radius:12px;background:#100d08;color:#e8d6a8;font:12.5px/1.8 "Segoe UI",Tahoma,sans-serif;text-align:center}' +
+      '.sc-install-hint[hidden]{display:none}';
+    (document.head || document.documentElement).appendChild(css);
+
+    wrap = document.createElement('div');
+    wrap.className = 'sc-install';
+    wrap.id = 'scInstall';
+    wrap.hidden = true;
+    wrap.innerHTML = '<button type="button" id="scInstallBtn">⤓ ثبّت الرواية على شاشتك</button>' +
+      '<button type="button" id="scInstallX" aria-label="إخفاء">×</button>' +
+      '<div class="sc-install-hint" id="scInstallHint" hidden></div>';
+    document.body.appendChild(wrap);
+    btn = document.getElementById('scInstallBtn');
+    xb = document.getElementById('scInstallX');
+    hint = document.getElementById('scInstallHint');
+
+    btn.addEventListener('click', function () {
+      if (deferred) {
+        var d = deferred; deferred = null; window.__scPwa.deferred = false;
+        d.prompt();
+        Promise.resolve(d.userChoice).then(function (r) { if (r && r.outcome === 'accepted') hide(); }).catch(function () {});
+        return;
+      }
+      hint.textContent = iOS
+        ? 'من زر المشاركة ↑ في سفاري اختار «إضافة إلى الشاشة الرئيسية»'
+        : 'من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»';
+      hint.hidden = !hint.hidden;
+    });
+
+    xb.addEventListener('click', function () {
+      hide();
+      try { localStorage.setItem(HIDE_KEY, JSON.stringify(Date.now())); } catch (e) {}
+    });
+  }
+
+  function show() {
+    build();
+    if (!wrap || !mobile || standalone) return;
+    wrap.hidden = false;
+    window.__scPwa.shown = true;
+  }
+  function hide() {
+    if (wrap) wrap.hidden = true;
+    window.__scPwa.shown = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    window.__scPwa.deferred = true;
+    show();
+  });
+  window.addEventListener('appinstalled', function () {
+    window.__scPwa.installed = true;
+    hide();
+  });
+
+  if (mobile && !standalone && !hiddenRecently()) {
+    if (document.body) show();
+    else document.addEventListener('DOMContentLoaded', show);
+  }
+})();

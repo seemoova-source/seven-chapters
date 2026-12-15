@@ -4,28 +4,19 @@
  "description": "روايات جديدة، كل واحدة من سبعة إلى ثمانية فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.",
  "lang": "ar",
  "dir": "rtl",
+ "id": "./",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
+ "display_override": ["standalone", "minimal-ui"],
+ "orientation": "portrait",
  "background_color": "#0a0908",
  "theme_color": "#0a0908",
+ "categories": ["books", "education"],
  "icons": [
-  {
-   "src": "assets/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "assets/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any maskable"
-  },
-  {
-   "src": "assets/icon.svg",
-   "sizes": "any",
-   "type": "image/svg+xml"
-  }
+  { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+  { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
  ]
 }
