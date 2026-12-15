@@ -250,8 +250,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   transition:filter .4s;
 }
 .card-wrap:hover h3{filter:brightness(1.12)}
-.card .genre{margin:0 0 9px;font-family:var(--ui);font-size:.62rem;letter-spacing:.2em;
-  color:var(--copper);opacity:.95}
+.card .genre{margin:0 0 9px;font-family:var(--ui);font-size:.68rem;letter-spacing:.16em;
+  color:#d8a874;opacity:1;text-shadow:0 1px 0 rgba(0,0,0,.55)}
 .card .line{margin:0 0 12px;font-size:.94rem;line-height:1.95;color:var(--ink-2);opacity:.88}
 .card .meta{display:inline-flex;align-items:center;gap:8px;
   font-family:var(--ui);font-size:.64rem;letter-spacing:.28em;color:var(--muted)}
@@ -1077,3 +1077,20 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
   .sugg img{width:30px;height:45px}
   .sugg .s-t{font-size:.78rem}
 }
+
+/* ---------- سطرين التذييل: التطبيق وباقي الأعمال ---------- */
+.foot-x{margin:14px 0 0;font-size:.78rem;line-height:1.95;color:var(--muted);letter-spacing:.01em}
+.foot-x a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,164,76,.3);
+  padding-bottom:1px;transition:.25s}
+.foot-x a:hover{color:var(--gold-hi);border-color:var(--gold-hi)}
+
+/* ---------- القصة اللي بعدها ---------- */
+.next-story{margin:40px 0 0;padding:24px 0 2px;border-top:1px solid var(--line);text-align:center}
+.next-story .ns-k{margin:0 0 10px;font-family:var(--ui);font-size:.62rem;letter-spacing:.32em;color:var(--muted)}
+.next-story .ns-a{display:inline-flex;flex-direction:column;gap:5px;align-items:center;text-decoration:none}
+.next-story .ns-t{font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.75;
+  background:linear-gradient(180deg,#f6e7b8,var(--gold) 82%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;transition:filter .3s}
+.next-story .ns-a:hover .ns-t{filter:brightness(1.12)}
+.next-story .ns-g{font-family:var(--ui);font-size:.62rem;letter-spacing:.18em;color:var(--copper)}
+@media print{.next-story{display:none!important}}

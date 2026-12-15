@@ -253,6 +253,8 @@ def foot(prefix=""):
             '<a href="%ssuggest.html">اقترح فكرة رواية</a>'
             '</nav>'
             '<p>%s — تأليف حمدي خالد</p>'
+            '<p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p>'
+            '<p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p>'
             '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
             '</footer>' % (prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
 
@@ -396,7 +398,35 @@ def page_index(data):
 
 # ---------------------------------------------------------------- novel
 
-def page_novel(novel, prev_n, next_n, site):
+
+def suggest_next(novel, novels, ordered):
+    """قصة تانية من نفس النوع (أو الأقرب له) للاقتراح في آخر كل قصة."""
+    others = [n for n in novels if n["slug"] != novel["slug"]]
+    if not others:
+        return None, ""
+    genre = (novel.get("genre") or "").strip()
+    def dist(n):
+        return abs((n.get("order") or 0) - (novel.get("order") or 0))
+    same = [n for n in others if (n.get("genre") or "").strip() == genre and genre]
+    if same:
+        return sorted(same, key=dist)[0], "same"
+    words = set(w for w in genre.split() if len(w) > 2)
+    near = [n for n in others if words & set((n.get("genre") or "").split())]
+    if near:
+        return sorted(near, key=dist)[0], "near"
+    return sorted(others, key=dist)[0], "any"
+
+
+def next_story_html(pick):
+    if not pick:
+        return ""
+    return ('  <section class="next-story" aria-label="القصة اللي بعدها">\n'
+            '    <p class="ns-k">القصة اللي بعدها</p>\n'
+            '    <a class="ns-a" href="%s.html"><span class="ns-t">%s</span><span class="ns-g">%s</span></a>\n'
+            '  </section>\n' % (pick["slug"], esc(pick["title"]), esc(genre_label(pick))))
+
+
+def page_novel(novel, prev_n, next_n, site, pick=None):
     chapters = novel["chapters"]
     ded = "<br>".join(esc(d) for d in novel.get("dedication", []))
     words = 0
@@ -554,12 +584,13 @@ def page_novel(novel, prev_n, next_n, site):
     %(pager)s
   </nav>
 
+%(nextstory)s
   %(foot)s
 """ % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True, sizes="(max-width: 620px) 62vw, 320px"), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
-       "pager": "".join(pager), "foot": foot("../")}
+       "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
     extra = ('<meta property="og:type" content="book">\n'
              '<meta property="book:author" content="%s">\n' % esc(site["author"]))
@@ -1309,8 +1340,9 @@ def build():
     for i, n in enumerate(ordered):
         prev_n = ordered[i - 1] if i > 0 else None
         next_n = ordered[i + 1] if i + 1 < len(ordered) else None
+        pick, _kind = suggest_next(n, novels, ordered)
         with open(os.path.join(ROOT, "n", n["slug"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(page_novel(n, prev_n, next_n, site))
+            f.write(page_novel(n, prev_n, next_n, site, pick))
 
     n_redirects = write_redirects(novels)
 
