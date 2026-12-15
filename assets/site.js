@@ -997,6 +997,7 @@
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var mobile = (window.matchMedia && window.matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 900) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var onChapter = /\/n\//.test(location.pathname);
   var deferred = null;
   window.__scPwa = { standalone: standalone, mobile: mobile, iOS: iOS, shown: false, deferred: false };
 
@@ -1056,6 +1057,7 @@
   }
 
   function show() {
+    if (onChapter) return;
     build();
     if (!wrap || !mobile || standalone) return;
     wrap.hidden = false;
@@ -1077,7 +1079,7 @@
     hide();
   });
 
-  if (mobile && !standalone && !hiddenRecently()) {
+  if (mobile && !standalone && !onChapter && !hiddenRecently()) {
     if (document.body) show();
     else document.addEventListener('DOMContentLoaded', show);
   }
