@@ -1096,3 +1096,117 @@
     else document.addEventListener('DOMContentLoaded', show);
   }
 })();
+
+/* ---------------- البحث داخل نص الرواية ---------------- */
+(function () {
+  'use strict';
+  var input = document.getElementById('nfq');
+  var box = document.getElementById('nfres');
+  if (!input || !box) return;
+
+  var DIAC = /[\u064B-\u0652\u0670\u0640]/;
+  var strip = function (ch) {
+    return ch.replace(/[أإآٱ]/g, 'ا').replace(/[ىي]/g, 'ي').replace(/[ؤو]/g, 'و')
+      .replace(/[ئي]/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+  };
+  var norm = function (t) {
+    var out = '';
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      if (DIAC.test(ch)) continue;
+      out += strip(ch);
+    }
+    return out;
+  };
+  var normMap = function (t) {
+    var out = '', map = [];
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      if (DIAC.test(ch)) continue;
+      var s = strip(ch);
+      out += s;
+      for (var k = 0; k < s.length; k++) map.push(i);
+    }
+    return { n: out, map: map };
+  };
+
+  var paras = [];
+  [].slice.call(document.querySelectorAll('section.chap')).forEach(function (sec) {
+    var head = sec.querySelector('.h h2');
+    var label = sec.id === 'lesson' ? 'الدرس المستفاد'
+      : (sec.id === 'closing' ? 'الخاتمة' : (head ? head.textContent : sec.id));
+    [].slice.call(sec.querySelectorAll('p')).forEach(function (p) {
+      if (!p.textContent.trim()) return;
+      paras.push({ el: p, t: p.textContent, n: norm(p.textContent), label: label });
+    });
+  });
+  if (!paras.length) return;
+
+  var esc = function (s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  var MAX = 25, hits = [];
+
+  function render() {
+    var raw = input.value.trim();
+    var q = norm(raw);
+    hits = [];
+    if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    for (var i = 0; i < paras.length && hits.length < MAX; i++) {
+      if (paras[i].n.indexOf(q) === -1) continue;
+      hits.push(i);
+    }
+    if (!hits.length) {
+      box.hidden = false;
+      box.innerHTML = '<p class="nf-empty">مفيش «' + esc(raw) + '» في الرواية دي.</p>';
+      return;
+    }
+    var html = '<p class="nf-n">' + (hits.length === MAX ? '+' + MAX : hits.length) + ' نتيجة</p>';
+    hits.forEach(function (idx) {
+      var it = paras[idx];
+      var m = normMap(it.t);
+      var at = m.n.indexOf(q);
+      var s0 = at >= 0 ? m.map[at] : 0;
+      var s1 = at >= 0 ? m.map[at + q.length - 1] + 1 : 0;
+      var from = Math.max(0, s0 - 45), to = Math.min(it.t.length, s1 + 75);
+      var snip = (from > 0 ? '… ' : '') + esc(it.t.slice(from, s0)) +
+        '<mark>' + esc(it.t.slice(s0, s1)) + '</mark>' + esc(it.t.slice(s1, to)) +
+        (to < it.t.length ? ' …' : '');
+      html += '<button class="nf-item" type="button" data-i="' + idx + '"><b>' + esc(it.label) + '</b>' + snip + '</button>';
+    });
+    box.hidden = false;
+    box.innerHTML = html;
+  }
+
+  function jump(idx) {
+    var it = paras[idx];
+    if (!it) return;
+    [].slice.call(document.querySelectorAll('.nf-hit')).forEach(function (el) { el.classList.remove('nf-hit'); });
+    it.el.classList.add('nf-hit');
+    it.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { it.el.classList.remove('nf-hit'); }, 2800);
+  }
+
+  var t = 0;
+  input.addEventListener('input', function () {
+    clearTimeout(t);
+    t = setTimeout(render, 170);
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (!hits.length) render();
+    if (hits.length) jump(hits[0]);
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.nf-item') : null;
+    if (b) jump(parseInt(b.getAttribute('data-i'), 10));
+  });
+
+  var findBtn = document.querySelector('[data-find]');
+  if (findBtn) findBtn.addEventListener('click', function () {
+    var toc = document.getElementById('toc');
+    if (toc) toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { try { input.focus(); } catch (err) {} }, 320);
+  });
+})();

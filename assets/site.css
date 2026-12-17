@@ -1094,3 +1094,23 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .next-story .ns-a:hover .ns-t{filter:brightness(1.12)}
 .next-story .ns-g{font-family:var(--ui);font-size:.62rem;letter-spacing:.18em;color:var(--copper)}
 @media print{.next-story{display:none!important}}
+
+/* ---------- البحث داخل نص الرواية ---------- */
+.nfind{position:relative;margin:0 0 14px}
+.nfind input{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:4px;
+  border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);
+  font-family:var(--ui);font-size:.86rem;letter-spacing:.02em}
+.nfind input::placeholder{color:rgba(201,164,76,.55)}
+.nfind input:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 2px rgba(201,164,76,.13)}
+.nfind-res{margin:10px 0 4px;max-height:min(46vh,340px);overflow:auto;border-top:1px dashed rgba(201,164,76,.16)}
+.nf-n{margin:9px 0 2px;font-family:var(--ui);font-size:.64rem;letter-spacing:.2em;color:var(--gold-deep)}
+.nf-item{display:block;width:100%;text-align:start;background:none;border:0;
+  border-bottom:1px dashed rgba(201,164,76,.12);padding:9px 2px;cursor:pointer;
+  color:var(--ink-2);font-family:inherit;font-size:.93rem;line-height:1.8}
+.nf-item:hover,.nf-item:focus-visible{color:var(--gold-hi);outline:none}
+.nf-item b{display:block;font-family:var(--ui);font-size:.62rem;letter-spacing:.16em;
+  color:var(--gold-deep);font-weight:400;margin-bottom:3px}
+.nf-item mark{background:rgba(201,164,76,.22);color:var(--gold-hi);padding:0 2px;border-radius:2px}
+.nf-empty{margin:10px 0;font-size:.9rem;color:var(--ink-2)}
+.nf-hit{animation:nfFlash 2.6s ease}
+@keyframes nfFlash{0%,55%{background:rgba(201,164,76,.17)}100%{background:transparent}}

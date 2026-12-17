@@ -574,6 +574,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         <button class="act" type="button" data-card>كارت مشاركة</button>
         <button class="act" type="button" data-print>حفظ PDF</button>
         <button class="act" type="button" data-done>تمت القراءة</button>
+        <button class="act" type="button" data-find>دوّر في النص</button>
         <a class="act" href="../qr/%(slug)s.svg" target="_blank" rel="noopener">QR</a>
       </div>
       <div class="reader-tools">
@@ -610,6 +611,10 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
 
   <nav class="toc-panel" id="toc" aria-label="الفهرس">
     <h2>الفهرس</h2>
+    <div class="nfind">
+      <input id="nfq" type="search" placeholder="دوّر جوه الرواية…" aria-label="ابحث داخل نص الرواية" autocomplete="off">
+      <div class="nfind-res" id="nfres" hidden aria-live="polite"></div>
+    </div>
     <ol class="toc-list">
 %(toc)s
     </ol>
