@@ -219,9 +219,9 @@
       var c = cards.filter(function (x) { return x.getAttribute('data-slug') === o.slug; })[0];
       if (!c) return;
       var t = c.getAttribute('data-title');
-      rows.push('<li><a href="n/' + o.slug + '.html"><b>' + t + '</b><i>' + o.score + ' نقطة</i></a></li>');
+      rows.push('<li><a href="n/' + o.slug + '.html"><b>' + t + '</b><i>' + o.score + ' قراءة</i></a></li>');
     });
-    if (rows.length) {
+    if (rows.length > 1) {
       mrList.innerHTML = rows.join('');
       mrBox.hidden = false;
     }
@@ -664,7 +664,8 @@
       var s = c.getAttribute('data-slug') || '';
       var okGenre = state.genre === 'all' ? true :
         state.genre === '__fav' ? isFav(s) : g === state.genre;
-      var hay = norm((c.getAttribute('data-title') || '') + ' ' + g + ' ' + c.textContent);
+      var hay = norm((c.getAttribute('data-title') || '') + ' ' + g + ' ' +
+        (c.getAttribute('data-topics') || '') + ' ' + c.textContent);
       var okText = !state.text || hay.indexOf(state.text) > -1;
       var show = okGenre && okText;
       c.style.display = show ? '' : 'none';
@@ -725,7 +726,8 @@
         title: (c.getAttribute('data-title') || '').trim(),
         genre: gEl ? gEl.textContent.trim() : '',
         nTitle: sq(c.getAttribute('data-title') || ''),
-        nGenre: sq(gEl ? gEl.textContent : '')
+        nGenre: sq(gEl ? gEl.textContent : ''),
+        topics: (c.getAttribute('data-topics') || '').split(' ').filter(Boolean)
       };
     });
     var active = -1;
@@ -749,10 +751,19 @@
       var hits = [];
       index.forEach(function (o) {
         var hay = o.nTitle + ' ' + o.nGenre;
-        var all = words.every(function (w) { return hay.indexOf(w) > -1; });
+        var hayAll = hay + ' ' + o.topics.map(sq).join(' ');
+        var all = words.every(function (w) { return hayAll.indexOf(w) > -1; });
         if (!all) return;
-        var score = o.nTitle.indexOf(term) === 0 ? 0 : (o.nTitle.indexOf(term) > -1 ? 1 : 2);
-        hits.push({ o: o, score: score });
+        var score = o.nTitle.indexOf(term) === 0 ? 0 : (o.nTitle.indexOf(term) > -1 ? 1 :
+          (hay.indexOf(term) > -1 ? 2 : 3));
+        var why = [];
+        if (score > 2) {
+          o.topics.forEach(function (t) {
+            var nt = sq(t);
+            if (words.some(function (w) { return nt.indexOf(w) > -1; })) why.push(t);
+          });
+        }
+        hits.push({ o: o, score: score, why: why.slice(0, 3) });
       });
       hits.sort(function (a, b) { return a.score - b.score || a.o.nTitle.length - b.o.nTitle.length; });
       hits = hits.slice(0, 6);
@@ -761,7 +772,8 @@
         return '<li role="option"><a href="n/' + h.o.slug + '.html">' +
           '<img src="covers/thumbs/' + h.o.slug + '-320.webp" alt="" loading="lazy" decoding="async" width="320" height="480">' +
           '<span class="s-t">' + h.o.title + '</span>' +
-          '<span class="s-g">' + h.o.genre + '</span></a></li>';
+          '<span class="s-g">' + h.o.genre +
+          (h.why && h.why.length ? ' · فيه: ' + h.why.join('، ') : '') + '</span></a></li>';
       }).join('');
       suggBox.hidden = false;
       active = -1;

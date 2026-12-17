@@ -15,6 +15,7 @@ assets/                   الخطوط (Amiri / Aref Ruqaa / Cairo) والتنس
 tools/add_novel.py        إضافة/تحديث رواية من ملف
 tools/build_site.py       بناء index.html و n/<slug>.html من البيانات
 tools/verify_site.py      التأكد إن كل سطر في ملف الوورد ظاهر بالحرف في الصفحة
+tools/make_topics.py      يستخرج كلمات الموضوع من نص كل رواية → data/topics.json (بحث بالموضوع)
 index.html, n/*.html       صفحات مبنية — متتعدلش بالإيد
 ```
 

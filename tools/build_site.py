@@ -14,6 +14,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "novels.json")
 BASE_URL = "https://seemoova-source.github.io/seven-chapters"
 ALL_SLUGS = []  # سلاجات كل الروايات، بتتحقن في الصفحات لزر «رواية عشوائية»
+TOPICS_PATH = os.path.join(ROOT, "data", "topics.json")
+try:
+    TOPICS = json.load(open(TOPICS_PATH, encoding="utf-8"))
+except Exception:
+    TOPICS = {}
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='12' fill='%230a0908'/%3E"
            "%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23c9a44c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E")
@@ -178,7 +183,7 @@ def display_order(novels):
 
 NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
        ("quotes.html", "اقتباسات", "quotes"), ("map.html", "الخريطة", "map"),
-       ("index.html#most-read", "الأكثر قراءة", ""), ("stats.html", "الأرقام", "stats"),
+       ("index.html#shelf", "كل الروايات", ""), ("stats.html", "الأرقام", "stats"),
        ("about.html", "عن الكاتب", "about"),
        ("suggest.html", "اقترح فكرة", "suggest")]
 
@@ -195,7 +200,7 @@ def topbar(prefix, active=""):
 </header>""" % {"p": prefix, "site": SITE_TITLE, "links": links}
 
 
-def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class="", overlay=""):
+def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class="", overlay="", og_type="website"):
     og = ""
     if og_image:
         og = ('<meta property="og:image" content="%s/%s">\n'
@@ -210,7 +215,8 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="theme-color" content="#0a0908">
-<meta property="og:type" content="website">
+<meta property="og:type" content="%(ogtype)s">
+<meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="%(site)s">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -238,7 +244,8 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 </html>
 """ % {"overlay": overlay, "title": esc(title), "desc": esc(desc), "og": og, "can": can, "fav": FAVICON,
        "p": prefix, "extra": extra_head, "topbar": topbar(prefix, active), "body": body,
-       "site": SITE_TITLE, "body_class": body_class, "slugs": json.dumps(ALL_SLUGS, ensure_ascii=False)}
+       "site": SITE_TITLE, "body_class": body_class, "ogtype": og_type,
+       "slugs": json.dumps(ALL_SLUGS, ensure_ascii=False)}
 
 
 def foot(prefix=""):
@@ -263,7 +270,7 @@ def foot(prefix=""):
 
 def card_html(n, idx):
     return ('<div class="card-wrap reveal" style="--i:%d" data-added="%s" data-order="%d" '
-            'data-title="%s" data-genre="%s" data-slug="%s">\n'
+            'data-title="%s" data-genre="%s" data-slug="%s" data-topics="%s">\n'
             '  <a class="card" href="n/%s.html">\n'
             '    %s\n'
             '    <h3>%s</h3>\n'
@@ -274,7 +281,8 @@ def card_html(n, idx):
             '  <button class="fav-btn" type="button" data-fav="%s" aria-label="أضف للمفضلة" '
             'aria-pressed="false" title="المفضلة">☆</button>\n'
             '</div>' % (idx, n.get("added", ""), n.get("order", 0), esc(n["title"]),
-                        esc((n.get("genre") or "").strip()), n["slug"], n["slug"],
+                        esc((n.get("genre") or "").strip()), n["slug"],
+                        esc(" ".join(TOPICS.get(n["slug"], []))), n["slug"],
                         cover_block(n, eager=idx < 4, vt=True), esc(n["title"]),
                         esc(genre_label(n)), esc(n.get("tagline", "")),
                         chapter_count(len(n["chapters"])), n["slug"]))
@@ -321,7 +329,7 @@ def page_index(data):
     <p class="tag">%(intro)s</p>
     <div class="count" id="count">%(count)s</div>
     <div class="search">
-      <input id="q" type="search" placeholder="ابحث باسم الرواية أو بالنوع…" aria-label="ابحث باسم الرواية أو بالنوع" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+      <input id="q" type="search" placeholder="ابحث بالاسم، بالنوع، أو بالموضوع…" aria-label="ابحث بالاسم، بالنوع، أو بالموضوع" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
       <ul class="sugg" id="sugg" role="listbox" aria-label="اقتراحات البحث" hidden></ul>
     </div>
     <div class="hero-acts">
@@ -337,7 +345,7 @@ def page_index(data):
   <div class="rule"><i>✦</i></div>
 
   <section class="latest" aria-labelledby="latest-h">
-    <h2 id="latest-h">أحدث الإضافة</h2>
+    <h2 id="latest-h">أحدث الإضافات</h2>
     <div class="latest-row">%(latest)s</div>
   </section>
 
@@ -347,7 +355,7 @@ def page_index(data):
   </section>
 
   <section class="most-read" id="most-read" aria-labelledby="mr-h" hidden>
-    <h2 id="mr-h">الأكثر قراءة</h2>
+    <h2 id="mr-h">الأكثر قراءة عندك</h2>
     <ol class="mr-list" id="mr-list"></ol>
   </section>
 
@@ -373,7 +381,7 @@ def page_index(data):
     </div>
   </section>
 
-  <section class="shelf">
+  <section class="shelf" id="shelf">
 %(cards)s
   </section>
   <p class="nores" id="nores" hidden>لا توجد رواية مطابقة</p>
@@ -393,6 +401,13 @@ def page_index(data):
     return page("%s — تأليف %s" % (site["title"], site["author"]),
                 site["intro"], body, prefix="", active="home",
                 og_image=og_cover(ordered[0]) if ordered else None, canonical="index.html",
+                extra_head='<script type="application/ld+json">%s</script>\n' % json.dumps({
+                    "@context": "https://schema.org", "@type": "WebSite",
+                    "name": site["title"], "alternateName": "رواية ال7 فصول",
+                    "url": BASE_URL + "/", "inLanguage": "ar",
+                    "description": site["intro"],
+                    "author": {"@type": "Person", "name": site["author"], "url": BASE_URL + "/about.html"}},
+                    ensure_ascii=False, separators=(",", ":")),
                 overlay=intro)
 
 
@@ -424,6 +439,34 @@ def next_story_html(pick):
             '    <p class="ns-k">القصة اللي بعدها</p>\n'
             '    <a class="ns-a" href="%s.html"><span class="ns-t">%s</span><span class="ns-g">%s</span></a>\n'
             '  </section>\n' % (pick["slug"], esc(pick["title"]), esc(genre_label(pick))))
+
+
+GENERIC_TAGLINE = re.compile(r"^(تأليف\s+)?حمدي خالد\.?$")
+
+
+def novel_desc(novel, site, chapters, words):
+    """وصف حقيقي للرواية يظهر في البحث وعند المشاركة (مش «تأليف حمدي خالد» بس)."""
+    tag = (novel.get("tagline") or "").strip()
+    genre = (genre_label(novel) or "رواية قصيرة").strip()
+    if tag and not GENERIC_TAGLINE.match(tag):
+        return tag
+    hook = ""
+    for c in chapters:
+        for para in read_chapter(c["file"]):
+            t = para.strip()
+            if len(t) < 40 or is_dlg(t) or t.startswith("الفصل"):
+                continue
+            hook = t
+            break
+        if hook:
+            break
+    if hook:
+        if len(hook) > 130:
+            cut = hook[:130]
+            sp = cut.rfind(" ")
+            hook = (cut[:sp] if sp > 60 else cut).rstrip("،,.") + "…"
+        return "%s — %s من %s فصول، تأليف %s." % (hook, genre, ar_words(len(chapters)), site["author"])
+    return "%s من %s فصول، تأليف %s." % (genre, ar_words(len(chapters)), site["author"])
 
 
 def page_novel(novel, prev_n, next_n, site, pick=None):
@@ -511,7 +554,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
     end_html = "".join('<p class="word">%s</p>' % esc(e) for e in end[:1])
     url = "%s/n/%s.html" % (BASE_URL, novel["slug"])
     watext = quote("%s — %s لـ%s\n%s" % (novel["title"], (genre_label(novel) or "رواية قصيرة"), site["author"], url))
-    desc = novel.get("tagline") or ("رواية «%s» — %s ونهاية مكتملة." % (novel["title"], chapter_range([novel])))
+    desc = novel_desc(novel, site, chapters, words)
 
     body = """  <article class="hero">
     %(cover)s
@@ -592,11 +635,27 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
        "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
-    extra = ('<meta property="og:type" content="book">\n'
-             '<meta property="book:author" content="%s">\n' % esc(site["author"]))
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": novel["title"],
+        "author": {"@type": "Person", "name": site["author"], "url": BASE_URL + "/about.html"},
+        "inLanguage": "ar",
+        "url": url,
+        "image": "%s/assets/share/%s.jpg" % (BASE_URL, novel["slug"]),
+        "description": desc,
+        "genre": (genre_label(novel) or "رواية قصيرة"),
+        "wordCount": words,
+        "datePublished": novel.get("added", ""),
+        "bookFormat": "https://schema.org/EBook",
+        "isPartOf": {"@type": "CollectionPage", "name": site["title"], "url": BASE_URL + "/"},
+    }
+    extra = ('<meta property="book:author" content="%s">\n'
+             '<script type="application/ld+json">%s</script>\n'
+             % (esc(site["author"]), json.dumps(ld, ensure_ascii=False, separators=(",", ":"))))
     return page("%s — %s" % (novel["title"], site["title"]), desc, body, prefix="../",
                 active="", og_image="assets/share/%s.jpg" % novel["slug"], canonical="n/%s.html" % novel["slug"],
-                extra_head=extra, body_class="novel-page")
+                extra_head=extra, body_class="novel-page", og_type="book")
 
 
 # ---------------------------------------------------------------- genres
@@ -1171,52 +1230,95 @@ def write_meta(data):
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE_URL)
 
-    manifest = {
-        "name": SITE_TITLE + " — " + data["site"]["author"],
-        "short_name": "٧ فصول",
-        "description": data["site"]["intro"],
-        "lang": "ar", "dir": "rtl",
-        "start_url": "./index.html", "scope": "./",
-        "display": "standalone",
-        "background_color": "#0a0908", "theme_color": "#0a0908",
-        "icons": [
-            {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
-            {"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml"},
-        ],
-    }
+    MANIFEST_TEXT = r'''{
+ "name": "رواية الـ٧ فصول — حمدي خالد",
+ "short_name": "٧ فصول",
+ "description": "روايات جديدة، كل واحدة من سبعة إلى ثمانية فصول ونهاية مكتملة ودرس يخرج من الأحداث. تأليف حمدي خالد.",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": ["standalone", "minimal-ui"],
+ "orientation": "portrait",
+ "background_color": "#0a0908",
+ "theme_color": "#0a0908",
+ "categories": ["books", "education"],
+ "icons": [
+  { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+  { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+ ]
+}
+'''
+    manifest = json.loads(MANIFEST_TEXT)
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=1)
+        f.write(MANIFEST_TEXT)
 
-    sw = """const CACHE = 'seven-chapters-v1';
-const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html', './stats.html',
-  './assets/site.css', './assets/site.js', './assets/fonts.css', './assets/icon-192.png'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+    sw = """/* رواية الـ٧ فصول — service worker
+   يخزّن الموقع وكل فصل يفتحه القارئ، عشان يكمّل قراءة من غير نت.
+   لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
+const CACHE = 'seven-chapters-v5';
+const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
+  './stats.html', './quotes.html', './map.html', './manifest.webmanifest',
+  './assets/site.css', './assets/site.js', './assets/fonts.css',
+  './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png'];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(CORE.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+    }));
+  }).then(function () { return self.skipWaiting(); }));
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
 });
-self.addEventListener('fetch', e => {
+
+function pageKey(url) {
+  var u = new URL(url);
+  return new Request(u.origin + u.pathname);
+}
+
+self.addEventListener('fetch', function (e) {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (new URL(req.url).origin !== self.location.origin) return;
+
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+    e.respondWith(fetch(req).then(function (r) {
+      if (r && r.ok) {
+        var copy = r.clone();
+        caches.open(CACHE).then(function (c) { c.put(pageKey(req.url), copy); }).catch(function () {});
+      }
       return r;
-    }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html'))));
+    }).catch(function () {
+      return caches.match(pageKey(req.url), { ignoreSearch: true }).then(function (hit) {
+        return hit || caches.match(req, { ignoreSearch: true });
+      }).then(function (hit) {
+        return hit || caches.match('./index.html');
+      });
+    }));
     return;
   }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
-    if (r.ok && new URL(req.url).origin === location.origin) {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-    }
-    return r;
-  })));
+
+  e.respondWith(caches.match(req).then(function (hit) {
+    if (hit) return hit;
+    return fetch(req).then(function (r) {
+      if (r && r.ok && r.type === 'basic') {
+        var copy = r.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+      }
+      return r;
+    });
+  }));
 });
+
 """
     with open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8") as f:
         f.write(sw)
