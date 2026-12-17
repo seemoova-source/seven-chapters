@@ -66,7 +66,10 @@
    ],
    "source": "sources/11-bayt.docx",
    "genre": "عائلية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/11-bayt/lesson.txt"
+   },
    "quote": "ثم أعاده، وجلس، وقال لنفسه إن الشريط سليم، لكن هناك عقدة أخرى، وهي أنه لا يعرف ماذا يقيس بالضبط.",
    "back": "covers/11-bayt-back.webp",
    "place": "القاهرة",
@@ -132,7 +135,10 @@
    ],
    "source": "sources/10-suwar.docx",
    "genre": "نفسية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/10-suwar/lesson.txt"
+   },
    "quote": "وكان كمال يتركهم يشطبون، لأنه كان يعرف أن الوصف ليس حكمًا، بل مرآة، والمرآة لا تُصلح الوجه، لكنها تُريه إياه.",
    "back": "covers/10-suwar-back.webp",
    "place": "القاهرة",
@@ -198,7 +204,10 @@
    ],
    "source": "sources/09-mandoub.docx",
    "genre": "درامية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/09-mandoub/lesson.txt"
+   },
    "quote": "كان رمزي رجلًا في الأربعين، نحيفًا، لا يجلس في الغرفة مع المندوبين، ويعمل في دور آخر، ولا يصعد إلى هنا إلا حين يكون في الأمر مال.",
    "back": "covers/09-mandoub-back.webp",
    "place": "القاهرة",
@@ -264,7 +273,10 @@
    ],
    "source": "sources/08-tarabeza.docx",
    "genre": "اجتماعية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/08-tarabeza/lesson.txt"
+   },
    "quote": "لكني أعرف أن الشكوى التي تُكتب بخط أحد تصير ثقيلة، لأنها تصير ورقة في دفتر، والدفتر لا يضيع.",
    "back": "covers/08-tarabeza-back.webp",
    "place": "القاهرة",
@@ -330,7 +342,10 @@
    ],
    "source": "sources/07-bard.docx",
    "genre": "عائلية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/07-bard/lesson.txt"
+   },
    "quote": "وأنا في كل طابور كنت أعرف أن هناك من سيأخذ أكثر من حقه، وكنت أسكت، لأني كنت أظن أن السكوت ليس ظلمًا.",
    "back": "covers/07-bard-back.webp",
    "place": "القاهرة",
@@ -396,7 +411,10 @@
    ],
    "source": "sources/06-mizan.docx",
    "genre": "درامية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/06-mizan/lesson.txt"
+   },
    "quote": "وكان يعرف أن الجواب ليس جوابًا، لكنه كان يعمل، وكان يعمل منذ سنين، وكان في المدينة أشياء كثيرة تعمل ولا تُسأل.",
    "back": "covers/06-mizan-back.webp",
    "place": "الغربية",
@@ -462,7 +480,10 @@
    ],
    "source": "sources/05-tasfeeq.docx",
    "genre": "ساخرة",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/05-tasfeeq/lesson.txt"
+   },
    "quote": "وأنا أظن أن القسوة في العمل ليست في الكلام، بل في أن تطلب من الناس أن يقولوا لك ما لا تريد سماعه.",
    "back": "covers/05-tasfeeq-back.webp",
    "place": "القاهرة",
@@ -528,7 +549,10 @@
    ],
    "source": "sources/04-miqas.docx",
    "genre": "واقعية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/04-miqas/lesson.txt"
+   },
    "quote": "لكنه لن يُرفض أيضًا، لأن اللجنة لا تستطيع أن ترفض ورقة من الأرشيف، ولا أن ترفض ثلاثة بيوت مصنوعة أمامها.",
    "back": "covers/04-miqas-back.webp",
    "place": "القاهرة",
@@ -594,7 +618,10 @@
    ],
    "source": "sources/03-jumhur.docx",
    "genre": "نفسية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/03-jumhur/lesson.txt"
+   },
    "quote": "وكانت هدى تلعب أسرع، لأنها لا تحتاج أن ترى، لكنها كانت تبطئ عند الشرح، لأنها تعرف أن الشرح هو المباراة كلها.",
    "back": "covers/03-jumhur-back.webp",
    "place": "القاهرة",
@@ -660,7 +687,10 @@
    ],
    "source": "sources/02-tabaq.docx",
    "genre": "إنسانية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/02-tabaq/lesson.txt"
+   },
    "quote": "في الثالثة إلا ربعًا، كان الممر قد امتلأ مرة أخرى، لكن ليس للأكل هذه المرة.",
    "back": "covers/02-tabaq-back.webp",
    "place": "الدقهلية",
@@ -726,7 +756,10 @@
    ],
    "source": "sources/01-sawt.docx",
    "genre": "اجتماعية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/01-sawt/lesson.txt"
+   },
    "quote": "كانت الرائحة مألوفة عنده إلى حد أنه لم يعد يشمّها، لكنها كانت تصل أولًا في كل اجتماع، كأنها عضو له حق الحضور ولا حق الكلام.",
    "back": "covers/01-sawt-back.webp"
   },
@@ -790,7 +823,10 @@
    ],
    "source": "sources/12-maqad.docx",
    "genre": "اجتماعية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/12-maqad/lesson.txt"
+   },
    "quote": "قرأ ياسر الخبر، ثم قرأ الجملة الأخيرة مرتين، وقال لنفسه إن الرجل الذي قالها محق، وإن الصحافة لا تُلغي إجراءً، لكنها تمنع أن يُنسى.",
    "back": "covers/12-maqad-back.webp",
    "place": "المنوفية",
@@ -856,7 +892,10 @@
    ],
    "source": "sources/13-shaqqa.docx",
    "genre": "تشويقية",
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/13-shaqqa/lesson.txt"
+   },
    "quote": "وأنا لم أُصبغ في بيت أحد، لكنني صبغت في دكان لا يصلح، لأن الإيجار في السوق عالٍ.",
    "back": "covers/13-shaqqa-back.webp",
    "place": "القاهرة",
@@ -1083,7 +1122,10 @@
     "تمت",
     "تأليف حمدي خالد"
    ],
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/17-wasla/lesson.txt"
+   },
    "chapters": [
     {
      "label": "الفصل الأول",
@@ -1771,7 +1813,10 @@
     "تمت",
     "تأليف حمدي خالد"
    ],
-   "lesson": null,
+   "lesson": {
+    "title": "الدرس المستفاد",
+    "file": "data/texts/27-daqayeq/lesson.txt"
+   },
    "chapters": [
     {
      "label": "الفصل الأول",
