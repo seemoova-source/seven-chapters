@@ -73,7 +73,11 @@
    "quote": "ثم أعاده، وجلس، وقال لنفسه إن الشريط سليم، لكن هناك عقدة أخرى، وهي أنه لا يعرف ماذا يقيس بالضبط.",
    "back": "covers/11-bayt-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الهامش الذي بقي",
+    "file": "data/texts/11-bayt/closing.txt"
+   }
   },
   {
    "slug": "10-suwar",
@@ -142,7 +146,11 @@
    "quote": "وكان كمال يتركهم يشطبون، لأنه كان يعرف أن الوصف ليس حكمًا، بل مرآة، والمرآة لا تُصلح الوجه، لكنها تُريه إياه.",
    "back": "covers/10-suwar-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الدفتر الثالث",
+    "file": "data/texts/10-suwar/closing.txt"
+   }
   },
   {
    "slug": "09-mandoub",
@@ -211,7 +219,11 @@
    "quote": "كان رمزي رجلًا في الأربعين، نحيفًا، لا يجلس في الغرفة مع المندوبين، ويعمل في دور آخر، ولا يصعد إلى هنا إلا حين يكون في الأمر مال.",
    "back": "covers/09-mandoub-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الدفتر الذي انتقل",
+    "file": "data/texts/09-mandoub/closing.txt"
+   }
   },
   {
    "slug": "08-tarabeza",
@@ -280,7 +292,11 @@
    "quote": "لكني أعرف أن الشكوى التي تُكتب بخط أحد تصير ثقيلة، لأنها تصير ورقة في دفتر، والدفتر لا يضيع.",
    "back": "covers/08-tarabeza-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "طاولة أخرى",
+    "file": "data/texts/08-tarabeza/closing.txt"
+   }
   },
   {
    "slug": "07-bard",
@@ -349,7 +365,11 @@
    "quote": "وأنا في كل طابور كنت أعرف أن هناك من سيأخذ أكثر من حقه، وكنت أسكت، لأني كنت أظن أن السكوت ليس ظلمًا.",
    "back": "covers/07-bard-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الشتاء التالي",
+    "file": "data/texts/07-bard/closing.txt"
+   }
   },
   {
    "slug": "06-mizan",
@@ -418,7 +438,11 @@
    "quote": "وكان يعرف أن الجواب ليس جوابًا، لكنه كان يعمل، وكان يعمل منذ سنين، وكان في المدينة أشياء كثيرة تعمل ولا تُسأل.",
    "back": "covers/06-mizan-back.webp",
    "place": "الغربية",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الوزن الثالث",
+    "file": "data/texts/06-mizan/closing.txt"
+   }
   },
   {
    "slug": "05-tasfeeq",
@@ -487,7 +511,11 @@
    "quote": "وأنا أظن أن القسوة في العمل ليست في الكلام، بل في أن تطلب من الناس أن يقولوا لك ما لا تريد سماعه.",
    "back": "covers/05-tasfeeq-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "صندوق ثانٍ",
+    "file": "data/texts/05-tasfeeq/closing.txt"
+   }
   },
   {
    "slug": "04-miqas",
@@ -556,7 +584,11 @@
    "quote": "لكنه لن يُرفض أيضًا، لأن اللجنة لا تستطيع أن ترفض ورقة من الأرشيف، ولا أن ترفض ثلاثة بيوت مصنوعة أمامها.",
    "back": "covers/04-miqas-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الفراغ الخامس",
+    "file": "data/texts/04-miqas/closing.txt"
+   }
   },
   {
    "slug": "03-jumhur",
@@ -625,7 +657,11 @@
    "quote": "وكانت هدى تلعب أسرع، لأنها لا تحتاج أن ترى، لكنها كانت تبطئ عند الشرح، لأنها تعرف أن الشرح هو المباراة كلها.",
    "back": "covers/03-jumhur-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "القاعة التي بعدها",
+    "file": "data/texts/03-jumhur/closing.txt"
+   }
   },
   {
    "slug": "02-tabaq",
@@ -694,7 +730,11 @@
    "quote": "في الثالثة إلا ربعًا، كان الممر قد امتلأ مرة أخرى، لكن ليس للأكل هذه المرة.",
    "back": "covers/02-tabaq-back.webp",
    "place": "الدقهلية",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الصورة التي عُلّقت",
+    "file": "data/texts/02-tabaq/closing.txt"
+   }
   },
   {
    "slug": "01-sawt",
@@ -761,7 +801,11 @@
     "file": "data/texts/01-sawt/lesson.txt"
    },
    "quote": "كانت الرائحة مألوفة عنده إلى حد أنه لم يعد يشمّها، لكنها كانت تصل أولًا في كل اجتماع، كأنها عضو له حق الحضور ولا حق الكلام.",
-   "back": "covers/01-sawt-back.webp"
+   "back": "covers/01-sawt-back.webp",
+   "closing": {
+    "title": "اللوحة بعد سنة",
+    "file": "data/texts/01-sawt/closing.txt"
+   }
   },
   {
    "slug": "12-maqad",
@@ -830,7 +874,11 @@
    "quote": "قرأ ياسر الخبر، ثم قرأ الجملة الأخيرة مرتين، وقال لنفسه إن الرجل الذي قالها محق، وإن الصحافة لا تُلغي إجراءً، لكنها تمنع أن يُنسى.",
    "back": "covers/12-maqad-back.webp",
    "place": "المنوفية",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الكرسي الخامس",
+    "file": "data/texts/12-maqad/closing.txt"
+   }
   },
   {
    "slug": "13-shaqqa",
@@ -899,7 +947,11 @@
    "quote": "وأنا لم أُصبغ في بيت أحد، لكنني صبغت في دكان لا يصلح، لأن الإيجار في السوق عالٍ.",
    "back": "covers/13-shaqqa-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الساكن الثاني عشر",
+    "file": "data/texts/13-shaqqa/closing.txt"
+   }
   },
   {
    "slug": "14-athr",
@@ -1103,7 +1155,11 @@
    "quote": "الانتباه عمل شاق، لأنه يعني أن تحمل همّ من ليس من شأنك.",
    "back": "covers/16-matar-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "سبع دقائق أخرى",
+    "file": "data/texts/16-matar/closing.txt"
+   }
   },
   {
    "slug": "17-wasla",
@@ -1173,7 +1229,11 @@
    "quote": "وكانت تقول لنفسها إن المسافة الحقيقية بين الناس ليست في الشوارع، بل في شيء لا يعرفه أحد، وهو الوقت الذي لم يتكلموا فيه.",
    "back": "covers/17-wasla-back.webp",
    "place": "القاهرة",
-   "place_hits": 4
+   "place_hits": 4,
+   "closing": {
+    "title": "قابسان في درج",
+    "file": "data/texts/17-wasla/closing.txt"
+   }
   },
   {
    "slug": "23-taman",
@@ -1310,7 +1370,11 @@
     }
    ],
    "quote": "والانتباه هو الشيء الذي لا يدفع الناس ثمنه، لأنه لا يُرى، ولأنه يعمل في صمت، ولأنه إذا نجح، ظنّ الناس أن لا شيء كان يحتاج إلى نجاح.",
-   "back": "covers/24-dawr-back.webp"
+   "back": "covers/24-dawr-back.webp",
+   "closing": {
+    "title": "اللوحة في الحقيبة",
+    "file": "data/texts/24-dawr/closing.txt"
+   }
   },
   {
    "slug": "18-ayyam",
@@ -1794,7 +1858,11 @@
    "quote": "ستون شخصًا لم يعرفوا لغة الإشارة رفعوا أيديهم في ليلة واحدة، لا لأن أحدًا علّمهم، بل لأنهم نظروا.",
    "back": "covers/26-qat3a-back.webp",
    "place": "القاهرة",
-   "place_hits": 0
+   "place_hits": 0,
+   "closing": {
+    "title": "الليلة الثانية",
+    "file": "data/texts/26-qat3a/closing.txt"
+   }
   },
   {
    "slug": "27-daqayeq",
@@ -1862,7 +1930,11 @@
     }
    ],
    "quote": "وأنا في الشاطئ رأيت رجلًا يعمل على قارب ليس باسمه، وله أربعة أولاد، وهو لا يظهر في أي ورقة، لأن الورقة تبدأ من الملكية.",
-   "back": "covers/27-daqayeq-back.webp"
+   "back": "covers/27-daqayeq-back.webp",
+   "closing": {
+    "title": "الجلسة الثالثة",
+    "file": "data/texts/27-daqayeq/closing.txt"
+   }
   },
   {
    "slug": "28-rasm",
