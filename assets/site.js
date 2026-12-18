@@ -1210,3 +1210,47 @@
     setTimeout(function () { try { input.focus(); } catch (err) {} }, 320);
   });
 })();
+
+/* ===== زي الرواية دي: ٣ روايات قريبة في النوع على صفحة كل رواية ===== */
+(function () {
+  var m = /\/n\/([^\/]+)\.html$/.exec(location.pathname);
+  if (!m) return;
+  var slug = m[1];
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function words(g) { return String(g || '').split(/\s+/).filter(Boolean); }
+  fetch('../data/novels.json').then(function (r) { return r.json(); }).then(function (d) {
+    var all = (d && d.novels) || [];
+    var me = null;
+    for (var i = 0; i < all.length; i++) { if (all[i].slug === slug) { me = all[i]; break; } }
+    if (!me) return;
+    var mine = words(me.genre);
+    var scored = all.filter(function (n) { return n.slug !== slug; }).map(function (n) {
+      var s = 0;
+      if (n.genre && n.genre === me.genre) s += 4;
+      var w = words(n.genre);
+      for (var k = 0; k < mine.length; k++) { if (w.indexOf(mine[k]) >= 0) s += 2; }
+      if (me.place && n.place && n.place === me.place) s += 1;
+      return { n: n, s: s, k: hash(slug + '|' + n.slug) };
+    });
+    scored.sort(function (a, b) { return (b.s - a.s) || (a.k - b.k); });
+    var pick = scored.slice(0, 3).map(function (x) { return x.n; });
+    if (pick.length < 3) return;
+    var host = document.querySelector('main') || document.body;
+    var foot = host.querySelector('footer');
+    var sec = document.createElement('section');
+    sec.className = 'more';
+    sec.innerHTML = '<h2>زي الرواية دي</h2><p class="more-sub">تلات روايات قريبة من نفس النوع</p><div class="more-grid">' +
+      pick.map(function (n) {
+        return '<a class="more-card" href="' + encodeURIComponent(n.slug) + '.html">' +
+          '<img loading="lazy" src="../' + esc(n.cover) + '" alt="">' +
+          '<span class="more-t">' + esc(n.title) + '</span>' +
+          '<span class="more-g">' + esc(n.genre || '') + '</span></a>';
+      }).join('') + '</div>';
+    if (foot) host.insertBefore(sec, foot); else host.appendChild(sec);
+  }).catch(function () {});
+})();
