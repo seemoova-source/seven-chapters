@@ -126,6 +126,42 @@
     reader.readAsText(file);
   }
 
+
+  /* ---------- وقت القراءة: آخر ٧ أيام ---------- */
+  function renderReadTime() {
+    var sec = document.getElementById('lib-time-sec');
+    var box = document.getElementById('lib-time-bars');
+    if (!sec || !box) return;
+    var data = get('sc-read-time', {}) || {};
+    var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var rows = [];
+    var total = 0;
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date();
+      d.setDate(d.getDate() - i);
+      var k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var mins = Math.round((data[k] || 0) * 10) / 10;
+      total += mins;
+      rows.push({ label: DAYS[d.getDay()], mins: mins });
+    }
+    if (!total) { sec.hidden = true; return; }
+    var max = Math.max.apply(null, rows.map(function (r) { return r.mins; })) || 1;
+    box.innerHTML = rows.map(function (r) {
+      var h = Math.max(4, Math.round((r.mins / max) * 100));
+      return '<div class="rt-col" title="' + ar(r.mins) + ' دقيقة">' +
+        '<span class="rt-v">' + (r.mins ? ar(r.mins) : '·') + '</span>' +
+        '<span class="rt-bar" style="height:' + h + '%"></span>' +
+        '<span class="rt-d">' + r.label + '</span></div>';
+    }).join('');
+    var n = document.getElementById('lib-time-n');
+    if (n) {
+      var hours = Math.floor(total / 60);
+      var rest = Math.round(total % 60);
+      n.textContent = hours ? (ar(hours) + ' ساعة' + (rest ? ' و' + ar(rest) + ' دقيقة' : '')) : (ar(rest) + ' دقيقة');
+    }
+    sec.hidden = false;
+  }
+
   function renderQuotes() {
     var sec = document.getElementById('lib-quotes-sec');
     var box = document.getElementById('lib-quotes');
@@ -192,6 +228,7 @@
       fill('lib-fav', favs.map(function (s) { return { slug: s }; }), 'لسه مضفتش حاجة للمفضلة. دوس ☆ تحت أي رواية وهيظهر هنا.');
       fill('lib-done', done, 'لسه مسجلتش رواية إنك خلّصتها. جوه أي رواية دوس «تمت القراءة».');
       renderQuotes();
+      renderReadTime();
       var exBtn = document.getElementById('lib-export');
       if (exBtn) exBtn.addEventListener('click', exportLibrary);
       var imInput = document.getElementById('lib-import-file');

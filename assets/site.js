@@ -1432,3 +1432,46 @@
      على الموبايل تحديد النص غالبًا بيحرّك الصفحة شوية. */
   window.addEventListener('scroll', function () { if (bar) schedule(); }, { passive: true });
 })();
+
+/* ---------- وقت القراءة: بيسجّل الدقايق اللي القارئ قعدها فعلاً بيقرأ ----------
+   بيعد بس وهو شايف الصفحة وبيتحرك (سكرول/لمس/كيبورد)، وبيتوقف بعد دقيقة سكون.
+   الأرقام بتتحفظ على الجهاز وبتظهر في صفحة مكتبتي. */
+(function () {
+  'use strict';
+  if (!document.querySelector('.chap')) return;
+  var KEY = 'sc-read-time';
+  var IDLE_MS = 60000;
+  var lastActive = Date.now();
+  var seconds = 0;
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function flush() {
+    if (seconds < 5) return;
+    var data = load();
+    var k = today();
+    data[k] = Math.round(((data[k] || 0) + seconds / 60) * 10) / 10;
+    /* بنحتفظ بآخر ٦٠ يوم بس */
+    var keys = Object.keys(data).sort();
+    while (keys.length > 60) delete data[keys.shift()];
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    seconds = 0;
+  }
+  function active() { lastActive = Date.now(); }
+  ['scroll', 'keydown', 'mousedown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, active, { passive: true });
+  });
+  setInterval(function () {
+    if (document.hidden) return;
+    if (Date.now() - lastActive > IDLE_MS) return;
+    seconds += 5;
+    if (seconds >= 60) flush();
+  }, 5000);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
+  window.addEventListener('pagehide', flush);
+})();
