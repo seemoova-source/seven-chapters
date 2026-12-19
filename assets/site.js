@@ -128,6 +128,40 @@
     themeBtn.textContent = root.getAttribute('data-theme') === 'light' ? '☀' : '☾';
   }
 
+  /* ---------------- تباعد الأسطر وعرض الصفحة ---------------- */
+  var SPACES = [1, 1.18, 1.36];
+  var curSpace = parseFloat(localStorage.getItem('sc-space') || '1') || 1;
+  var setSpace = function (v) {
+    curSpace = v;
+    root.style.setProperty('--reader-space', String(v));
+    store.set('sc-space', v);
+    toast('تباعد الأسطر: ' + Math.round(v * 100) + '٪');
+  };
+  var spaceBtn = document.querySelector('[data-space]');
+  if (spaceBtn) {
+    spaceBtn.addEventListener('click', function () {
+      var i = SPACES.indexOf(curSpace);
+      if (i < 0) i = 0;
+      setSpace(SPACES[(i + 1) % SPACES.length]);
+    });
+  }
+  var isWide = store.get('sc-wide', 0) === 1 || store.get('sc-wide', 0) === '1';
+  var setWide = function (on) {
+    isWide = on;
+    if (on) root.setAttribute('data-readwide', '');
+    else root.removeAttribute('data-readwide');
+    store.set('sc-wide', on ? 1 : 0);
+    toast(on ? 'عرض أوسع للقراءة' : 'عرض الصفحة العادي');
+  };
+  var wideBtn = document.querySelector('[data-wide]');
+  if (wideBtn) {
+    wideBtn.setAttribute('aria-pressed', isWide ? 'true' : 'false');
+    wideBtn.addEventListener('click', function () {
+      setWide(!isWide);
+      wideBtn.setAttribute('aria-pressed', isWide ? 'true' : 'false');
+    });
+  }
+
   /* ---------------- حجم الخط ---------------- */
   var SCALES = [0.92, 1, 1.12, 1.25];
   var curScale = parseFloat(localStorage.getItem('sc-font') || '1') || 1;

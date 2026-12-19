@@ -213,7 +213,7 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);}catch(e){}</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var fs=localStorage.getItem('sc-font');if(fs)document.documentElement.style.setProperty('--reader-scale',fs);var sp=localStorage.getItem('sc-space');if(sp)document.documentElement.style.setProperty('--reader-space',sp);try{var wd=JSON.parse(localStorage.getItem('sc-wide')||'0');if(wd===1||wd==='1')document.documentElement.setAttribute('data-readwide','');}catch(e){}}catch(e){}</script>
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="theme-color" content="#0a0908">
@@ -640,6 +640,10 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         <button class="icon-btn" type="button" data-font="-">أ−</button>
         <button class="icon-btn" type="button" data-font="0">أ</button>
         <button class="icon-btn" type="button" data-font="+">أ+</button>
+        <span>تباعد</span>
+        <button class="icon-btn" type="button" data-space aria-label="تباعد الأسطر" title="تباعد الأسطر">↕</button>
+        <span>عرض</span>
+        <button class="icon-btn" type="button" data-wide aria-label="عرض الصفحة" title="عرض الصفحة">⇔</button>
       </div>
     </div>
   </article>

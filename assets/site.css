@@ -1237,3 +1237,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 /* ---------- نسخة احتياطية من المكتبة ---------- */
 .lib-io{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
 .lib-io .act{cursor:pointer}
+
+/* ---------- تباعد الأسطر وعرض القراءة ---------- */
+.chap p,.lesson p{line-height:calc(2.15 * var(--reader-space,1))}
+@media (max-width:780px){.chap p{line-height:calc(2.05 * var(--reader-space,1))}}
+html[data-readwide]{--measure:44rem}

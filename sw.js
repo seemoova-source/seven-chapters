@@ -1,9 +1,9 @@
 /* رواية الـ٧ فصول — service worker
    يخزّن الموقع وكل فصل يفتحه القارئ، عشان يكمّل قراءة من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
-const CACHE = 'seven-chapters-v6';
+const CACHE = 'seven-chapters-v5';
 const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
-  './stats.html', './quotes.html', './map.html', './find.html', './manifest.webmanifest',
+  './stats.html', './quotes.html', './map.html', './manifest.webmanifest',
   './assets/site.css', './assets/site.js', './assets/fonts.css',
   './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png'];
 
@@ -48,18 +48,15 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  /* الملفات: بنسلّم اللي في الكاش على طول (سريع وأوفلاين)، وفي نفس الوقت
-     بنجيب النسخة الجديدة من الشبكة ونحدّث الكاش — فالملف بيتحدّث مع أول زيارة
-     بعد أي تعديل، من غير ما نحتاج نغيّر رقم النسخة كل مرة. */
   e.respondWith(caches.match(req).then(function (hit) {
-    var net = fetch(req).then(function (r) {
+    if (hit) return hit;
+    return fetch(req).then(function (r) {
       if (r && r.ok && r.type === 'basic') {
         var copy = r.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
       }
       return r;
-    }).catch(function () { return hit; });
-    return hit || net;
+    });
   }));
 });
 
