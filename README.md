@@ -14,10 +14,21 @@ covers/<slug>-front.webp  نسخة خفيفة تُستخدم في الصفحات
 assets/                   الخطوط (Amiri / Aref Ruqaa / Cairo) والتنسيق والسكربت
 tools/add_novel.py        إضافة/تحديث رواية من ملف
 tools/build_site.py       بناء index.html و n/<slug>.html من البيانات
+tools/build_epub.py       بناء epub/<slug>.epub لكل رواية (نسخة تنزيل لأي قارئ كتب)
 tools/verify_site.py      التأكد إن كل سطر في ملف الوورد ظاهر بالحرف في الصفحة
 tools/make_topics.py      يستخرج كلمات الموضوع من نص كل رواية → data/topics.json (بحث بالموضوع)
 index.html, n/*.html       صفحات مبنية — متتعدلش بالإيد
 ```
+
+## نسخة EPUB
+
+```bash
+python3 tools/build_epub.py
+```
+
+بيقرا نفس `data/novels.json` ونفس ملفات الفصول، ويطلع `epub/<slug>.epub` لكل رواية:
+غلاف، صفحة عنوان، الفصول، الخاتمة، الدرس، وفهرس. شغّله بعد أي `build_site.py`
+عشان ملفات التنزيل تفضل مطابقة للنص المنشور.
 
 ## إضافة رواية جديدة
 

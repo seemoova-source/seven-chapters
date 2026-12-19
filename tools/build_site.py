@@ -628,6 +628,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         <button class="act" type="button" data-share>مشاركة</button>
         <button class="act" type="button" data-card>كارت مشاركة</button>
         <button class="act" type="button" data-print>حفظ PDF</button>
+        <a class="act" href="../epub/%(slug)s.epub" download>نزّل EPUB</a>
         <button class="act" type="button" data-done>تمت القراءة</button>
         <button class="act" type="button" data-find>دوّر في النص</button>
         <a class="act" href="../qr/%(slug)s.svg" target="_blank" rel="noopener">QR</a>
