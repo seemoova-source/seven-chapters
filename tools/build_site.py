@@ -292,6 +292,13 @@ def card_html(n, idx):
                         chapter_count(len(n["chapters"])), n["slug"]))
 
 
+def week_pick(ordered):
+    """رواية الأسبوع: اختيار ثابت طول الأسبوع، وبيتغيّر لوحده مع أول rebuild كل أسبوع."""
+    import datetime as _dt
+    iso = _dt.date.today().isocalendar()
+    return ordered[(iso[0] * 7 + iso[1] * 3) % len(ordered)]
+
+
 def page_index(data):
     site = data["site"]
     novels = data["novels"]
@@ -311,6 +318,30 @@ def page_index(data):
     latest_cards = "\n".join(
         '<a class="mini" href="n/%s.html">%s<span>%s</span></a>' % (n["slug"], cover_block(n), esc(n["title"]))
         for n in latest)
+
+    wk = week_pick(ordered)
+    wk_min = novel_minutes(wk)[0]
+    if wk_min <= 50:
+        wk_why = "قصيرة — تنقرأ في قعدة واحدة (%s دقيقة)." % ar_digits(wk_min)
+    elif wk_min >= 65:
+        wk_why = "من أطول الروايات — %s دقيقة على مهل، لو عايز حاجة تسكنك كام يوم." % ar_digits(wk_min)
+    else:
+        wk_why = "%s دقيقة — قعدة طويلة شوية وتخلصها في يوم." % ar_digits(wk_min)
+    week_block = """  <section class="week-pick" aria-labelledby="wk-h">
+    <p class="wk-k">رواية الأسبوع</p>
+    <a class="wk-a" href="n/%(slug)s.html">
+      %(cover)s
+      <div class="wk-t">
+        <h2 id="wk-h">%(title)s</h2>
+        <p class="wk-m">%(genre)s · %(nch)s</p>
+        <p class="wk-w">%(why)s</p>
+      </div>
+    </a>
+    <p class="wk-more"><a href="time.html">شوف كل الروايات على قد وقتك ←</a></p>
+  </section>
+
+""" % {"slug": wk["slug"], "cover": cover_block(wk, sizes="86px"), "title": esc(wk["title"]),
+       "genre": esc(genre_label(wk)), "nch": chapter_count(len(wk["chapters"])), "why": esc(wk_why)}
 
     dates = published_dates()
     newest = sorted([n for n in novels if dates.get(n["slug"])],
@@ -353,7 +384,7 @@ def page_index(data):
     <div class="latest-row">%(latest)s</div>
   </section>
 
-  <section class="latest resume-home" id="resume-home" aria-labelledby="rh-h" hidden>
+%(week)s  <section class="latest resume-home" id="resume-home" aria-labelledby="rh-h" hidden>
     <h2 id="rh-h">كمّل القراءة</h2>
     <div class="latest-row" id="resume-row"></div>
   </section>
@@ -392,7 +423,7 @@ def page_index(data):
 
   %(foot)s
 """ % {"author": esc(site["author"]), "site": esc(site["title"]), "intro": esc(site["intro"]),
-       "count": esc(novel_count(len(novels))), "latest": latest_cards, "tabs": tabs,
+       "count": esc(novel_count(len(novels))), "latest": latest_cards, "tabs": tabs, "week": week_block,
        "cards": cards, "foot": foot("")}
 
     intro = ("""<div class="intro" id="intro" hidden aria-hidden="true">
@@ -416,6 +447,26 @@ def page_index(data):
 
 
 # ---------------------------------------------------------------- novel
+
+
+_MIN_CACHE = {}
+
+
+def novel_minutes(novel):
+    """(دقايق القراءة, عدد الكلمات) لرواية واحدة — محسوب مرة واحدة ومتخزّن."""
+    slug = novel["slug"]
+    if slug in _MIN_CACHE:
+        return _MIN_CACHE[slug]
+    w = 0
+    for c in novel["chapters"]:
+        w += len(" ".join(read_chapter(c["file"])).split())
+    if novel.get("closing"):
+        w += len(" ".join(read_chapter(novel["closing"]["file"])).split())
+    if novel.get("lesson"):
+        w += len(" ".join(read_chapter(novel["lesson"]["file"])).split())
+    res = (max(1, round(w / 190)), w)
+    _MIN_CACHE[slug] = res
+    return res
 
 
 def suggest_next(novel, novels, ordered):

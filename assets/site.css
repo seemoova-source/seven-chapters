@@ -1158,3 +1158,23 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .lib-empty a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line-2)}
 .lib-pct{display:block;width:56%;height:3px;margin:10px auto 0;border-radius:2px;background:rgba(201,164,76,.18)}
 .lib-pct b{display:block;height:100%;border-radius:2px;background:var(--gold)}
+
+/* ---------- رواية الأسبوع ---------- */
+.week-pick{margin:0 auto clamp(26px,4vw,38px);max-width:640px;padding:18px 16px 14px;
+  border:1px solid var(--line);border-radius:6px;text-align:center;
+  background:linear-gradient(180deg,rgba(201,164,76,.08),rgba(201,164,76,.015))}
+.week-pick .wk-k{margin:0 0 14px;font-family:var(--ui);font-size:.62rem;letter-spacing:.32em;color:var(--gold-deep)}
+.week-pick .wk-a{display:flex;gap:16px;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.week-pick .wk-a .cover{width:86px;flex:0 0 auto;border-radius:4px;overflow:hidden;
+  box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.week-pick .wk-a .cover img{display:block;width:100%;height:auto}
+.week-pick .wk-t{text-align:start;max-width:340px}
+.week-pick h2{margin:0 0 6px;font-family:var(--display);font-weight:700;font-size:1.22rem;line-height:1.6;
+  background:linear-gradient(180deg,#f6e7b8,var(--gold) 82%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.week-pick .wk-m{margin:0 0 7px;font-family:var(--ui);font-size:.64rem;letter-spacing:.16em;color:var(--copper)}
+.week-pick .wk-w{margin:0;font-size:.86rem;line-height:1.85;color:var(--ink-2)}
+.week-pick .wk-more{margin:13px 0 0;font-family:var(--ui);font-size:.68rem;letter-spacing:.1em}
+.week-pick .wk-more a{color:var(--gold-deep);text-decoration:none;border-bottom:1px dashed rgba(201,164,76,.35)}
+.week-pick .wk-more a:hover{color:var(--gold-hi)}
+@media print{.week-pick{display:none!important}}
