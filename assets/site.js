@@ -477,7 +477,7 @@
   var sayBtns = [].slice.call(document.querySelectorAll('[data-say]'));
   if (sayBtns.length) {
     var synth = window.speechSynthesis || null;
-    var activeSay = null, sayVoice = null;
+    var activeSay = null, sayVoice = null, sayAuto = false;
     var saySlug = slugFromPath() || location.pathname;
     var LAST_KEY = 'sc-listen-' + saySlug, VOICE_KEY = 'sc-voice';
 
@@ -530,6 +530,7 @@
       } else { toast('مش قادر أنسخ، اختار النص بيدك'); }
     }
     function stopSay() {
+      sayAuto = false;
       try { if (synth) synth.cancel(); } catch (e) {}
       if (activeSay) {
         activeSay.classList.remove('on');
@@ -545,45 +546,70 @@
       if (back) { back.textContent = '♪ كمّل من هنا'; back.classList.add('resume'); }
     }
 
+    function nextSay(btn) {
+      var idx = sayBtns.indexOf(btn);
+      return (idx >= 0 && idx + 1 < sayBtns.length) ? sayBtns[idx + 1] : null;
+    }
+    function chapName(btn) {
+      var sec = document.getElementById(btn.getAttribute('data-say'));
+      var h = sec ? sec.querySelector('h2') : null;
+      return h ? h.textContent.trim() : '';
+    }
+    function startSay(btn, auto) {
+      var txt = chapterText(btn);
+      if (!txt) return false;
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+        note(btn, 'القراءة الصوتية مش متاحة على المتصفح ده — ');
+        copyText(txt);
+        return false;
+      }
+      if (!sayVoice) sayVoice = pickVoice();
+      if (!sayVoice) {
+        var n = note(btn, 'الصوت العربي مش متاح على الجهاز — ');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'say-copy';
+        b.textContent = 'انسخ نص الفصل';
+        b.addEventListener('click', function () { copyText(txt); });
+        if (!n.querySelector('.say-copy')) n.appendChild(b);
+        toast('الصوت العربي مش متاح على الجهاز');
+        return false;
+      }
+      stopSay();
+      sayAuto = (auto !== false);
+      clearNote(btn);
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = sayVoice.lang || 'ar-EG';
+      try { u.voice = sayVoice; } catch (e) {}
+      u.rate = 0.95;
+      u.onend = function () {
+        if (!sayAuto) { stopSay(); return; }
+        var nx = nextSay(btn);
+        if (!nx) { stopSay(); toast('خلصت الرواية صوت ✦'); return; }
+        stopSay();
+        if (startSay(nx, true)) {
+          var nm = chapName(nx);
+          toast(nm ? 'كمّل: ' + nm : 'كمّل الفصل اللي بعده');
+          try { nx.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { nx.scrollIntoView(); }
+        }
+      };
+      u.onerror = function () {
+        stopSay();
+        note(btn, 'الصوت العربي مش متاح على الجهاز — ');
+      };
+      activeSay = btn;
+      btn.classList.add('on');
+      btn.textContent = '■ إيقاف';
+      keep(VOICE_KEY, sayVoice.name);
+      keep(LAST_KEY, btn.getAttribute('data-say'));
+      try { synth.speak(u); return true; } catch (e) { stopSay(); return false; }
+    }
+
     sayBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (activeSay === btn) { stopSay(); return; }
-        var txt = chapterText(btn);
-        if (!txt) return;
-        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
-          note(btn, 'القراءة الصوتية مش متاحة على المتصفح ده — ');
-          copyText(txt);
-          return;
-        }
-        if (!sayVoice) sayVoice = pickVoice();
-        if (!sayVoice) {
-          var n = note(btn, 'الصوت العربي مش متاح على الجهاز — ');
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'say-copy';
-          b.textContent = 'انسخ نص الفصل';
-          b.addEventListener('click', function () { copyText(txt); });
-          if (!n.querySelector('.say-copy')) n.appendChild(b);
-          toast('الصوت العربي مش متاح على الجهاز');
-          return;
-        }
-        stopSay();
-        clearNote(btn);
-        var u = new SpeechSynthesisUtterance(txt);
-        u.lang = sayVoice.lang || 'ar-EG';
-        try { u.voice = sayVoice; } catch (e) {}
-        u.rate = 0.95;
-        u.onend = stopSay;
-        u.onerror = function () {
-          stopSay();
-          note(btn, 'الصوت العربي مش متاح على الجهاز — ');
-        };
-        activeSay = btn;
-        btn.classList.add('on');
-        btn.textContent = '■ إيقاف';
-        keep(VOICE_KEY, sayVoice.name);
-        keep(LAST_KEY, btn.getAttribute('data-say'));
-        try { synth.speak(u); } catch (e) { stopSay(); }
+        sayAuto = true;
+        startSay(btn);
       });
     });
     window.addEventListener('pagehide', stopSay);
