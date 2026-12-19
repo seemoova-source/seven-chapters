@@ -1,9 +1,10 @@
 /* رواية الـ٧ فصول — service worker
    يخزّن الموقع وكل فصل يفتحه القارئ، عشان يكمّل قراءة من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
-const CACHE = 'seven-chapters-v5';
+const CACHE = 'seven-chapters-v6';
 const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
-  './stats.html', './quotes.html', './map.html', './manifest.webmanifest',
+  './stats.html', './quotes.html', './map.html', './find.html', './my.html',
+  './time.html', './lessons.html', './manifest.webmanifest',
   './assets/site.css', './assets/site.js', './assets/fonts.css',
   './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png'];
 
