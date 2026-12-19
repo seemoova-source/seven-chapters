@@ -1207,14 +1207,29 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 
 /* ---------- شارك اقتباس ---------- */
 .qshare{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:70;
-  display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;
+  display:flex;gap:8px}
+.qshare button{display:inline-flex;align-items:center;gap:6px;padding:11px 15px;border-radius:999px;
   border:1px solid var(--gold-deep);background:rgba(18,14,10,.96);color:var(--gold-hi);
-  font-family:var(--ui);font-size:.8rem;letter-spacing:.04em;cursor:pointer;
+  font-family:var(--ui);font-size:.78rem;letter-spacing:.03em;cursor:pointer;
   box-shadow:0 10px 26px rgba(0,0,0,.55)}
-.qshare span{font-size:1rem;line-height:1}
-.qshare:active{transform:translateX(-50%) scale(.97)}
+.qshare button span{font-size:.95rem;line-height:1}
+.qshare button:active{transform:scale(.97)}
 .qshare-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:80;
   max-width:88vw;padding:11px 16px;border-radius:12px;background:rgba(24,19,12,.97);
   border:1px solid rgba(201,164,76,.45);color:#f0e4c6;font-family:var(--ui);font-size:.76rem;
   line-height:1.7;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media print{.qshare,.qshare-toast{display:none!important}}
+
+/* ---------- اقتباساتي ---------- */
+.qlist{display:grid;gap:12px;max-width:640px;margin:0 auto}
+.qitem{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:6px;
+  background:rgba(201,164,76,.035)}
+.qitem blockquote{margin:0 0 10px;font-size:.98rem;line-height:2;color:var(--ink-2)}
+.qitem blockquote::before{content:'❝ ';color:var(--gold-deep)}
+.qitem figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-family:var(--ui);font-size:.66rem;letter-spacing:.1em;color:var(--copper)}
+.qitem figcaption a{color:var(--gold-deep);text-decoration:none}
+.qitem figcaption a:hover{color:var(--gold-hi)}
+.qdel{border:1px solid rgba(201,164,76,.3);background:none;color:var(--muted);border-radius:999px;
+  padding:5px 11px;font-family:var(--ui);font-size:.64rem;cursor:pointer}
+.qdel:hover{color:var(--gold-hi);border-color:var(--gold-deep)}

@@ -64,6 +64,39 @@
       '</a></div>';
   }
 
+
+  function renderQuotes() {
+    var sec = document.getElementById('lib-quotes-sec');
+    var box = document.getElementById('lib-quotes');
+    if (!sec || !box) return;
+    var list = get('sc-quotes', []) || [];
+    if (!list.length) { box.innerHTML = ''; sec.hidden = true; return; }
+    list.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    box.innerHTML = list.map(function (q, i) {
+      var m = MAP[q.s] || {};
+      var title = m.title || q.t || q.s;
+      return '<figure class="qitem">' +
+        '<blockquote>' + esc(q.q) + '</blockquote>' +
+        '<figcaption><a href="n/' + esc(q.s) + '.html#' + esc(q.c || 'ch1') + '">' + esc(title) +
+        (q.ct ? ' · ' + esc(q.ct) : '') + '</a>' +
+        '<button type="button" class="qdel" data-i="' + i + '" aria-label="احذف الاقتباس">حذف</button>' +
+        '</figcaption></figure>';
+    }).join('');
+    var n = document.getElementById('lib-quotes-n');
+    if (n) n.textContent = word(list.length);
+    sec.hidden = false;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.qdel') : null;
+      if (!b) return;
+      var i = +b.getAttribute('data-i');
+      var cur = get('sc-quotes', []) || [];
+      var item = list[i];
+      var out = cur.filter(function (x) { return !(x && item && x.k === item.k); });
+      try { localStorage.setItem('sc-quotes', JSON.stringify(out)); } catch (err) { return; }
+      renderQuotes();
+    });
+  }
+
   function fill(id, list, empty) {
     var box = document.getElementById(id);
     if (!box) return;
@@ -97,6 +130,7 @@
       fill('lib-resume', resume, 'مفيش رواية بدأتها ولسه مخلّصتهاش. <a href="index.html#shelf">اختار رواية من المكتبة</a> وابدأ.');
       fill('lib-fav', favs.map(function (s) { return { slug: s }; }), 'لسه مضفتش حاجة للمفضلة. دوس ☆ تحت أي رواية وهيظهر هنا.');
       fill('lib-done', done, 'لسه مسجلتش رواية إنك خلّصتها. جوه أي رواية دوس «تمت القراءة».');
+      renderQuotes();
     })
     .catch(function () {
       var box = document.getElementById('lib-error');

@@ -1255,14 +1255,15 @@
   }).catch(function () {});
 })();
 
-/* ---------- شارك اقتباس من نص الرواية ----------
-   بتحدد أي جملة في الفصل، يظهر زرار «شارك الاقتباس»، وبياخد الاقتباس
-   مع اسم الرواية ولينك الفصل نفسه. لو الجهاز مش بيدعم المشاركة، بيتنسخ. */
+/* ---------- اقتباس من نص الرواية: شارك أو احفظ في مكتبتي ----------
+   بتحدد أي جملة في الفصل، فيطلع زرارين: مشاركة الاقتباس مع لينك الفصل،
+   أو حفظه في «اقتباساتي» جوه صفحة مكتبتي. */
 (function () {
   'use strict';
   var titleEl = document.querySelector('.n-title');
   if (!document.querySelector('.chap')) return;
-  var btn = null;
+  var bar = null;
+  var slug = location.pathname.split('/').pop().replace(/\.html$/, '');
 
   function myToast(msg) {
     var t = document.createElement('div');
@@ -1272,7 +1273,7 @@
     setTimeout(function () { t.remove(); }, 2800);
   }
 
-  function drop() { if (btn) { btn.remove(); btn = null; } }
+  function drop() { if (bar) { bar.remove(); bar = null; } }
 
   function current() {
     var sel = window.getSelection();
@@ -1286,16 +1287,21 @@
     return { text: text, sec: sec };
   }
 
-  function share() {
-    var cur = current();
-    if (!cur) { drop(); return; }
+  function payloadFor(cur) {
     var novel = titleEl ? titleEl.textContent.trim() : document.title;
     var url = location.origin + location.pathname + '#' + cur.sec.id;
-    var payload = '«' + cur.text + '»\n— من رواية ' + novel + ' لـحمدي خالد\n' + url;
+    return {
+      novel: novel, url: url,
+      text: '«' + cur.text + '»\n— من رواية ' + novel + ' لـحمدي خالد\n' + url
+    };
+  }
+
+  function doShare(cur) {
+    var d = payloadFor(cur);
     if (navigator.share) {
-      navigator.share({ title: novel, text: payload, url: url }).catch(function () {});
+      navigator.share({ title: d.novel, text: d.text, url: d.url }).catch(function () {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(payload).then(function () {
+      navigator.clipboard.writeText(d.text).then(function () {
         myToast('اتنسخ الاقتباس مع لينك الفصل — الصقه في واتساب أو أي مكان');
       }, function () { myToast('مش قادر أنسخ — حدد النص وانسخه بإيدك'); });
     } else {
@@ -1304,16 +1310,47 @@
     drop();
   }
 
+  function doSave(cur) {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('sc-quotes') || '[]') || []; } catch (e) { list = []; }
+    var d = payloadFor(cur);
+    var key = cur.sec.id + '|' + cur.text.slice(0, 60);
+    if (list.some(function (q) { return q && q.k === key; })) {
+      myToast('الاقتباس ده محفوظ عندك بالفعل');
+      drop();
+      return;
+    }
+    var h2 = cur.sec.querySelector('h2');
+    list.push({
+      s: slug, t: d.novel, c: cur.sec.id,
+      ct: h2 ? h2.textContent.trim() : '', q: cur.text, k: key, at: Date.now()
+    });
+    try {
+      localStorage.setItem('sc-quotes', JSON.stringify(list.slice(-200)));
+      myToast('اتحفظ في مكتبتي — هتلاقيه في «اقتباساتي»');
+    } catch (e) {
+      myToast('مش قادر أحفظ — يمكن مساحة المتصفح مليانة');
+    }
+    drop();
+  }
+
   function update() {
     var cur = current();
     if (!cur) { drop(); return; }
-    if (btn) return;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'qshare';
-    btn.innerHTML = '<span aria-hidden="true">❝</span> شارك الاقتباس';
-    btn.addEventListener('click', share);
-    document.body.appendChild(btn);
+    if (bar) return;
+    bar = document.createElement('div');
+    bar.className = 'qshare';
+    var b1 = document.createElement('button');
+    b1.type = 'button';
+    b1.innerHTML = '<span aria-hidden="true">❝</span> شارك';
+    b1.addEventListener('click', function () { var c = current(); if (c) doShare(c); else drop(); });
+    var b2 = document.createElement('button');
+    b2.type = 'button';
+    b2.innerHTML = '<span aria-hidden="true">＋</span> احفظ في مكتبتي';
+    b2.addEventListener('click', function () { var c = current(); if (c) doSave(c); else drop(); });
+    bar.appendChild(b1);
+    bar.appendChild(b2);
+    document.body.appendChild(bar);
   }
 
   var timer = null;
@@ -1323,5 +1360,5 @@
   document.addEventListener('touchend', schedule);
   /* لو الصفحة اتحركت بنعيد التحقق بدل ما نشيل الزرار على طول —
      على الموبايل تحديد النص غالبًا بيحرّك الصفحة شوية. */
-  window.addEventListener('scroll', function () { if (btn) schedule(); }, { passive: true });
+  window.addEventListener('scroll', function () { if (bar) schedule(); }, { passive: true });
 })();

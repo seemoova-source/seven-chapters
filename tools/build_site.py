@@ -1206,6 +1206,12 @@ def page_my(data):
     <p class="lib-empty" id="lib-done-empty" hidden></p>
   </section>
 
+  <section class="lib-sec" id="lib-quotes-sec" hidden>
+    <h2 class="lib-h">اقتباساتي <em id="lib-quotes-n"></em></h2>
+    <p class="lib-note">الجمل اللي حددتها وحفظتها وانت بتقرأ. دوس على أي واحدة تروح للفصل بتاعها.</p>
+    <div class="qlist" id="lib-quotes"></div>
+  </section>
+
   %s""" % foot("")
     return page("مكتبتي — %s" % SITE_TITLE,
                 "مكتبتك انت: الروايات اللي ضفتها للمفضلة، واللي خلّصتها، واللي وقفت في نصها — محفوظة على المتصفح اللي بتقرا منه.",
