@@ -28,15 +28,16 @@
 </head>
 <body class="novel-page">
 
+<a class="skip" href="#main">تخطّى إلى النص</a>
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="topbar">
   <a class="brand" href="../index.html">رواية الـ٧ فصول</a>
-  <nav class="nav"><a href="../index.html">الرئيسية</a><a href="../genres.html">الأنواع</a><a href="../quotes.html">اقتباسات</a><a href="../lessons.html">الدروس</a><a href="../map.html">الخريطة</a><a href="../index.html#shelf">كل الروايات</a><a href="../time.html">على قد وقتك</a><a href="../stats.html">الأرقام</a><a href="../my.html">مكتبتي</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة</a></nav>
+  <nav class="nav" aria-label="التنقل الرئيسي"><a href="../index.html">الرئيسية</a><a href="../genres.html">الأنواع</a><a href="../quotes.html">اقتباسات</a><a href="../lessons.html">الدروس</a><a href="../map.html">الخريطة</a><a href="../index.html#shelf">كل الروايات</a><a href="../time.html">على قد وقتك</a><a href="../stats.html">الأرقام</a><a href="../my.html">مكتبتي</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة</a></nav>
   <button class="icon-btn rnd-btn" type="button" data-random data-prefix="../" aria-label="رواية عشوائية" title="رواية عشوائية">رواية عشوائية <span aria-hidden="true">✦</span></button>
   <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <article class="hero">
     <div class="cover hero-cover" style="view-transition-name:vt-116-arbain"><img src="../covers/thumbs/116-arbain-480.webp" srcset="../covers/thumbs/116-arbain-320.webp 320w, ../covers/thumbs/116-arbain-480.webp 480w, ../covers/116-arbain-front.webp 900w" sizes="(max-width: 620px) 62vw, 320px" width="900" height="1350" alt="غلاف رواية أربعون سنة على نار هادئة" loading="eager" decoding="async" fetchpriority="high"></div>
     <div class="hmeta">
@@ -912,10 +913,10 @@
     <a class="ns-a" href="114-rawi-kadab.html"><span class="ns-t">الراوي الذي كذب مرة</span><span class="ns-g">رواية فولكلورية</span></a>
   </section>
 
-  <footer class="foot"><button class="act install" type="button" data-install hidden>أضف الموقع للشاشة الرئيسية</button><span class="orn">✦</span><nav class="foot-nav"><a href="../index.html">الروايات</a><a href="../genres.html">الأنواع</a><a href="../time.html">على قد وقتك</a><a href="../lessons.html">الدروس</a><a href="../find.html">بحث في النصوص</a><a href="../stats.html">الأرقام</a><a href="../my.html">مكتبتي</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p><p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p><p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p><p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p></footer>
+  <footer class="foot"><button class="act install" type="button" data-install hidden>أضف الموقع للشاشة الرئيسية</button><span class="orn">✦</span><nav class="foot-nav" aria-label="روابط الموقع"><a href="../index.html">الروايات</a><a href="../genres.html">الأنواع</a><a href="../time.html">على قد وقتك</a><a href="../lessons.html">الدروس</a><a href="../find.html">بحث في النصوص</a><a href="../stats.html">الأرقام</a><a href="../my.html">مكتبتي</a><a href="../about.html">عن الكاتب</a><a href="../suggest.html">اقترح فكرة رواية</a></nav><p>رواية الـ٧ فصول — تأليف حمدي خالد</p><p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p><p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p><p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p></footer>
 
 </main>
-<a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
+<nav class="totop-nav" aria-label="أدوات الصفحة"><a class="totop" href="#" aria-label="إلى الأعلى">↑</a></nav>
 <script type="application/json" id="sc-novels">["11-bayt", "10-suwar", "09-mandoub", "08-tarabeza", "07-bard", "06-mizan", "05-tasfeeq", "04-miqas", "03-jumhur", "02-tabaq", "01-sawt", "12-maqad", "13-shaqqa", "14-athr", "15-hagar", "16-matar", "17-wasla", "23-taman", "24-dawr", "18-ayyam", "19-arabiya", "21-khetab", "22-sheta", "20-shaft", "25-riha", "26-qat3a", "27-daqayeq", "28-rasm", "29-soar", "45-e3zar", "22-jazeera", "46-raseed", "47-nahr", "17-bronze", "23-kilo", "37-hedoom", "18-mehal", "24-waqt", "38-bayt-yom", "19-nashra", "39-merath", "25-shughlana", "40-ta5yeer", "49-mokalma", "41-korsi", "42-ard-sada", "43-taram", "50-balagh", "44-leqaa", "51-mafsalat", "52-masna3", "53-habl", "54-habl-jabal", "55-saba", "56-korsi-sitr", "58-hares", "60-melh", "62-anwar", "64-sadd", "57-arabet", "59-zaffa", "61-hesab", "66-arbah", "68-maq3ad", "63-sheraa", "70-mowajjih", "65-saet", "72-aqfas", "67-qaaet", "69-meftah", "76-shehada", "71-rasael", "75-moallema", "77-ardey", "79-harara", "78-yoqas", "81-sada", "74-qafaz", "80-watar", "83-dalil", "82-lawh", "85-hessa", "87-kheima", "89-leila-safeya", "84-ghorfa-14", "86-amina", "88-jalsa", "91-sarir", "90-aqaba", "92-aqmesha", "94-elsawel", "96-kota", "98-rasif", "94-estudio", "95-hissa-binaia", "96-santimetrat", "104-smoke", "106-naghma", "108-qayd", "110-rasael-address", "112-asmaa-wrists", "114-rawi-kadab", "116-arbain", "105-alelba", "107-emraa-alf-bayt"]</script>
 <script src="../assets/site.js"></script>
 </body>

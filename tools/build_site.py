@@ -196,7 +196,7 @@ def topbar(prefix, active=""):
                     for href, label, key in NAV)
     return """<header class="topbar">
   <a class="brand" href="%(p)sindex.html">%(site)s</a>
-  <nav class="nav">%(links)s</nav>
+  <nav class="nav" aria-label="التنقل الرئيسي">%(links)s</nav>
   <button class="icon-btn rnd-btn" type="button" data-random data-prefix="%(p)s" aria-label="رواية عشوائية" title="رواية عشوائية">رواية عشوائية <span aria-hidden="true">✦</span></button>
   <button class="icon-btn theme-btn" type="button" aria-label="الوضع الليلي أو النهاري" title="الوضع الليلي/النهاري">☾</button>
 </header>""" % {"p": prefix, "site": SITE_TITLE, "links": links}
@@ -233,13 +233,14 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 %(extra)s</head>
 <body class="%(body_class)s">
 %(overlay)s
+<a class="skip" href="#main">تخطّى إلى النص</a>
 <div class="cursor-light" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 %(topbar)s
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 %(body)s
 </main>
-<a class="totop" href="#" aria-label="إلى الأعلى">↑</a>
+<nav class="totop-nav" aria-label="أدوات الصفحة"><a class="totop" href="#" aria-label="إلى الأعلى">↑</a></nav>
 <script type="application/json" id="sc-novels">%(slugs)s</script>
 <script src="%(p)sassets/site.js"></script>
 </body>
@@ -254,7 +255,7 @@ def foot(prefix=""):
     return ('<footer class="foot">'
             '<button class="act install" type="button" data-install hidden>أضف الموقع للشاشة الرئيسية</button>'
             '<span class="orn">✦</span>'
-            '<nav class="foot-nav">'
+            '<nav class="foot-nav" aria-label="روابط الموقع">'
             '<a href="%sindex.html">الروايات</a>'
             '<a href="%sgenres.html">الأنواع</a>'
             '<a href="%stime.html">على قد وقتك</a>'
