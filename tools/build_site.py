@@ -183,7 +183,8 @@ def display_order(novels):
 
 NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
        ("quotes.html", "اقتباسات", "quotes"), ("map.html", "الخريطة", "map"),
-       ("index.html#shelf", "كل الروايات", ""), ("stats.html", "الأرقام", "stats"),
+       ("index.html#shelf", "كل الروايات", ""), ("time.html", "على قد وقتك", "time"),
+       ("stats.html", "الأرقام", "stats"),
        ("my.html", "مكتبتي", "my"),
        ("about.html", "عن الكاتب", "about"),
        ("suggest.html", "اقترح فكرة", "suggest")]
@@ -256,6 +257,7 @@ def foot(prefix=""):
             '<nav class="foot-nav">'
             '<a href="%sindex.html">الروايات</a>'
             '<a href="%sgenres.html">الأنواع</a>'
+            '<a href="%stime.html">على قد وقتك</a>'
             '<a href="%sstats.html">الأرقام</a>'
             '<a href="%smy.html">مكتبتي</a>'
             '<a href="%sabout.html">عن الكاتب</a>'
@@ -265,7 +267,7 @@ def foot(prefix=""):
             '<p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p>'
             '<p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p>'
             '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
-            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
+            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
 
 
 # ---------------------------------------------------------------- home
@@ -1014,6 +1016,64 @@ def _iso_day(iso):
         return None
 
 
+def time_card(n, idx, mins):
+    return ('<div class="card-wrap reveal" style="--i:%d">\n'
+            '  <a class="card" href="n/%s.html">\n'
+            '    %s\n'
+            '    <h3>%s</h3>\n'
+            '    <p class="genre">%s</p>\n'
+            '    <span class="meta">%s دقيقة</span>\n'
+            '  </a>\n'
+            '</div>' % (idx, n["slug"], cover_block(n), esc(n["title"]),
+                        esc(genre_label(n)), ar_digits(mins)))
+
+
+def page_time(data):
+    rows = []
+    for n in display_order(data["novels"]):
+        w = 0
+        for c in n["chapters"]:
+            w += len(" ".join(read_chapter(c["file"])).split())
+        if n.get("closing"):
+            w += len(" ".join(read_chapter(n["closing"]["file"])).split())
+        if n.get("lesson"):
+            w += len(" ".join(read_chapter(n["lesson"]["file"])).split())
+        rows.append((max(1, round(w / 190)), w, n))
+    rows.sort(key=lambda r: (r[0], r[2]["title"]))
+
+    buckets = [
+        ("أقل من ٥٠ دقيقة", lambda m: m < 50, "أسرع روايات على الموقع — قعدة واحدة على مكتب أو في المواصلات."),
+        ("من ٥٠ لساعة", lambda m: 50 <= m < 60, "قعدة طويلة شوية، وبتخلص الرواية في يوم."),
+        ("أكتر من ساعة", lambda m: m >= 60, "الروايات الطويلة، لو عايز حاجة تسكنك كام يوم."),
+    ]
+    sections = []
+    for i, (label, test, note) in enumerate(buckets):
+        items = [r for r in rows if test(r[0])]
+        if not items:
+            continue
+        cards = "\n".join(time_card(n, j, mins) for j, (mins, _w, n) in enumerate(items))
+        sections.append("""  <section class="lib-sec">
+    <h2 class="lib-h">%s <em>%s</em></h2>
+    <p class="lib-note">%s</p>
+    <div class="shelf">
+%s
+    </div>
+  </section>""" % (label, novel_count(len(items)), note, cards))
+
+    body = """  <header class="page-head">
+    <p class="kicker">تصفح</p>
+    <h1 class="page-title">على قد وقتك</h1>
+    <p class="page-sub">%s مرتّبة على وقت القراءة: أقصرهم %s دقيقة وأطولهم %s دقيقة. الوقت محسوب على ١٩٠ كلمة في الدقيقة من نص الرواية نفسه، وبيتحدّث مع كل رواية جديدة.</p>
+  </header>
+%s
+  %s
+""" % (novel_count(len(rows)), ar_digits(rows[0][0]), ar_digits(rows[-1][0]),
+       "\n".join(sections), foot(""))
+    return page("على قد وقتك — %s" % SITE_TITLE,
+                "كل روايات حمدي خالد مرتّبة على وقت القراءة: روايات تنقرأ في نص ساعة، وأخرى في ساعة، وطويلة لأكتر من كده.",
+                body, active="time", canonical="time.html")
+
+
 def page_my(data):
     body = """  <header class="page-head">
     <p class="kicker">على الجهاز ده</p>
@@ -1262,7 +1322,7 @@ def write_qr(novels):
 def write_meta(data):
     novels = data["novels"]
     urls = ["index.html", "genres.html", "quotes.html", "map.html", "stats.html",
-            "my.html", "about.html", "suggest.html"] + \
+            "my.html", "time.html", "about.html", "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -1495,6 +1555,7 @@ def build():
         "genres.html": page_genres(data),
         "stats.html": page_stats(data),
         "my.html": page_my(data),
+        "time.html": page_time(data),
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),
         "quotes.html": page_quotes(data),
