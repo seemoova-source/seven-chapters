@@ -1321,5 +1321,7 @@
   document.addEventListener('selectionchange', schedule);
   document.addEventListener('mouseup', schedule);
   document.addEventListener('touchend', schedule);
-  window.addEventListener('scroll', function () { if (btn) drop(); }, { passive: true });
+  /* لو الصفحة اتحركت بنعيد التحقق بدل ما نشيل الزرار على طول —
+     على الموبايل تحديد النص غالبًا بيحرّك الصفحة شوية. */
+  window.addEventListener('scroll', function () { if (btn) schedule(); }, { passive: true });
 })();
