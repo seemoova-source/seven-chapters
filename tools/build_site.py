@@ -225,6 +225,7 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 %(og)s%(can)s<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="%(fav)s">
 <link rel="manifest" href="%(p)smanifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="%(site)s" href="%(base)s/feed.xml">
 <link rel="apple-touch-icon" href="%(p)sassets/icon-192.png">
 <link rel="preload" href="%(p)sassets/fonts/Amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="%(p)sassets/fonts/ArefRuqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -248,11 +249,12 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
 """ % {"overlay": overlay, "title": esc(title), "desc": esc(desc), "og": og, "can": can, "fav": FAVICON,
        "p": prefix, "extra": extra_head, "topbar": topbar(prefix, active), "body": body,
        "site": SITE_TITLE, "body_class": body_class, "ogtype": og_type,
-       "slugs": json.dumps(ALL_SLUGS, ensure_ascii=False)}
+       "slugs": json.dumps(ALL_SLUGS, ensure_ascii=False), "base": BASE_URL}
 
 
 def foot(prefix=""):
-    return ('<footer class="foot">'
+    rss = ('<a class="foot-rss" href="%sfeed.xml" type="application/rss+xml">تابع الجديد (RSS)</a>' % prefix)
+    return ('<footer class="foot">' + rss +
             '<button class="act install" type="button" data-install hidden>أضف الموقع للشاشة الرئيسية</button>'
             '<span class="orn">✦</span>'
             '<nav class="foot-nav" aria-label="روابط الموقع">'

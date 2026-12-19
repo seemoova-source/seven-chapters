@@ -664,6 +664,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .chap p,.lesson p{font-size:calc(clamp(1.06rem,1.1vw + .84rem,1.26rem) * var(--reader-scale,1))}
 
 /* تذييل */
+.foot-rss{display:inline-block;margin:0 0 10px;font-family:var(--ui);font-size:.66rem;
+  letter-spacing:.12em;color:var(--gold-deep);text-decoration:none;border:1px solid rgba(201,164,76,.35);
+  border-radius:999px;padding:5px 12px}
+.foot-rss:hover{color:var(--gold-hi);border-color:var(--gold)}
 .foot-nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0 12px}
 .foot-nav a{color:var(--muted);transition:.25s}
 .foot-nav a:hover{color:var(--gold-hi)}
