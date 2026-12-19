@@ -851,6 +851,28 @@
   /* ---------------- فورم الاقتراح: واتساب + إيميل ---------------- */
   var form = document.getElementById('suggest-form');
   if (form) {
+    /* ?report=1 — الصفحة دي كمان بتستقبل بلاغات الغلطات من جوه الفصل */
+    var rp = new URLSearchParams(location.search);
+    if (rp.get('report') === '1') {
+      var kick = document.querySelector('.kicker');
+      var h1 = document.querySelector('.page-title');
+      var sub = document.querySelector('.page-sub');
+      if (kick) kick.textContent = 'تصحيح';
+      if (h1) h1.textContent = 'بلّغ عن غلطة';
+      if (sub) sub.textContent = 'لو لقيت غلطة مطبعية أو جملة مش مظبوطة، ابعت مكانها وهنصلّحها. الرسالة بتروح للكاتب على واتساب.';
+      var ta = document.getElementById('sg-idea');
+      if (ta) {
+        ta.value = 'غلطة في رواية ' + (rp.get('novel') || '') +
+          '\nالفصل: ' + (rp.get('ch') || '') +
+          '\nالنص: «' + (rp.get('q') || '') + '»' +
+          '\nالغلطة: ';
+        setTimeout(function () { ta.focus(); }, 300);
+      }
+      var lab = ta && ta.closest ? ta.closest('label') : null;
+      if (lab && lab.firstChild && lab.firstChild.nodeType === 3) lab.firstChild.nodeValue = 'الغلطة';
+      var sb = form.querySelector('button[type="submit"]');
+      if (sb) sb.textContent = 'ابعت البلاغ على واتساب';
+    }
     var WA_PHONE = '201003469020';
     var note = document.getElementById('form-note');
     var mailLink = document.getElementById('sg-mail');
@@ -1380,10 +1402,24 @@
     b1.addEventListener('click', function () { var c = current(); if (c) doShare(c); else drop(); });
     var b2 = document.createElement('button');
     b2.type = 'button';
-    b2.innerHTML = '<span aria-hidden="true">＋</span> احفظ في مكتبتي';
+    b2.innerHTML = '<span aria-hidden="true">＋</span> احفظ';
     b2.addEventListener('click', function () { var c = current(); if (c) doSave(c); else drop(); });
+    var b3 = document.createElement('button');
+    b3.type = 'button';
+    b3.innerHTML = '<span aria-hidden="true">⚠</span> بلّغ عن غلطة';
+    b3.addEventListener('click', function () {
+      var c = current();
+      if (!c) { drop(); return; }
+      var novel = titleEl ? titleEl.textContent.trim() : '';
+      var h2 = c.sec.querySelector('h2');
+      var qs = '?report=1&novel=' + encodeURIComponent(novel) +
+        '&ch=' + encodeURIComponent(h2 ? h2.textContent.trim() : c.sec.id) +
+        '&q=' + encodeURIComponent(c.text.slice(0, 220));
+      location.href = '../suggest.html' + qs;
+    });
     bar.appendChild(b1);
     bar.appendChild(b2);
+    bar.appendChild(b3);
     document.body.appendChild(bar);
   }
 
