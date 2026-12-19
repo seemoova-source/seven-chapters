@@ -258,6 +258,7 @@ def foot(prefix=""):
             '<a href="%sindex.html">الروايات</a>'
             '<a href="%sgenres.html">الأنواع</a>'
             '<a href="%stime.html">على قد وقتك</a>'
+            '<a href="%sfind.html">بحث في النصوص</a>'
             '<a href="%sstats.html">الأرقام</a>'
             '<a href="%smy.html">مكتبتي</a>'
             '<a href="%sabout.html">عن الكاتب</a>'
@@ -267,7 +268,7 @@ def foot(prefix=""):
             '<p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p>'
             '<p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p>'
             '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
-            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
+            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
 
 
 # ---------------------------------------------------------------- home
@@ -367,6 +368,7 @@ def page_index(data):
       <input id="q" type="search" placeholder="ابحث بالاسم، بالنوع، أو بالموضوع…" aria-label="ابحث بالاسم، بالنوع، أو بالموضوع" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
       <ul class="sugg" id="sugg" role="listbox" aria-label="اقتراحات البحث" hidden></ul>
     </div>
+    <p class="find-link"><a href="find.html">تدوّر جوه نصوص الروايات نفسها؟ البحث في النصوص كلها ←</a></p>
     <div class="hero-acts">
       <button class="act primary" id="random-btn" type="button">رواية عشوائية <span aria-hidden="true">✦</span></button>
       <a class="act resume-top" id="resume-top" href="#" hidden>
@@ -1080,6 +1082,56 @@ def time_card(n, idx, mins):
                         esc(genre_label(n)), ar_digits(mins)))
 
 
+def write_find_index(data):
+    """فهرسين للبحث: عناوين الروايات والفصول (خفيف)، والنصوص كاملة (بيتحمّل عند الطلب)."""
+    novels = data["novels"]
+    heads, full = [], []
+    for n in novels:
+        hch, fch = [], []
+        entries = [("ch%d" % (i + 1), c["title"], c["file"]) for i, c in enumerate(n["chapters"])]
+        if n.get("closing"):
+            entries.append(("closing", n["closing"]["title"], n["closing"]["file"]))
+        if n.get("lesson"):
+            entries.append(("lesson", n["lesson"]["title"], n["lesson"]["file"]))
+        for cid, title, path in entries:
+            hch.append([cid, title])
+            paras = [p.strip() for p in read_chapter(path) if p.strip()]
+            fch.append([cid, title, paras])
+        heads.append([n["slug"], n["title"], hch])
+        full.append([n["slug"], n["title"], fch])
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    with open(os.path.join(ROOT, "data", "find.json"), "w", encoding="utf-8") as f:
+        json.dump({"novels": heads}, f, ensure_ascii=False, separators=(",", ":"))
+    ft = os.path.join(ROOT, "data", "fulltext")
+    os.makedirs(ft, exist_ok=True)
+    for slug, title, chs in full:
+        with open(os.path.join(ft, slug + ".json"), "w", encoding="utf-8") as f:
+            json.dump({"slug": slug, "title": title, "chapters": chs}, f,
+                      ensure_ascii=False, separators=(",", ":"))
+
+
+def page_find(data):
+    body = """  <header class="page-head">
+    <p class="kicker">بحث</p>
+    <h1 class="page-title">دوّر جوه النصوص</h1>
+    <p class="page-sub">اكتب كلمة أو اسم شخصية أو جملة قصيرة، وهتلاقيها في أي رواية وأي فصل. البحث بيغطي نصوص %s رواية كلها، مش العناوين بس.</p>
+  </header>
+
+  <div class="find-wrap">
+    <input id="fq" type="search" placeholder="اكتب كلمة، اسم، أو جملة…" autocomplete="off" spellcheck="false" aria-label="ابحث جوه نصوص الروايات">
+    <p class="find-stat" id="fstat" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="find-res" id="fres"></div>
+
+  <p class="find-hint">مش لاقي اللي بتدوّر عليه؟ جرّب كلمة واحدة بس، أو شوف <a href="time.html">الروايات على قد وقتك</a>.</p>
+  %s
+""" % (novel_count(len(data["novels"])), foot(""))
+    return page("دوّر جوه النصوص — %s" % SITE_TITLE,
+                "بحث في نص كل روايات حمدي خالد: اكتب كلمة أو اسم شخصية وتلاقي الفصل اللي فيه.",
+                body, active="", canonical="find.html", extra_head='<script src="assets/find.js" defer></script>\n')
+
+
 def page_time(data):
     rows = []
     for n in display_order(data["novels"]):
@@ -1374,7 +1426,7 @@ def write_qr(novels):
 def write_meta(data):
     novels = data["novels"]
     urls = ["index.html", "genres.html", "quotes.html", "map.html", "stats.html",
-            "my.html", "time.html", "about.html", "suggest.html"] + \
+            "my.html", "time.html", "find.html", "about.html", "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -1592,6 +1644,7 @@ def build():
     write_icons()
     write_qr(novels)
     write_meta(data)
+    write_find_index(data)
 
     for i, n in enumerate(ordered):
         prev_n = ordered[i - 1] if i > 0 else None
@@ -1608,6 +1661,7 @@ def build():
         "stats.html": page_stats(data),
         "my.html": page_my(data),
         "time.html": page_time(data),
+        "find.html": page_find(data),
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),
         "quotes.html": page_quotes(data),

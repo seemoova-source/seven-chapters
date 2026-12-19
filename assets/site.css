@@ -1178,3 +1178,29 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .week-pick .wk-more a{color:var(--gold-deep);text-decoration:none;border-bottom:1px dashed rgba(201,164,76,.35)}
 .week-pick .wk-more a:hover{color:var(--gold-hi)}
 @media print{.week-pick{display:none!important}}
+
+/* ---------- البحث في النصوص ---------- */
+.find-link{margin:14px 0 0;font-family:var(--ui);font-size:.7rem;letter-spacing:.04em;text-align:center}
+.find-link a{color:var(--gold-deep);text-decoration:none;border-bottom:1px dashed rgba(201,164,76,.35)}
+.find-link a:hover{color:var(--gold-hi)}
+.find-wrap{max-width:640px;margin:0 auto 18px}
+.find-wrap input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:6px;
+  border:1px solid var(--line);background:rgba(0,0,0,.32);color:var(--ink);
+  font-family:var(--ui);font-size:1rem}
+.find-wrap input::placeholder{color:rgba(201,164,76,.55)}
+.find-wrap input:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 2px rgba(201,164,76,.13)}
+.find-stat{margin:10px 2px 0;font-family:var(--ui);font-size:.7rem;letter-spacing:.08em;color:var(--muted);min-height:1.2em}
+.find-res{max-width:640px;margin:0 auto}
+.fr-sec{margin:0 0 26px}
+.fr-sec h2{margin:0 0 12px;font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--gold)}
+.fr-sec h2 em{font-family:var(--ui);font-style:normal;font-size:.64rem;letter-spacing:.14em;color:var(--muted);margin-inline-start:8px}
+.fr{display:block;padding:11px 12px;margin:0 0 8px;border:1px solid var(--line);border-radius:5px;
+  text-decoration:none;color:inherit;background:rgba(201,164,76,.03)}
+.fr:hover{border-color:var(--gold-deep);background:rgba(201,164,76,.07)}
+.fr b{display:block;font-weight:400;font-size:.92rem;line-height:1.9;color:var(--ink-2)}
+.fr span{display:block;margin-top:4px;font-family:var(--ui);font-size:.64rem;letter-spacing:.1em;color:var(--copper)}
+.fr-t b{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--gold)}
+.fr mark{background:rgba(201,164,76,.28);color:#fff2cf;border-radius:2px;padding:0 2px}
+.fr-none{margin:0;font-family:var(--ui);font-size:.8rem;color:var(--muted)}
+.find-hint{max-width:640px;margin:26px auto 0;font-family:var(--ui);font-size:.72rem;color:var(--muted);text-align:center}
+.find-hint a{color:var(--gold-deep)}
