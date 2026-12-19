@@ -571,8 +571,9 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
             '<section class="chap reveal" style="--i:0" id="ch%d" data-chapter="%d">\n'
             '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em>'
             '<button class="say" type="button" data-say="ch%d" aria-label="اسمع الفصل بصوت">♪ اسمع الفصل</button></div>\n%s\n'
-            '<nav class="chapnav">%s</nav>\n</section>'
-            % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, ps, "".join(nav)))
+            '<nav class="chapnav" aria-label="التنقل بعد فصل %s">%s</nav>\n</section>'
+            % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, ps,
+               esc(c["title"]), "".join(nav)))
     secs = "\n\n".join(secs)
 
     if novel.get("closing"):
@@ -584,7 +585,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
             cnav += '<a class="next" href="#lesson"><span>وبعدها</span><b>%s</b></a>' % esc(novel["lesson"]["title"])
         secs += ('\n\n<section class="chap closing reveal" id="closing">\n'
                  '<div class="h"><span>الخاتمة</span><h2>%s</h2><em>%s</em></div>\n%s\n'
-                 '<nav class="chapnav">%s</nav>\n</section>'
+                 '<nav class="chapnav" aria-label="التنقل بعد الخاتمة">%s</nav>\n</section>'
                  % (esc(novel["closing"]["title"]), ORNAMENT, cps, cnav))
 
     if novel.get("lesson"):
