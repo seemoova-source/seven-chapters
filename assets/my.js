@@ -86,6 +86,14 @@
       (data.novels || []).forEach(function (n) {
         MAP[n.slug] = { title: n.title, genre: n.genre, cover: n.cover, chapters: (n.chapters || []).length };
       });
+      var total = (data.novels || []).length;
+      var readN = done.length;
+      var totalEl = document.getElementById('lib-total');
+      if (totalEl && total > 0) {
+        var pc = Math.round((readN / total) * 100);
+        totalEl.innerHTML = 'قريت <b>' + ar(readN) + '</b> من ' + ar(total) + ' رواية — <b>' + ar(pc) + '٪</b> من المكتبة';
+        totalEl.hidden = false;
+      }
       fill('lib-resume', resume, 'مفيش رواية بدأتها ولسه مخلّصتهاش. <a href="index.html#shelf">اختار رواية من المكتبة</a> وابدأ.');
       fill('lib-fav', favs.map(function (s) { return { slug: s }; }), 'لسه مضفتش حاجة للمفضلة. دوس ☆ تحت أي رواية وهيظهر هنا.');
       fill('lib-done', done, 'لسه مسجلتش رواية إنك خلّصتها. جوه أي رواية دوس «تمت القراءة».');

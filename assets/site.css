@@ -1144,6 +1144,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 @media (max-width:560px){.more-grid{grid-template-columns:repeat(3,1fr);gap:8px}.more-t{font-size:.8rem}}
 
 /* ---------------- مكتبتي ---------------- */
+.lib-total{margin:18px 0 0;font-family:var(--ui);font-size:.78rem;letter-spacing:.02em;color:var(--muted)}
+.lib-total b{color:var(--gold-hi);font-weight:600}
 .lib-sec{margin:clamp(28px,4.4vw,44px) 0 0}
 .lib-h{margin:0 0 4px;display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:400;
   font-size:clamp(1.05rem,2.6vw,1.32rem);color:var(--gold-hi);letter-spacing:.01em}

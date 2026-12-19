@@ -184,6 +184,7 @@ def display_order(novels):
 NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
        ("quotes.html", "اقتباسات", "quotes"), ("map.html", "الخريطة", "map"),
        ("index.html#shelf", "كل الروايات", ""), ("stats.html", "الأرقام", "stats"),
+       ("my.html", "مكتبتي", "my"),
        ("about.html", "عن الكاتب", "about"),
        ("suggest.html", "اقترح فكرة", "suggest")]
 
@@ -256,6 +257,7 @@ def foot(prefix=""):
             '<a href="%sindex.html">الروايات</a>'
             '<a href="%sgenres.html">الأنواع</a>'
             '<a href="%sstats.html">الأرقام</a>'
+            '<a href="%smy.html">مكتبتي</a>'
             '<a href="%sabout.html">عن الكاتب</a>'
             '<a href="%ssuggest.html">اقترح فكرة رواية</a>'
             '</nav>'
@@ -263,7 +265,7 @@ def foot(prefix=""):
             '<p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p>'
             '<p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p>'
             '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
-            '</footer>' % (prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
+            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
 
 
 # ---------------------------------------------------------------- home
@@ -1012,6 +1014,41 @@ def _iso_day(iso):
         return None
 
 
+def page_my(data):
+    body = """  <header class="page-head">
+    <p class="kicker">على الجهاز ده</p>
+    <h1 class="page-title">مكتبتي</h1>
+    <p class="page-sub">الروايات اللي ضفتها للمفضلة، واللي خلّصتها، واللي وقفت في نصها. كله محفوظ على المتصفح اللي بتقرا منه، مش على السيرفر.</p>
+    <p class="lib-total" id="lib-total" hidden></p>
+  </header>
+
+  <p class="lib-empty" id="lib-error" hidden>مش قادر أحمّل بيانات الروايات دلوقتي. حدّث الصفحة أو جرّب من نت أحسن.</p>
+
+  <section class="lib-sec">
+    <h2 class="lib-h">كمّل قراءة <em id="lib-resume-n"></em></h2>
+    <div class="shelf" id="lib-resume" hidden></div>
+    <p class="lib-empty" id="lib-resume-empty" hidden></p>
+  </section>
+
+  <section class="lib-sec">
+    <h2 class="lib-h">المفضلة <em id="lib-fav-n"></em></h2>
+    <div class="shelf" id="lib-fav" hidden></div>
+    <p class="lib-empty" id="lib-fav-empty" hidden></p>
+  </section>
+
+  <section class="lib-sec">
+    <h2 class="lib-h">خلّصتها <em id="lib-done-n"></em></h2>
+    <div class="shelf" id="lib-done" hidden></div>
+    <p class="lib-empty" id="lib-done-empty" hidden></p>
+  </section>
+
+  %s""" % foot("")
+    return page("مكتبتي — %s" % SITE_TITLE,
+                "مكتبتك انت: الروايات اللي ضفتها للمفضلة، واللي خلّصتها، واللي وقفت في نصها — محفوظة على المتصفح اللي بتقرا منه.",
+                body, active="my", canonical="my.html",
+                extra_head='<script src="assets/my.js" defer></script>\n')
+
+
 def page_stats(data):
     novels = display_order(data["novels"])
     per_novel = []
@@ -1225,7 +1262,7 @@ def write_qr(novels):
 def write_meta(data):
     novels = data["novels"]
     urls = ["index.html", "genres.html", "quotes.html", "map.html", "stats.html",
-            "about.html", "suggest.html"] + \
+            "my.html", "about.html", "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -1457,6 +1494,7 @@ def build():
         "index.html": page_index(data),
         "genres.html": page_genres(data),
         "stats.html": page_stats(data),
+        "my.html": page_my(data),
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),
         "quotes.html": page_quotes(data),
