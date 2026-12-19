@@ -65,6 +65,67 @@
   }
 
 
+
+  /* ---------- نسخة احتياطية: تنزيل/استيراد مكتبة القارئ ---------- */
+  function status(msg) {
+    var el = document.getElementById('lib-io-status');
+    if (el) el.textContent = msg || '';
+  }
+
+  function exportLibrary() {
+    var data = { v: 1, at: new Date().toISOString(), app: 'seven-chapters', keys: {} };
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('sc-') === 0) {
+        try { data.keys[k] = JSON.parse(localStorage.getItem(k)); }
+        catch (e) { data.keys[k] = localStorage.getItem(k); }
+      }
+    }
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'مكتبتي-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 3000);
+    status('نزّلت نسخة من مكتبتك — احتفظ بالملف في مكان آمن.');
+  }
+
+  function importLibrary(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data;
+      try { data = JSON.parse(String(reader.result)); } catch (e) { status('الملف ده مش نسخة صالحة.'); return; }
+      if (!data || data.app !== 'seven-chapters' || !data.keys) { status('الملف ده مش نسخة من مكتبة الموقع.'); return; }
+      var merged = 0;
+      Object.keys(data.keys).forEach(function (k) {
+        if (k.indexOf('sc-') !== 0) return;
+        var incoming = data.keys[k];
+        var current;
+        try { current = JSON.parse(localStorage.getItem(k)); } catch (e) { current = null; }
+        var out = incoming;
+        if (Array.isArray(current) && Array.isArray(incoming)) {
+          out = current.slice();
+          incoming.forEach(function (x) {
+            var dup = out.some(function (y) { return JSON.stringify(y) === JSON.stringify(x); });
+            if (!dup) out.push(x);
+          });
+        } else if (current && typeof current === 'object' && incoming && typeof incoming === 'object' && !Array.isArray(current)) {
+          out = current;
+          Object.keys(incoming).forEach(function (kk) { if (!(kk in out)) out[kk] = incoming[kk]; });
+        } else if (current != null) {
+          return;
+        }
+        try { localStorage.setItem(k, JSON.stringify(out)); merged++; } catch (e) {}
+      });
+      status(merged ? 'اتضمّنت ' + ar(merged) + ' حاجة من النسخة. الصفحة هتتحدّث دلوقتي…' : 'مفيش حاجة جديدة في النسخة.');
+      if (merged) setTimeout(function () { location.reload(); }, 1200);
+    };
+    reader.onerror = function () { status('مش قادر أقرا الملف.'); };
+    reader.readAsText(file);
+  }
+
   function renderQuotes() {
     var sec = document.getElementById('lib-quotes-sec');
     var box = document.getElementById('lib-quotes');
@@ -131,6 +192,12 @@
       fill('lib-fav', favs.map(function (s) { return { slug: s }; }), 'لسه مضفتش حاجة للمفضلة. دوس ☆ تحت أي رواية وهيظهر هنا.');
       fill('lib-done', done, 'لسه مسجلتش رواية إنك خلّصتها. جوه أي رواية دوس «تمت القراءة».');
       renderQuotes();
+      var exBtn = document.getElementById('lib-export');
+      if (exBtn) exBtn.addEventListener('click', exportLibrary);
+      var imInput = document.getElementById('lib-import-file');
+      if (imInput) imInput.addEventListener('change', function () {
+        if (imInput.files && imInput.files[0]) importLibrary(imInput.files[0]);
+      });
     })
     .catch(function () {
       var box = document.getElementById('lib-error');

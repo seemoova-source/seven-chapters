@@ -1206,6 +1206,17 @@ def page_my(data):
     <p class="lib-empty" id="lib-done-empty" hidden></p>
   </section>
 
+  <section class="lib-sec">
+    <h2 class="lib-h">نسخة احتياطية</h2>
+    <p class="lib-note">مكتبتك (المفضلة، اللي خلّصته، واقتباساتك) محفوظة على المتصفح ده بس. نزّل نسخة منها لو عايز تنقلها لجهاز تاني أو تحتفظ بيها.</p>
+    <div class="lib-io">
+      <button type="button" class="act" id="lib-export">نزّل نسخة من مكتبتي</button>
+      <label class="act" for="lib-import-file">استورد نسخة</label>
+      <input type="file" id="lib-import-file" accept="application/json,.json" hidden>
+    </div>
+    <p class="lib-note" id="lib-io-status" role="status" aria-live="polite"></p>
+  </section>
+
   <section class="lib-sec" id="lib-quotes-sec" hidden>
     <h2 class="lib-h">اقتباساتي <em id="lib-quotes-n"></em></h2>
     <p class="lib-note">الجمل اللي حددتها وحفظتها وانت بتقرأ. دوس على أي واحدة تروح للفصل بتاعها.</p>
