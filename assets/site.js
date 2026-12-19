@@ -1254,3 +1254,72 @@
     if (foot) host.insertBefore(sec, foot); else host.appendChild(sec);
   }).catch(function () {});
 })();
+
+/* ---------- شارك اقتباس من نص الرواية ----------
+   بتحدد أي جملة في الفصل، يظهر زرار «شارك الاقتباس»، وبياخد الاقتباس
+   مع اسم الرواية ولينك الفصل نفسه. لو الجهاز مش بيدعم المشاركة، بيتنسخ. */
+(function () {
+  'use strict';
+  var titleEl = document.querySelector('.n-title');
+  if (!document.querySelector('.chap')) return;
+  var btn = null;
+
+  function myToast(msg) {
+    var t = document.createElement('div');
+    t.className = 'qshare-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2800);
+  }
+
+  function drop() { if (btn) { btn.remove(); btn = null; } }
+
+  function current() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var text = String(sel).replace(/\s+/g, ' ').trim();
+    if (text.length < 25 || text.length > 420) return null;
+    var node = sel.anchorNode;
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    var sec = el && el.closest ? el.closest('section.chap') : null;
+    if (!sec || !sec.id) return null;
+    return { text: text, sec: sec };
+  }
+
+  function share() {
+    var cur = current();
+    if (!cur) { drop(); return; }
+    var novel = titleEl ? titleEl.textContent.trim() : document.title;
+    var url = location.origin + location.pathname + '#' + cur.sec.id;
+    var payload = '«' + cur.text + '»\n— من رواية ' + novel + ' لـحمدي خالد\n' + url;
+    if (navigator.share) {
+      navigator.share({ title: novel, text: payload, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(payload).then(function () {
+        myToast('اتنسخ الاقتباس مع لينك الفصل — الصقه في واتساب أو أي مكان');
+      }, function () { myToast('مش قادر أنسخ — حدد النص وانسخه بإيدك'); });
+    } else {
+      myToast('مش قادر أنسخ — حدد النص وانسخه بإيدك');
+    }
+    drop();
+  }
+
+  function update() {
+    var cur = current();
+    if (!cur) { drop(); return; }
+    if (btn) return;
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'qshare';
+    btn.innerHTML = '<span aria-hidden="true">❝</span> شارك الاقتباس';
+    btn.addEventListener('click', share);
+    document.body.appendChild(btn);
+  }
+
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(update, 180); }
+  document.addEventListener('selectionchange', schedule);
+  document.addEventListener('mouseup', schedule);
+  document.addEventListener('touchend', schedule);
+  window.addEventListener('scroll', function () { if (btn) drop(); }, { passive: true });
+})();

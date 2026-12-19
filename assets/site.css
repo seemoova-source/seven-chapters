@@ -1204,3 +1204,17 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .fr-none{margin:0;font-family:var(--ui);font-size:.8rem;color:var(--muted)}
 .find-hint{max-width:640px;margin:26px auto 0;font-family:var(--ui);font-size:.72rem;color:var(--muted);text-align:center}
 .find-hint a{color:var(--gold-deep)}
+
+/* ---------- شارك اقتباس ---------- */
+.qshare{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:70;
+  display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;
+  border:1px solid var(--gold-deep);background:rgba(18,14,10,.96);color:var(--gold-hi);
+  font-family:var(--ui);font-size:.8rem;letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.qshare span{font-size:1rem;line-height:1}
+.qshare:active{transform:translateX(-50%) scale(.97)}
+.qshare-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:80;
+  max-width:88vw;padding:11px 16px;border-radius:12px;background:rgba(24,19,12,.97);
+  border:1px solid rgba(201,164,76,.45);color:#f0e4c6;font-family:var(--ui);font-size:.76rem;
+  line-height:1.7;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media print{.qshare,.qshare-toast{display:none!important}}
