@@ -182,7 +182,7 @@ def display_order(novels):
 # ---------------------------------------------------------------- chrome
 
 NAV = [("index.html", "الرئيسية", "home"), ("genres.html", "الأنواع", "genres"),
-       ("quotes.html", "اقتباسات", "quotes"), ("map.html", "الخريطة", "map"),
+       ("quotes.html", "اقتباسات", "quotes"), ("lessons.html", "الدروس", "lessons"), ("map.html", "الخريطة", "map"),
        ("index.html#shelf", "كل الروايات", ""), ("time.html", "على قد وقتك", "time"),
        ("stats.html", "الأرقام", "stats"),
        ("my.html", "مكتبتي", "my"),
@@ -258,6 +258,7 @@ def foot(prefix=""):
             '<a href="%sindex.html">الروايات</a>'
             '<a href="%sgenres.html">الأنواع</a>'
             '<a href="%stime.html">على قد وقتك</a>'
+            '<a href="%slessons.html">الدروس</a>'
             '<a href="%sfind.html">بحث في النصوص</a>'
             '<a href="%sstats.html">الأرقام</a>'
             '<a href="%smy.html">مكتبتي</a>'
@@ -268,7 +269,7 @@ def foot(prefix=""):
             '<p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p>'
             '<p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p>'
             '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
-            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
+            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
 
 
 # ---------------------------------------------------------------- home
@@ -1136,6 +1137,69 @@ def page_find(data):
                 body, active="", canonical="find.html", extra_head='<script src="assets/find.js" defer></script>\n')
 
 
+def page_lessons(data):
+    novels = display_order(data["novels"])
+    items = []
+    for n in novels:
+        les = n.get("lesson")
+        if not les:
+            continue
+        paras = read_chapter(les["file"])
+        first = ""
+        for p in paras:
+            t = p.strip()
+            if len(t) > 40 and not is_dlg(t):
+                first = t
+                break
+        if not first and paras:
+            first = paras[0].strip()
+        if len(first) > 200:
+            cut = first[:200]
+            sp = cut.rfind(" ")
+            first = (cut[:sp] if sp > 120 else cut).rstrip("،,.") + "…"
+        items.append((n, first))
+    cards = "\n".join(
+        '<a class="lesson-card reveal" href="n/%s.html#lesson" data-text="%s %s %s">'
+        '<p class="lc-k">%s</p>'
+        '<h2>%s</h2>'
+        '<p class="lc-q">%s</p>'
+        '<span class="lc-go">اقرا الدرس كامل ←</span></a>'
+        % (n["slug"], esc(n["title"]), esc(genre_label(n)), esc(first),
+           esc(genre_label(n)), esc(n["title"]), esc(first))
+        for n, first in items)
+    body = """  <header class="page-head">
+    <p class="kicker">الدروس</p>
+    <h1 class="page-title">الدرس اللي بيطلع من كل حكاية</h1>
+    <p class="page-sub">كل رواية من %s رواية بتقف بعد آخر فصل وتقول الحاجة اللي اتعلّمناها من الحكاية. دي كل الدروس في مكان واحد.</p>
+  </header>
+
+  <div class="lesson-search">
+    <input id="lq" type="search" placeholder="دوّر في الدروس…" aria-label="ابحث في الدروس" autocomplete="off">
+    <p class="find-stat" id="lst" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="lesson-grid" id="lgrid">
+%s
+  </div>
+  <p class="nores" id="lnores" hidden>مفيش درس فيه الكلمة دي.</p>
+
+  %s
+""" % (novel_count(len(data["novels"])), cards, foot(""))
+    extra = ("<script>document.addEventListener('DOMContentLoaded',function(){var q=document.getElementById('lq'),g=document.getElementById('lgrid'),"
+             "st=document.getElementById('lst'),no=document.getElementById('lnores');if(!q||!g)return;"
+             "var cards=[].slice.call(g.querySelectorAll('.lesson-card'));"
+             "function norm(t){return (t||'').replace(/[\\u064B-\\u0652\\u0670\\u0640]/g,'')"
+             ".replace(/[أإآٱ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ة/g,'ه').replace(/\\s+/g,' ').trim()}"
+             "cards.forEach(function(c){c.setAttribute('data-n',norm(c.getAttribute('data-text')))});"
+             "function run(){var t=norm(q.value);var n=0;cards.forEach(function(c){"
+             "var ok=!t||c.getAttribute('data-n').indexOf(t)>-1;c.style.display=ok?'':'none';if(ok)n++;});"
+             "if(no)no.hidden=n>0;if(st)st.textContent=t?(n+' نتيجة'):'';}"
+             "q.addEventListener('input',run);});</script>")
+    return page("الدروس المستفادة من كل رواية — %s" % SITE_TITLE,
+                "كل درس مستفاد من روايات حمدي خالد في صفحة واحدة: اقرا الخلاصة وافتح الدرس كامل.",
+                body, active="lessons", canonical="lessons.html", extra_head=extra + "\n")
+
+
 def page_time(data):
     rows = []
     for n in display_order(data["novels"]):
@@ -1453,7 +1517,7 @@ def write_qr(novels):
 def write_meta(data):
     novels = data["novels"]
     urls = ["index.html", "genres.html", "quotes.html", "map.html", "stats.html",
-            "my.html", "time.html", "find.html", "about.html", "suggest.html"] + \
+            "my.html", "time.html", "find.html", "lessons.html", "about.html", "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -1689,6 +1753,7 @@ def build():
         "my.html": page_my(data),
         "time.html": page_time(data),
         "find.html": page_find(data),
+        "lessons.html": page_lessons(data),
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),
         "quotes.html": page_quotes(data),
