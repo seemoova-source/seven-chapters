@@ -1142,3 +1142,16 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .more-t{font-family:var(--serif);font-size:.95rem;line-height:1.5}
 .more-g{color:var(--gold);font-size:.72rem}
 @media (max-width:560px){.more-grid{grid-template-columns:repeat(3,1fr);gap:8px}.more-t{font-size:.8rem}}
+
+/* ---------------- مكتبتي ---------------- */
+.lib-sec{margin:clamp(28px,4.4vw,44px) 0 0}
+.lib-h{margin:0 0 4px;display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:400;
+  font-size:clamp(1.05rem,2.6vw,1.32rem);color:var(--gold-hi);letter-spacing:.01em}
+.lib-h em{font-style:normal;font-family:var(--ui);font-size:.72rem;letter-spacing:.02em;color:var(--muted);
+  border:1px solid var(--line);background:rgba(201,164,76,.07);border-radius:999px;padding:1px 9px;line-height:1.9}
+.lib-h em:empty{display:none}
+.lib-empty{margin:14px 0 0;padding:16px 20px;border:1px dashed var(--line-2);border-radius:14px;
+  background:rgba(201,164,76,.04);color:var(--ink-2);font-family:var(--ui);font-size:.82rem;line-height:1.9}
+.lib-empty a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.lib-pct{display:block;width:56%;height:3px;margin:10px auto 0;border-radius:2px;background:rgba(201,164,76,.18)}
+.lib-pct b{display:block;height:100%;border-radius:2px;background:var(--gold)}
