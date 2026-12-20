@@ -1314,6 +1314,3 @@ html[data-readwide]{--measure:44rem}
   font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.3rem}
 .fam-h span{font-size:1rem;color:var(--gold-deep);margin-inline-end:8px}
 .fam-h em{font-family:var(--ui);font-style:normal;font-size:.62rem;letter-spacing:.12em;color:var(--muted);margin-inline-start:10px}
-
-/* «روايات شبهها»: ٣ روايات من نفس النوع آخر كل رواية */
-.next-story .latest-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px auto 0;max-width:560px}

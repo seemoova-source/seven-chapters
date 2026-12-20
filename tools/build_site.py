@@ -530,26 +530,6 @@ def next_story_html(pick):
             '  </section>\n' % (pick["slug"], esc(pick["title"]), esc(genre_label(pick))))
 
 
-def related_html(novel, novels, ordered):
-    """٣ روايات من نفس النوع تحت كل رواية — بدل اقتراح واحد بس."""
-    genre = (novel.get("genre") or "").strip()
-    if not genre:
-        return ""
-    same = [n for n in ordered if n["slug"] != novel["slug"] and (n.get("genre") or "").strip() == genre]
-    if len(same) < 2:
-        return ""
-    # ترتيب ثابت بس متغيّر حسب الرواية، عشان نفس الروايات متظهرش دايمًا
-    idx = [n["slug"] for n in novels].index(novel["slug"]) if novel["slug"] in [n["slug"] for n in novels] else 0
-    start = idx % len(same)
-    picks = (same[start:] + same[:start])[:3]
-    cards = "".join('<a class="mini" href="%s.html">%s<span>%s</span></a>'
-                    % (p["slug"], cover_block(p, "../"), esc(p["title"])) for p in picks)
-    return ('  <section class="next-story" aria-label="روايات شبهها">\n'
-            '    <p class="ns-k">روايات شبهها — %s</p>\n'
-            '    <div class="latest-row">%s</div>\n'
-            '  </section>\n' % (esc(genre_label(novel)), cards))
-
-
 GENERIC_TAGLINE = re.compile(r"^(تأليف\s+)?حمدي خالد\.?$")
 
 
@@ -578,7 +558,7 @@ def novel_desc(novel, site, chapters, words):
     return "%s من %s فصول، تأليف %s." % (genre, ar_words(len(chapters)), site["author"])
 
 
-def page_novel(novel, prev_n, next_n, site, pick=None, related=None):
+def page_novel(novel, prev_n, next_n, site, pick=None):
     chapters = novel["chapters"]
     ded = "<br>".join(esc(d) for d in novel.get("dedication", []))
     words = 0
@@ -753,7 +733,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None, related=None):
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
-       "pager": "".join(pager), "nextstory": related or next_story_html(pick), "foot": foot("../")}
+       "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
     ld = {
         "@context": "https://schema.org",
@@ -1958,9 +1938,8 @@ def build():
         prev_n = ordered[i - 1] if i > 0 else None
         next_n = ordered[i + 1] if i + 1 < len(ordered) else None
         pick, _kind = suggest_next(n, novels, ordered)
-        related = related_html(n, novels, ordered)
         with open(os.path.join(ROOT, "n", n["slug"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(page_novel(n, prev_n, next_n, site, pick, related))
+            f.write(page_novel(n, prev_n, next_n, site, pick))
 
     n_redirects = write_redirects(novels)
 
