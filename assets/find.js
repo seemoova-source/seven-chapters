@@ -25,6 +25,23 @@
       esc(text.slice(i + needle.length));
   }
 
+  /* لينك نتيجة البحث بيفتح الفصل عند الجملة نفسها: بنبعت مقطع من النص
+     كـ text fragment، والمتصفح بيعمل سكرول ويعلّم عليه. لو المتصفح ما دعمهوش،
+     بيرجع للينك العادي (#chN) ويفتح أول الفصل. */
+  function frag(orig, term) {
+    var words = String(orig || '').split(/\s+/);
+    var first = term.split(' ')[0];
+    var at = -1;
+    for (var i = 0; i < words.length; i++) {
+      if (norm(words[i]).indexOf(first) > -1) { at = i; break; }
+    }
+    var pick = at < 0 ? words.slice(0, 8) : words.slice(Math.max(0, at - 2), at + 6);
+    var snip = pick.join(' ').replace(/[\-\u2010-\u2015]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!snip) return '';
+    if (snip.length > 80) snip = snip.slice(0, 80);
+    return ':~:text=' + encodeURIComponent(snip);
+  }
+
   var titles = null;        // [[slug,title,[[chId,chTitle]]]]
   var cache = {};           // slug -> [[chId, chTitle, [normPara]]]
   var raw = {};             // slug -> [[chId, chTitle, [para]]]
@@ -132,7 +149,7 @@
             total++;
             if (shownHere < 3 && body.length < 60) {
               shownHere++;
-              body.push('<a class="fr" href="n/' + slug + '.html#' + c[0] + '">' +
+              body.push('<a class="fr" href="n/' + slug + '.html#' + c[0] + frag(orig[i], term) + '">' +
                 '<b>' + mark(orig[i] || '', term) + '</b>' +
                 '<span>' + esc(n[1]) + ' · ' + esc(c[1]) + '</span></a>');
             }
