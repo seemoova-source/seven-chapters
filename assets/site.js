@@ -966,6 +966,30 @@
     }
   })();
 
+  /* ---------------- البحث في الاقتباسات ---------------- */
+  var qq = document.getElementById('qq');
+  var qgrid = document.getElementById('qgrid');
+  if (qq && qgrid) {
+    var qcards = [].slice.call(qgrid.querySelectorAll('.qcard'));
+    var qstat = document.getElementById('qstat');
+    var qnone = document.getElementById('qnone');
+    var qnorm = function (t) {
+      return (t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا')
+        .replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ').trim().toLowerCase();
+    };
+    qq.addEventListener('input', function () {
+      var t = qnorm(qq.value.trim()), n = 0;
+      qcards.forEach(function (c) {
+        var ok = !t || qnorm(c.textContent).indexOf(t) > -1;
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      if (qstat) qstat.textContent = arNum(n) + ' اقتباس';
+      if (qnone) qnone.hidden = n > 0;
+    });
+  }
+
   /* ---------------- اقتراحات البحث الفوري ---------------- */
   var suggBox = document.getElementById('sugg');
   if (q && suggBox && cardsAll.length) {

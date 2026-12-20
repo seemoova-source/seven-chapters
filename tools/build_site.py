@@ -1102,13 +1102,19 @@ def page_quotes(data):
     <p class="page-sub">%s، جملة من كل رواية بنصها. اضغط «كارت المشاركة» يطلع لك الكارت جاهز.</p>
   </header>
 
-  <div class="qgrid">
+  <div class="find-wrap qfind">
+    <input id="qq" type="search" placeholder="دوّر في الاقتباسات بكلمة أو باسم رواية…" autocomplete="off" spellcheck="false" aria-label="ابحث في الاقتباسات">
+    <p class="find-stat" id="qstat" role="status" aria-live="polite">%s اقتباس</p>
+  </div>
+
+  <div class="qgrid" id="qgrid">
     %s
   </div>
+  <p class="nores" id="qnone" hidden>مفيش اقتباس فيه الكلمة دي — جرّب كلمة أقصر.</p>
 %s
 
   %s
-""" % (novel_count(len(cards)), "\n    ".join(cards), modal, foot(""))
+""" % (novel_count(len(cards)), ar_digits(len(novels)), "\n    ".join(cards), modal, foot(""))
     return page("اقتباسات — %s" % SITE_TITLE,
                 "اقتباسات من روايات %s، جملة من كل رواية بنصها." % data["site"]["author"],
                 body, active="quotes", canonical="quotes.html")
@@ -2079,10 +2085,14 @@ def build():
             '    <atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>\n'
             '    <description>%s</description>\n'
             '    <language>ar</language>\n'
+            '    <lastBuildDate>%s</lastBuildDate>\n'
+            '    <ttl>720</ttl>\n'
             '%s\n'
             '  </channel>\n'
             '</rss>\n'
-            % (esc(site["title"]), BASE_URL, BASE_URL, esc(site.get("intro", "")), "\n".join(items)))
+            % (esc(site["title"]), BASE_URL, BASE_URL, esc(site.get("intro", "")),
+               rfc822(max(dates.values())) if dates else "",
+               "\n".join(items)))
     with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(feed)
 
