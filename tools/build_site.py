@@ -343,6 +343,7 @@ def page_index(data):
     for g in genres[:10]:
         tabs.append('<button type="button" data-genre="%s">%s <i>%s</i></button>' % (esc(g), esc(genre_name(g)), ar_digits(gc[g])))
     tabs.append('<button type="button" data-genre="__fav">المفضلة <i>☆</i></button>')
+    tabs.append('<button type="button" data-genre="__read" hidden>بدأتها <i>▶</i></button>')
     tabs.append('<a class="tab-more" href="genres.html">كل الأنواع <i>%s</i></a>' % ar_digits(len(genres)))
     tabs = "\n      ".join(tabs)
 
@@ -1755,9 +1756,10 @@ def write_meta(data):
     sw = """/* رواية الـ٧ فصول — service worker
    يخزّن الموقع وكل فصل يفتحه القارئ، عشان يكمّل قراءة من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
-const CACHE = 'seven-chapters-v5';
+const CACHE = 'seven-chapters-v6';
 const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
-  './stats.html', './quotes.html', './map.html', './manifest.webmanifest',
+  './stats.html', './quotes.html', './map.html', './downloads.html', './find.html',
+  './lessons.html', './my.html', './time.html', './manifest.webmanifest',
   './assets/site.css', './assets/site.js', './assets/fonts.css',
   './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png'];
 

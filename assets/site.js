@@ -723,7 +723,8 @@
       var g = c.getAttribute('data-genre') || '';
       var s = c.getAttribute('data-slug') || '';
       var okGenre = state.genre === 'all' ? true :
-        state.genre === '__fav' ? isFav(s) : g === state.genre;
+        state.genre === '__fav' ? isFav(s) :
+        state.genre === '__read' ? (c.getAttribute('data-read') || '') !== '' : g === state.genre;
       var hay = norm((c.getAttribute('data-title') || '') + ' ' + g + ' ' +
         (c.getAttribute('data-topics') || '') + ' ' + c.textContent);
       var okText = !state.text || hay.indexOf(state.text) > -1;
@@ -771,6 +772,48 @@
   if (q) {
     q.addEventListener('input', function () { state.text = norm(q.value); applyFilter(); });
   }
+
+  /* ---------------- علامة القراءة على أغلفة الرف + فلتر «بدأتها» ---------------- */
+  (function () {
+    if (!cardsAll.length) return;
+    var ar = function (v) {
+      return String(v).replace(/[0-9]/g, function (x) { return '٠١٢٣٤٥٦٧٨٩'[+x]; });
+    };
+    var started = 0;
+    cardsAll.forEach(function (w) {
+      var slug = w.getAttribute('data-slug');
+      var cv = w.querySelector('.cover');
+      if (!slug || !cv) return;
+      var read = stats[slug] && stats[slug].reads;
+      var pct = 0;
+      var p = store.get('sc-pos-' + slug, null);
+      if (p && p.h > 0 && p.y > 500) pct = Math.min(99, Math.round((p.y / p.h) * 100));
+      if (read) {
+        var m = document.createElement('em');
+        m.className = 'cmark';
+        m.setAttribute('aria-label', 'قريتها');
+        cv.appendChild(m);
+        w.setAttribute('data-read', 'done');
+        started++;
+      } else if (pct >= 4 && pct < 98) {
+        var bar = document.createElement('span');
+        bar.className = 'cprog';
+        bar.setAttribute('role', 'img');
+        bar.setAttribute('aria-label', 'قريت ' + ar(pct) + '٪');
+        var fill = document.createElement('b');
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+        cv.appendChild(bar);
+        w.setAttribute('data-read', 'started');
+        started++;
+      }
+    });
+    var readTab = document.querySelector('.genres [data-genre="__read"]');
+    if (readTab && started) {
+      readTab.hidden = false;
+      readTab.innerHTML = 'بدأتها <i>' + ar(started) + '</i>';
+    }
+  })();
 
   /* ---------------- اقتراحات البحث الفوري ---------------- */
   var suggBox = document.getElementById('sugg');
