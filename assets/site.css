@@ -1292,3 +1292,8 @@ html[data-readwide]{--measure:44rem}
 .dl-all p{margin:0;font-family:var(--ui);font-size:.68rem;letter-spacing:.08em;color:var(--muted)}
 .dl-row[hidden]{display:none}
 .dl-cta{text-align:center;margin:22px auto 0}
+.genres .tab-more{font-family:var(--ui);font-size:.68rem;font-weight:400;letter-spacing:.16em;
+  color:var(--gold);background:transparent;border:1px dashed var(--gold-deep);border-radius:999px;
+  padding:8px 16px 9px;text-decoration:none;white-space:nowrap}
+.genres .tab-more:hover{color:var(--gold-hi);border-color:var(--gold)}
+.genres .tab-more i{font-style:normal;font-size:.58rem;color:var(--gold-deep);margin-inline-start:6px}
