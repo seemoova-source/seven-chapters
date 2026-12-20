@@ -332,6 +332,33 @@
     setTimeout(function () { noteCh(false); }, 1600);
   }
 
+  /* ---------------- الشريط العلوي بيختفي وإنت بتنزل في القراءة ---------------- */
+  if (here) {
+    var hbLast = window.pageYOffset || 0;
+    var hbT = 0;
+    var hbShow = function () { document.body.classList.remove('hide-topbar'); };
+    window.addEventListener('scroll', function () {
+      if (hbT) return;
+      hbT = setTimeout(function () {
+        hbT = 0;
+        var y = window.pageYOffset || 0;
+        var dy = y - hbLast;
+        if (Math.abs(dy) < 14) return;
+        if (dy > 0 && y > 420) document.body.classList.add('hide-topbar');
+        else if (dy < 0) hbShow();
+        hbLast = y;
+      }, 110);
+    }, { passive: true });
+    document.addEventListener('focusin', function (e) {
+      if (e.target.closest && e.target.closest('.topbar')) hbShow();
+    });
+    var tocPanel = document.getElementById('toc');
+    if (tocPanel) {
+      var tocObserver = new MutationObserver(hbShow);
+      tocObserver.observe(tocPanel, { attributes: true, attributeFilter: ['hidden', 'class'] });
+    }
+  }
+
   /* ---------------- ضبط الهبوط على فصل من لينك ---------------- */
   if (here && location.hash && location.hash.length > 1) {
     var fixHash = function () {

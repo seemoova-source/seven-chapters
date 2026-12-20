@@ -329,6 +329,17 @@ def week_pick(ordered):
     return ordered[(iso[0] * 7 + iso[1] * 3) % len(ordered)]
 
 
+
+def asset_build_id():
+    """بصمة قصيرة من ملفات الستايل والسكريبت: كاش الأوفلاين يتغيّر لوحده مع أي تعديل."""
+    import hashlib
+    h = hashlib.sha1()
+    for rel in ("assets/site.css", "assets/site.js", "assets/fonts.css"):
+        with open(os.path.join(ROOT, rel), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:8]
+
+
 def page_index(data):
     site = data["site"]
     novels = data["novels"]
@@ -1757,7 +1768,7 @@ def write_meta(data):
     sw = """/* رواية الـ٧ فصول — service worker
    يخزّن الموقع وكل فصل يفتحه القارئ، عشان يكمّل قراءة من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
-const CACHE = 'seven-chapters-v6';
+const CACHE = 'seven-chapters-%(build_id)s';
 const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
   './stats.html', './quotes.html', './map.html', './downloads.html', './find.html',
   './lessons.html', './my.html', './time.html', './manifest.webmanifest',
@@ -1818,6 +1829,7 @@ self.addEventListener('fetch', function (e) {
 });
 
 """
+    sw = sw % {"build_id": asset_build_id()}
     with open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8") as f:
         f.write(sw)
 
