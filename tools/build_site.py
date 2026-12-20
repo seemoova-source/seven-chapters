@@ -775,6 +775,50 @@ def genre_icon(g):
     return "✦"
 
 
+GENRE_FAMILIES = [
+    ("تشويق وجريمة", "⌕", ["تشويقية", "غموض", "غموض ريفي", "بوليسية", "بوليسية تاريخية", "جريمة",
+                            "قضائية", "دراما قضائية"]),
+    ("رعب ونفسي", "◑", ["رعب", "رعب هادئ", "رعب نفسي", "نفسية", "كوارث"]),
+    ("خيال وفانتازيا", "✧", ["فانتازيا", "واقعية سحرية", "ديستوبيا", "خيال علمي", "خيال علمي قريب",
+                             "مغامرة", "مغامرة علمية"]),
+    ("دراما وحياة", "◈", ["درامية", "دراما موسيقية", "دراما طبية", "دراما عمالية", "دراما مدرسية",
+                          "دراما فندقية", "دراما جبلية", "دراما تجارية", "دراما زراعية", "دراما اقتصادية",
+                          "دراما إذاعية", "دراما شعبية", "مسرحية", "يوميات", "رسائلية", "تكوين",
+                          "سيرة", "سيرة متخيلة", "فنية"]),
+    ("عائلة ومجتمع", "⌂", ["اجتماعية", "عائلية", "إنسانية", "ريفية", "شعبية", "واقعية", "طعام"]),
+    ("تاريخ وأسطورة", "⌛", ["تاريخية", "تاريخ بديل", "ملحمية", "فولكلورية"]),
+    ("علم وفكر", "✎", ["علمية", "فكرية", "رياضية", "أكاديمية", "صناعية"]),
+    ("كوميديا", "☺", ["ساخرة", "كوميديا سوداء"]),
+    ("حب ورومانسية", "❥", ["رومانسية"]),
+    ("أماكن ورحلات", "⚓", ["رحلات", "بحرية", "صحراوية", "حرب"]),
+]
+
+
+def fam_slug(name):
+    for i, (fam, _icon, _gs) in enumerate(GENRE_FAMILIES):
+        if fam == name:
+            return "fam-%d" % (i + 1)
+    return "fam-other"
+
+
+FAM_JS = """<script>
+(function () {
+  var chips = [].slice.call(document.querySelectorAll('.fam-chip'));
+  var secs = [].slice.call(document.querySelectorAll('.fam-sec'));
+  if (!chips.length) return;
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-fam');
+      chips.forEach(function (x) { x.classList.toggle('on', x === b); });
+      secs.forEach(function (s) {
+        s.hidden = f !== 'all' && s.getAttribute('data-fam') !== f;
+      });
+    });
+  });
+})();
+</script>"""
+
+
 def page_genres(data):
     novels = data["novels"]
     from collections import Counter, defaultdict
@@ -784,26 +828,67 @@ def page_genres(data):
         if g:
             by[g].append(n)
     order = sorted(by, key=lambda g: (-len(by[g]), g))
-    cards = []
-    for i, g in enumerate(order):
+
+    def card(i, g):
         titles = " · ".join(esc(n["title"]) for n in by[g][:3])
         more = " و%s" % ar_words(len(by[g]) - 3) if len(by[g]) > 3 else ""
-        cards.append("""<a class="genre-card reveal" style="--i:%d" href="index.html?genre=%s">
+        return """<a class="genre-card reveal" style="--i:%d" href="index.html?genre=%s">
         <span class="g-icon" aria-hidden="true">%s</span>
         <span class="g-name">%s</span>
         <span class="g-count">%s</span>
         <span class="g-titles">%s%s</span>
-      </a>""" % (i, esc(g), genre_icon(g), esc(genre_name(g)), novel_count(len(by[g])), titles, more))
+      </a>""" % (i, esc(g), genre_icon(g), esc(genre_name(g)), novel_count(len(by[g])), titles, more)
+
+    fam_of = {}
+    for fam, icon, gs in GENRE_FAMILIES:
+        for g in gs:
+            fam_of[g] = fam
+
+    chips = ['<button type="button" class="fam-chip on" data-fam="all">الكل <i>%s</i></button>'
+             % ar_digits(len(novels))]
+    sections = []
+    idx = 0
+    for fam, icon, gs in GENRE_FAMILIES:
+        present = [g for g in order if fam_of.get(g) == fam]
+        if not present:
+            continue
+        total = sum(len(by[g]) for g in present)
+        chips.append('<button type="button" class="fam-chip" data-fam="%s">%s <i>%s</i></button>'
+                     % (fam_slug(fam), esc(fam), ar_digits(total)))
+        cards = []
+        for g in present:
+            cards.append(card(idx, g))
+            idx += 1
+        sections.append("""  <section class="fam-sec" data-fam="%s">
+    <h2 class="fam-h"><span aria-hidden="true">%s</span> %s <em>%s · %s</em></h2>
+    <div class="genre-grid">
+      %s
+    </div>
+  </section>""" % (fam_slug(fam), icon, esc(fam), novel_count(total), ar_words(len(present)),
+                   "\n      ".join(cards)))
+
+    # أي نوع لسه مش في عائلة (احتياطي — المفروض ميحصلش)
+    rest = [g for g in order if g not in fam_of]
+    if rest:
+        sections.append("""  <section class="fam-sec" data-fam="fam-other">
+    <h2 class="fam-h"><span aria-hidden="true">✦</span> أنواع تانية</h2>
+    <div class="genre-grid">
+      %s
+    </div>
+  </section>""" % "\n      ".join(card(idx + i, g) for i, g in enumerate(rest)))
+
     body = """  <header class="page-head">
     <p class="kicker">تصفح</p>
     <h1 class="page-title">الأنواع</h1>
-    <p class="page-sub">%s في %s نوع. اضغط على نوع تشوف رواياته.</p>
+    <p class="page-sub">%s في %s نوع، مجمّعين في %s عائلة. اضغط على عائلة تشوف أنواعها كلها، أو على أي نوع تشوف رواياته.</p>
   </header>
-  <div class="genre-grid">
+  <div class="fam-chips" role="group" aria-label="تصفية بالعائلة">
     %s
   </div>
+%s
   %s
-""" % (novel_count(len(novels)), ar_words(len(order)), "\n".join(cards), foot(""))
+""" % (novel_count(len(novels)), ar_words(len(order)), ar_words(len(GENRE_FAMILIES)),
+       "\n    ".join(chips), "\n".join(sections), FAM_JS + foot(""))
     return page("الأنواع — %s" % SITE_TITLE,
                 "أنواع روايات حمدي خالد: " + "، ".join(order), body,
                 active="genres", canonical="genres.html")
