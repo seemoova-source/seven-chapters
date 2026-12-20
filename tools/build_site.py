@@ -209,7 +209,7 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
               '<meta property="og:image:alt" content="غلاف رواية">\n' % (BASE_URL, og_image))
     else:
         # الصفحات اللي مش رواية: كارت الموقع العام
-        og = ('<meta property="og:image" content="%s/assets/og-site.jpg">\n'
+        og = ('<meta property="og:image" content="%s/assets/og-site-v2.jpg">\n'
               '<meta property="og:image:width" content="1200">\n'
               '<meta property="og:image:height" content="630">\n'
               '<meta property="og:image:alt" content="رواية الـ٧ فصول — تأليف حمدي خالد">\n' % BASE_URL)
