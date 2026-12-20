@@ -1542,6 +1542,7 @@ def page_family(data, fam, icon, gs, n_index):
 
   <p class="cta-row"><a class="act" href="genres.html">كل الأنواع</a> <a class="act" href="downloads.html">نزّل EPUB</a> <a class="act" href="time.html">على قد وقتك</a></p>
 
+  <h2 class="shelf-h">الروايات <em>%(count)s</em></h2>
   <section class="shelf" id="shelf">
 %(cards)s
   </section>
