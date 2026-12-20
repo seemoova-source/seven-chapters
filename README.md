@@ -18,6 +18,7 @@ tools/build_epub.py       بناء epub/<slug>.epub لكل رواية (نسخة 
 tools/verify_site.py      التأكد إن كل سطر في ملف الوورد ظاهر بالحرف في الصفحة
 tools/make_topics.py      يستخرج كلمات الموضوع من نص كل رواية → data/topics.json (بحث بالموضوع)
 tools/subset_fonts.py     يقلّل ملفات الخطوط لأول الحروف المستعملة فعلًا (بيوفّر ~١٦٠ كيلو في كل صفحة)
+tools/og-site.html        كارت المشاركة العام (assets/og-site.jpg) — بيتصوّر من المتصفح بمقاس 1200×630
 index.html, n/*.html       صفحات مبنية — متتعدلش بالإيد
 ```
 

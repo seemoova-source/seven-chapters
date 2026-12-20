@@ -207,6 +207,12 @@ def page(title, desc, body, prefix="", active="", og_image=None, canonical=None,
     if og_image:
         og = ('<meta property="og:image" content="%s/%s">\n'
               '<meta property="og:image:alt" content="غلاف رواية">\n' % (BASE_URL, og_image))
+    else:
+        # الصفحات اللي مش رواية: كارت الموقع العام
+        og = ('<meta property="og:image" content="%s/assets/og-site.jpg">\n'
+              '<meta property="og:image:width" content="1200">\n'
+              '<meta property="og:image:height" content="630">\n'
+              '<meta property="og:image:alt" content="رواية الـ٧ فصول — تأليف حمدي خالد">\n' % BASE_URL)
     can = '<link rel="canonical" href="%s/%s">\n' % (BASE_URL, canonical) if canonical else ""
     return """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
