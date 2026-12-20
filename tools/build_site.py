@@ -202,7 +202,25 @@ def topbar(prefix, active=""):
 </header>""" % {"p": prefix, "site": SITE_TITLE, "links": links}
 
 
+JOINFIX_RE = re.compile(r"[صض]و")
+
+
+def joinfix(body):
+    """خط عريف رقعة بيفصل الصاد/الضاد عن الواو اللي بعدها (فصول، صوت، صور، وضوء).
+    بنلفّ العنوان اللي فيه الحالة دي لوحده في span بخط أميري، والباقي يفضل عريف رقعة."""
+    def sub(m):
+        tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+        if "<" in inner or "jf" in attrs or not JOINFIX_RE.search(inner):
+            return m.group(0)
+        return '<h%s%s><span class="jf">%s</span></h%s>' % (tag, attrs, inner, tag)
+    body = re.sub(r"<h([123])((?:\s[^>]*)?)>([^<]+)</h\1>", sub, body)
+    # سطر «٧ فصول» الصغير تحت كل كارت بيستخدم نفس الخط الزخرفي
+    return re.sub(r'<span class="meta">([^<]*[صض]و[^<]*)</span>',
+                  r'<span class="meta"><span class="jf">\1</span></span>', body)
+
+
 def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class="", overlay="", og_type="website"):
+    body = joinfix(body)
     og = ""
     if og_image:
         og = ('<meta property="og:image" content="%s/%s">\n'

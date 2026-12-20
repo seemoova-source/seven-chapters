@@ -1277,3 +1277,7 @@ html[data-readwide]{--measure:44rem}
 /* اسم الموقع «رواية الـ٧ فصول» بخط أميري بولد: خط عريف رقعة بيفصل الصاد عن الواو
    في كلمة «فصول» عند الأحجام الكبيرة، والاسم ده أهم نص في الموقع. */
 .brand,.site-title,.ph-in .ph-title{font-family:'Amiri','Noto Naskh Arabic',serif;font-weight:700}
+
+/* عناوين فيها ص/ض متبوعة بواو: عريف رقعة بيفصلها (فصول، صوت، صور، وضوء).
+   الحل: الخط الأميري للعنوان ده لوحده بس، والباقي يفضل عريف رقعة. */
+.jf{font-family:'Amiri','Noto Naskh Arabic',serif}
