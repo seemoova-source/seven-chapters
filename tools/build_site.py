@@ -339,11 +339,12 @@ def page_index(data):
     gc = Counter((n.get("genre") or "").strip() for n in novels if (n.get("genre") or "").strip())
     genres = sorted(gc, key=lambda g: (-gc[g], g))
     tabs = ['<button type="button" class="on" data-genre="all">الكل <i>%s</i></button>' % ar_digits(len(novels))]
+    # فلتر «بدأتها»: بيظهر بس لو القارئ فاتح رواية أو خلّصها، ومكانه جنب «الكل» عشان يتشاف
+    tabs.append('<button type="button" data-genre="__read" hidden>بدأتها <i>▶</i></button>')
     # الأنواع ٦١ نوع، فشريط الفلتر بياخد أكبر ١٠ بس والباقي في صفحة الأنواع
     for g in genres[:10]:
         tabs.append('<button type="button" data-genre="%s">%s <i>%s</i></button>' % (esc(g), esc(genre_name(g)), ar_digits(gc[g])))
     tabs.append('<button type="button" data-genre="__fav">المفضلة <i>☆</i></button>')
-    tabs.append('<button type="button" data-genre="__read" hidden>بدأتها <i>▶</i></button>')
     tabs.append('<a class="tab-more" href="genres.html">كل الأنواع <i>%s</i></a>' % ar_digits(len(genres)))
     tabs = "\n      ".join(tabs)
 
