@@ -607,8 +607,10 @@
           function () { toast('مش قادر أنسخ، اختار النص بيدك'); });
       } else { toast('مش قادر أنسخ، اختار النص بيدك'); }
     }
+    var sayAllBtn = document.querySelector('[data-sayall]');
     function stopSay() {
       sayAuto = false;
+      if (sayAllBtn) sayAllBtn.textContent = '♪ اسمع الرواية';
       try { if (synth) synth.cancel(); } catch (e) {}
       if (activeSay) {
         activeSay.classList.remove('on');
@@ -678,6 +680,7 @@
       activeSay = btn;
       btn.classList.add('on');
       btn.textContent = '■ إيقاف';
+      if (sayAllBtn) sayAllBtn.textContent = '■ إيقاف';
       keep(VOICE_KEY, sayVoice.name);
       keep(LAST_KEY, btn.getAttribute('data-say'));
       try { synth.speak(u); return true; } catch (e) { stopSay(); return false; }
@@ -690,6 +693,18 @@
         startSay(btn);
       });
     });
+    if (sayAllBtn) {
+      sayAllBtn.addEventListener('click', function () {
+        if (activeSay) { stopSay(); return; }
+        var first = sayBtns[0];
+        if (!first) return;
+        if (startSay(first, true)) {
+          toast('بيقرا من أول فصل ويكمّل لوحده');
+          try { first.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+          catch (e) { first.scrollIntoView(); }
+        }
+      });
+    }
     window.addEventListener('pagehide', stopSay);
   }
 
