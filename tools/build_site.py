@@ -447,10 +447,10 @@ def page_index(data):
     </div>
   </section>
 
+  <p class="dl-cta"><a class="act" href="downloads.html">نزّل الروايات EPUB — كل رواية لوحدها أو الكتاب الجامع</a></p>
   <section class="shelf" id="shelf">
 %(cards)s
   </section>
-  <p class="dl-cta"><a class="act" href="downloads.html">نزّل الروايات EPUB — كل رواية لوحدها أو الكتاب الجامع</a></p>
   <p class="nores" id="nores" hidden>لا توجد رواية مطابقة</p>
 
   %(foot)s
