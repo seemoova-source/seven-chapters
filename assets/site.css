@@ -1273,3 +1273,7 @@ html[data-readwide]{--measure:44rem}
 .lesson-card h2{margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--gold)}
 .lesson-card .lc-q{margin:0 0 12px;font-size:.9rem;line-height:1.95;color:var(--ink-2)}
 .lesson-card .lc-go{font-family:var(--ui);font-size:.64rem;letter-spacing:.1em;color:var(--gold-deep)}
+
+/* اسم الموقع «رواية الـ٧ فصول» بخط أميري بولد: خط عريف رقعة بيفصل الصاد عن الواو
+   في كلمة «فصول» عند الأحجام الكبيرة، والاسم ده أهم نص في الموقع. */
+.brand,.site-title,.ph-in .ph-title{font-family:'Amiri','Noto Naskh Arabic',serif;font-weight:700}
