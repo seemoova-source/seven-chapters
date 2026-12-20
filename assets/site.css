@@ -1310,6 +1310,6 @@ html[data-readwide]{--measure:44rem}
 .fam-sec{margin:0 0 clamp(26px,4vw,38px)}
 .fam-sec[hidden]{display:none}
 .fam-h{margin:0 0 14px;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--gold);
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.fam-h span{font-size:1rem;color:var(--gold-deep)}
-.fam-h em{font-family:var(--ui);font-style:normal;font-size:.62rem;letter-spacing:.12em;color:var(--muted)}
+  display:block;line-height:2.05;padding:2px 0 8px;overflow:visible}
+.fam-h span{font-size:1rem;color:var(--gold-deep);margin-inline-end:8px}
+.fam-h em{font-family:var(--ui);font-style:normal;font-size:.62rem;letter-spacing:.12em;color:var(--muted);margin-inline-start:10px}
