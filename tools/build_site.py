@@ -1714,7 +1714,8 @@ def write_qr(novels):
 def write_meta(data):
     novels = data["novels"]
     urls = ["index.html", "genres.html", "quotes.html", "map.html", "stats.html",
-            "my.html", "time.html", "find.html", "lessons.html", "about.html", "suggest.html"] + \
+            "my.html", "time.html", "find.html", "downloads.html", "lessons.html", "about.html",
+            "suggest.html"] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -1962,13 +1963,25 @@ def build():
             f.write(html_text)
 
     # 404
+    recents = display_order(novels)[:4]
+    rec_cards = "".join('<a class="mini" href="%s/n/%s.html">%s<span>%s</span></a>'
+                        % (BASE_URL, n["slug"], cover_block(n, BASE_URL + "/"), esc(n["title"]))
+                        for n in recents)
     body404 = """  <header class="page-head">
     <p class="kicker">٤٠٤</p>
     <h1 class="page-title">الصفحة مش موجودة</h1>
-    <p class="page-sub">يمكن الرابط اتغيّر. دي كل الروايات.</p>
+    <p class="page-sub">يمكن الرابط اتغيّر أو اتكتب غلط. دوّر بالاسم، أو ابدأ من هنا.</p>
   </header>
-  <p style="text-align:center"><a class="act primary" href="index.html">كل الروايات</a></p>
-  %s""" % foot("")
+  <form class="search404" action="%s/find.html" method="get" role="search">
+    <input type="search" name="q" placeholder="اكتب اسم رواية أو كلمة من النص…" aria-label="بحث في نصوص الروايات">
+    <button class="act primary" type="submit">دوّر</button>
+  </form>
+  <p class="cta-row"><a class="act" href="%s/index.html">كل الروايات</a> <a class="act" href="%s/genres.html">الأنواع</a> <a class="act" href="%s/downloads.html">نزّل EPUB</a></p>
+  <section class="nf-recent" aria-label="أحدث الروايات">
+    <p class="ns-k">أحدث الروايات</p>
+    <div class="latest-row">%s</div>
+  </section>
+  %s""" % (BASE_URL, BASE_URL, BASE_URL, BASE_URL, rec_cards, foot(BASE_URL + "/"))
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(page("مش موجودة — %s" % SITE_TITLE, "الصفحة مش موجودة", body404))
 

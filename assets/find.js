@@ -55,6 +55,12 @@
   var headCount = 0;
   var searching = false;
 
+  /* ?q=... — لينك بحث جاهز يتشارك أو ينحفظ */
+  try {
+    var pq = new URLSearchParams(location.search).get('q');
+    if (pq) q.value = pq;
+  } catch (e) {}
+
   fetch('data/find.json').then(function (r) { return r.json(); }).then(function (d) {
     titles = d.novels || [];
     if (q.value.trim().length > 1) run();
