@@ -706,6 +706,12 @@ body.hide-topbar .progress{opacity:.9}
 [data-theme="light"] .chap p,[data-theme="light"] .lesson p{color:#241d13}
 [data-theme="light"] .cover.ph{background:linear-gradient(180deg,#fffaf0,#f0e6d2)}
 [data-theme="light"] .cover.ph::before{border-color:rgba(120,95,35,.3)}
+[data-theme="light"] input[type="search"],[data-theme="light"] input[type="text"],
+[data-theme="light"] textarea{background:rgba(255,255,255,.92);color:#241d13;border-color:rgba(120,95,35,.35)}
+[data-theme="light"] input[type="search"]::placeholder,[data-theme="light"] input[type="text"]::placeholder,
+[data-theme="light"] textarea::placeholder,[data-theme="light"] .nfind input::placeholder,
+[data-theme="light"] .find-wrap input::placeholder,[data-theme="light"] .lesson-search input::placeholder,
+[data-theme="light"] .search404 input::placeholder,[data-theme="light"] .search input::placeholder{color:rgba(86,66,28,.66)}
 [data-theme="light"] .toc-list a{color:#3d3323}
 [data-theme="light"] .mr-list a,[data-theme="light"] .chapnav a,[data-theme="light"] .pager a,
 [data-theme="light"] .act,[data-theme="light"] .icon-btn,[data-theme="light"] .genres button,
@@ -1345,3 +1351,14 @@ html[data-readwide]{--measure:44rem}
   background:linear-gradient(90deg,var(--gold-deep),#f0da9d);
   box-shadow:0 0 6px rgba(240,218,157,.45);
 }
+
+/* نزّل كل الروايات للقراءة بدون نت */
+.dl-off{position:relative;max-width:760px;margin:0 auto 22px;padding:18px clamp(16px,4vw,24px);
+  border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(34,28,20,.6),rgba(12,10,8,.75));
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.dl-off h2{margin:0 0 6px;font-family:var(--ui);font-size:.7rem;font-weight:400;letter-spacing:.3em;color:var(--gold)}
+.dl-off p{margin:0;font-size:.92rem;line-height:1.9;color:var(--ink-2);max-width:46ch}
+.dl-off-bar{position:absolute;inset-inline:0;bottom:0;height:3px;display:block;background:transparent}
+.dl-off-bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),#f0da9d);transition:width .3s}
+[data-theme="light"] .dl-off{background:linear-gradient(180deg,#fffdf7,#f4ecdc);border-color:rgba(120,95,35,.3)}
+[data-theme="light"] .dl-off p{color:#3d3323}

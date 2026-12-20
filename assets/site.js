@@ -666,6 +666,79 @@
     window.addEventListener('pagehide', stopSay);
   }
 
+  /* ---------------- نزّل كل الروايات للقراءة بدون نت ---------------- */
+  var offAll = document.querySelector('[data-offline-all]');
+  if (offAll) {
+    var offNote = document.getElementById('off-note');
+    var offBar = document.getElementById('off-bar');
+    var offSlugs = [];
+    try { offSlugs = JSON.parse((document.getElementById('sc-novels') || {}).textContent || '[]') || []; } catch (e) { offSlugs = []; }
+    var offState = store.get('sc-off-all', null);
+    var arN = function (v) {
+      return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    };
+    var paintOff = function (n, total, done) {
+      if (done) {
+        offAll.textContent = '✓ كل الروايات محفوظة (' + arN(total) + ')';
+        offAll.classList.add('on');
+        offAll.disabled = false;
+        if (offNote) offNote.textContent = 'الروايات كلها بتتقرا من غير نت دلوقتي، حتى لو قفلت الموقع.';
+        if (offBar) offBar.style.width = '100%';
+        return;
+      }
+      offAll.textContent = '⏳ بحفظ… ' + arN(n) + ' / ' + arN(total);
+      if (offNote) offNote.textContent = 'سيب الصفحة مفتوحة لحد ما يخلص.';
+      if (offBar) offBar.style.width = (total ? (n / total) * 100 : 0) + '%';
+    };
+    if (offState && offState.total === offSlugs.length) {
+      paintOff(offSlugs.length, offSlugs.length, true);
+    }
+    offAll.addEventListener('click', function () {
+      if (offState && offState.total === offSlugs.length) {
+        toast('الروايات كلها محفوظة أصلًا');
+        return;
+      }
+      if (!('caches' in window) || !offSlugs.length) {
+        toast('المتصفح ده مش بيدعم الحفظ بدون نت');
+        return;
+      }
+      offAll.disabled = true;
+      var cache = null, done = 0, total = offSlugs.length;
+      paintOff(0, total, false);
+      caches.open('sc-offline').then(function (c) {
+        cache = c;
+        var step = function () {
+          if (done >= total) {
+            store.set('sc-off-all', { total: total, at: Date.now() });
+            offState = { total: total };
+            paintOff(total, total, true);
+            toast('خلصت — كل الروايات بتتقرا بدون نت');
+            return;
+          }
+          var batch = offSlugs.slice(done, done + 3);
+          var jobs = [];
+          batch.forEach(function (sl) {
+            jobs.push(new Request('n/' + sl + '.html', { cache: 'reload' }));
+            jobs.push(new Request('covers/thumbs/' + sl + '-480.webp', { cache: 'reload' }));
+          });
+          Promise.all(jobs.map(function (r) {
+            return fetch(r).then(function (res) {
+              if (res && res.ok) return cache.put(r, res);
+            }).catch(function () {});
+          })).then(function () {
+            done += batch.length;
+            paintOff(done, total, false);
+            setTimeout(step, 40);
+          });
+        };
+        step();
+      }).catch(function () {
+        offAll.disabled = false;
+        toast('مش قادر أحفظ دلوقتي — جرّب تاني');
+      });
+    });
+  }
+
   /* ---------------- تحدي الفصول ---------------- */
   var chBox = document.getElementById('challenge');
   if (chBox) {

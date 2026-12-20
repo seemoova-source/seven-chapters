@@ -1308,6 +1308,15 @@ def page_downloads(data):
     <a class="act primary" href="epub/seven-chapters-all.epub" download>نزّل الكتاب الجامع</a>
   </div>
 
+  <div class="dl-off">
+    <div>
+      <h2>تقراها من غير نت؟</h2>
+      <p id="off-note">بزرار واحد الروايات كلها تتخزن على جهازك وتفضل مقروءة وإنت من غير شبكة (حوالي ١٠ ميجا).</p>
+    </div>
+    <button class="act" type="button" data-offline-all>⬇ نزّل كل الروايات للقراءة بدون نت</button>
+    <i class="dl-off-bar" aria-hidden="true"><b id="off-bar"></b></i>
+  </div>
+
   <div class="find-wrap">
     <input id="dlq" type="search" placeholder="دوّر على رواية بالاسم أو النوع…" autocomplete="off" spellcheck="false" aria-label="ابحث في قائمة التنزيل">
     <p class="find-stat" id="dlstat" role="status" aria-live="polite">%s ملف</p>
