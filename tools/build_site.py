@@ -1215,15 +1215,15 @@ def _iso_day(iso):
 
 
 def time_card(n, idx, mins):
-    return ('<div class="card-wrap reveal" style="--i:%d">\n'
+    return ('<div class="card-wrap reveal" style="--i:%d" data-genre="%s" data-min="%d">\n'
             '  <a class="card" href="n/%s.html">\n'
             '    %s\n'
             '    <h3>%s</h3>\n'
             '    <p class="genre">%s</p>\n'
             '    <span class="meta">%s دقيقة</span>\n'
             '  </a>\n'
-            '</div>' % (idx, n["slug"], cover_block(n), esc(n["title"]),
-                        esc(genre_label(n)), ar_digits(mins)))
+            '</div>' % (idx, esc((n.get("genre") or "").strip()), mins, n["slug"], cover_block(n),
+                        esc(n["title"]), esc(genre_label(n)), ar_digits(mins)))
 
 
 def write_find_index(data):
@@ -1455,23 +1455,34 @@ def page_time(data):
         if not items:
             continue
         cards = "\n".join(time_card(n, j, mins) for j, (mins, _w, n) in enumerate(items))
-        sections.append("""  <section class="lib-sec">
+        sections.append("""  <section class="lib-sec tsec">
     <h2 class="lib-h">%s <em>%s</em></h2>
     <p class="lib-note">%s</p>
-    <div class="shelf">
+    <div class="shelf tshelf">
 %s
     </div>
   </section>""" % (label, novel_count(len(items)), note, cards))
 
+    from collections import Counter as _C
+    tgen = _C((r[2].get("genre") or "").strip() for r in rows if (r[2].get("genre") or "").strip())
+    tchips = ['<button type="button" class="on" data-tgenre="all">الكل <i>%s</i></button>' % ar_digits(len(rows))]
+    for g, _c in sorted(tgen.items(), key=lambda kv: (-kv[1], kv[0]))[:10]:
+        tchips.append('<button type="button" data-tgenre="%s">%s <i>%s</i></button>'
+                      % (esc(g), esc(genre_name(g)), ar_digits(_c)))
     body = """  <header class="page-head">
     <p class="kicker">تصفح</p>
     <h1 class="page-title">على قد وقتك</h1>
     <p class="page-sub">%s مرتّبة على وقت القراءة: أقصرهم %s دقيقة وأطولهم %s دقيقة. الوقت محسوب على ١٩٠ كلمة في الدقيقة من نص الرواية نفسه، وبيتحدّث مع كل رواية جديدة.</p>
   </header>
+
+  <div class="genres tgenres" role="group" aria-label="تصفية حسب النوع">
+      %s
+  </div>
+  <p class="nores" id="tnone" hidden>مفيش رواية بالنوع ده في القسم ده — جرّب نوع تاني.</p>
 %s
   %s
 """ % (novel_count(len(rows)), ar_digits(rows[0][0]), ar_digits(rows[-1][0]),
-       "\n".join(sections), foot(""))
+       "\n      ".join(tchips), "\n".join(sections), foot(""))
     return page("على قد وقتك — %s" % SITE_TITLE,
                 "كل روايات حمدي خالد مرتّبة على وقت القراءة: روايات تنقرأ في نص ساعة، وأخرى في ساعة، وطويلة لأكتر من كده.",
                 body, active="time", canonical="time.html")

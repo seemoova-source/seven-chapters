@@ -966,6 +966,31 @@
     }
   })();
 
+  /* ---------------- تصفية «على قد وقتك» بالنوع ---------------- */
+  var tchips = document.querySelector('.tgenres');
+  if (tchips) {
+    var tcards = [].slice.call(document.querySelectorAll('.tshelf .card-wrap'));
+    var tsecs = [].slice.call(document.querySelectorAll('.tsec'));
+    var tnone = document.getElementById('tnone');
+    tchips.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-tgenre]') : null;
+      if (!b) return;
+      var g = b.getAttribute('data-tgenre');
+      [].forEach.call(tchips.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+      var shown = 0;
+      tcards.forEach(function (c) {
+        var ok = g === 'all' || (c.getAttribute('data-genre') || '') === g;
+        c.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      tsecs.forEach(function (s) {
+        var any = [].some.call(s.querySelectorAll('.card-wrap'), function (c) { return c.style.display !== 'none'; });
+        s.hidden = !any;
+      });
+      if (tnone) tnone.hidden = shown > 0;
+    });
+  }
+
   /* ---------------- البحث في الاقتباسات ---------------- */
   var qq = document.getElementById('qq');
   var qgrid = document.getElementById('qgrid');
