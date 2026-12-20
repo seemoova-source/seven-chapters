@@ -14,6 +14,9 @@
       .replace(/[^\u0621-\u064Aa-zA-Z0-9 ]+/g, ' ')
       .replace(/\s+/g, ' ').trim().toLowerCase();
   }
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -86,8 +89,8 @@
   function paint() {
     var out = '';
     if (headCount) out += '<section class="fr-sec"><h2>في العناوين</h2>' + headHtml + '</section>';
-    out += '<section class="fr-sec"><h2>جوه النصوص <em>' + total + ' نتيجة' +
-      (total > body.length ? ' · بنعرض أول ' + body.length : '') + '</em></h2>' +
+    out += '<section class="fr-sec"><h2>جوه النصوص <em>' + ar(total) + ' نتيجة' +
+      (total > body.length ? ' · بنعرض أول ' + ar(body.length) : '') + '</em></h2>' +
       (body.length ? body.join('') : '<p class="fr-none">لسه بندوّر…</p>') + '</section>';
     res.innerHTML = out;
   }
@@ -96,9 +99,9 @@
     searching = false;
     if (!stat) return;
     stat.textContent = body.length >= 40 ?
-      ('لاقينا ' + (headCount + total) + ' نتيجة — بنعرض أول ' + (headCount + body.length) +
+      ('لاقينا ' + ar(headCount + total) + ' نتيجة — بنعرض أول ' + ar(headCount + body.length) +
         '. ضيّق البحث لو عايز.') :
-      (total || headCount ? ('خلص البحث: ' + (headCount + total) + ' نتيجة.') :
+      (total || headCount ? ('خلص البحث: ' + ar(headCount + total) + ' نتيجة.') :
         'مفيش نتيجة — جرّب كلمة واحدة بس.');
     if (!body.length) paint();
   }

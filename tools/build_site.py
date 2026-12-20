@@ -1265,6 +1265,9 @@ DL_JS = """<script>
     return (t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا')
       .replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').toLowerCase();
   }
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
   q.addEventListener('input', function () {
     var t = norm(q.value.trim()), n = 0;
     rows.forEach(function (a) {
@@ -1272,7 +1275,7 @@ DL_JS = """<script>
       a.hidden = !ok;
       if (ok) n++;
     });
-    if (stat) stat.textContent = n + ' ملف';
+    if (stat) stat.textContent = ar(n) + ' ملف';
   });
 })();
 </script>"""

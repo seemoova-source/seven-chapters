@@ -135,7 +135,7 @@
     curSpace = v;
     root.style.setProperty('--reader-space', String(v));
     store.set('sc-space', v);
-    toast('تباعد الأسطر: ' + Math.round(v * 100) + '٪');
+    toast('تباعد الأسطر: ' + arNum(Math.round(v * 100)) + '٪');
   };
   var spaceBtn = document.querySelector('[data-space]');
   if (spaceBtn) {
@@ -169,7 +169,7 @@
     curScale = v;
     root.style.setProperty('--reader-scale', String(v));
     store.set('sc-font', v);
-    toast('حجم الخط: ' + Math.round(v * 100) + '٪');
+    toast('حجم الخط: ' + arNum(Math.round(v * 100)) + '٪');
   };
   [].slice.call(document.querySelectorAll('[data-font]')).forEach(function (b) {
     b.addEventListener('click', function () {
@@ -222,6 +222,10 @@
     stats[s].at = Date.now();
     store.set('sc-stats', stats);
   }
+  function arNum(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
+
   var here = slugFromPath();
   if (here) {
     try {
@@ -253,7 +257,7 @@
       var c = cards.filter(function (x) { return x.getAttribute('data-slug') === o.slug; })[0];
       if (!c) return;
       var t = c.getAttribute('data-title');
-      rows.push('<li><a href="n/' + o.slug + '.html"><b>' + t + '</b><i>' + o.score + ' قراءة</i></a></li>');
+      rows.push('<li><a href="n/' + o.slug + '.html"><b>' + t + '</b><i>' + arNum(o.score) + ' قراءة</i></a></li>');
     });
     if (rows.length > 1) {
       mrList.innerHTML = rows.join('');
