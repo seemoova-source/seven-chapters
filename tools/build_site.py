@@ -875,11 +875,11 @@ def page_genres(data):
             cards.append(card(idx, g))
             idx += 1
         sections.append("""  <section class="fam-sec" data-fam="%s">
-    <h2 class="fam-h"><span aria-hidden="true">%s</span> %s <em>%s · %s</em></h2>
+    <h2 class="fam-h"><span aria-hidden="true">%s</span> <a href="%s.html">%s</a> <em>%s · %s</em></h2>
     <div class="genre-grid">
       %s
     </div>
-  </section>""" % (fam_slug(fam), icon, esc(fam), novel_count(total), ar_words(len(present)),
+  </section>""" % (fam_slug(fam), icon, fam_slug(fam), esc(fam), novel_count(total), ar_words(len(present)),
                    "\n      ".join(cards)))
 
     # أي نوع لسه مش في عائلة (احتياطي — المفروض ميحصلش)
@@ -989,7 +989,7 @@ def page_map(data):
                         % (esc(it["slug"]), esc(it["title"]),
                            ar_digits(it["hits"]) if it.get("hits") else "")
                         for it in items)
-        cards.append('<article class="govcard" id="gov-%s"><h3>%s</h3><p class="gc-n">%s</p>'
+        cards.append('<article class="govcard" id="gov-%s"><h2>%s</h2><p class="gc-n">%s</p>'
                      '<ol class="gc-list">%s</ol></article>'
                      % (esc(gov), esc(gov),
                         count_phrase(len(items), "رواية واحدة", "روايتين", "%s روايات", "%s رواية"), links))
@@ -1013,7 +1013,7 @@ def page_map(data):
 
   <div class="mapwrap">
     <figure class="egmap">
-      <svg viewBox="0 0 %(w)g %(h)g" role="img" aria-label="خريطة مصر ومحافظاتها">
+      <svg viewBox="0 0 %(w)g %(h)g" role="group" aria-label="خريطة مصر ومحافظاتها">
         <g class="govs">%(shapes)s</g>
         <g class="pins">%(pins)s</g>
       </svg>
@@ -1525,6 +1525,36 @@ def page_my(data):
                 extra_head='<script src="assets/my.js" defer></script>\n')
 
 
+def page_family(data, fam, icon, gs, n_index):
+    novels = data["novels"]
+    inside = [n for n in display_order(novels) if (n.get("genre") or "").strip() in gs]
+    cards = "\n".join(card_html(n, i) for i, n in enumerate(inside))
+    genres_txt = "، ".join(genre_name(g) for g in gs if any((n.get("genre") or "").strip() == g for n in inside))
+    minutes = sum(novel_minutes(n)[0] for n in inside)
+    slug = fam_slug(fam)
+    others = "".join('<a class="act" href="%s.html">%s</a>' % (fam_slug(f), esc(f))
+                     for f, _i, _g in GENRE_FAMILIES if f != fam)[:0]
+    body = """  <header class="page-head">
+    <p class="kicker">عائلة أنواع</p>
+    <h1 class="page-title">روايات %(fam)s</h1>
+    <p class="page-sub">%(count)s قصيرة في %(ng)s أنواع: %(genres)s. مجموع القراءة حوالي %(mins)s دقيقة.</p>
+  </header>
+
+  <p class="cta-row"><a class="act" href="genres.html">كل الأنواع</a> <a class="act" href="downloads.html">نزّل EPUB</a> <a class="act" href="time.html">على قد وقتك</a></p>
+
+  <section class="shelf" id="shelf">
+%(cards)s
+  </section>
+
+  <p class="find-hint">%(fam)s هو تجميع لأنواع قريبة من بعض؛ كل رواية لسه محتفظة بنوعها الأصلي.</p>
+""" % {"fam": esc(fam), "count": novel_count(len(inside)), "ng": ar_digits(len(gs)),
+       "genres": esc(genres_txt), "mins": ar_digits(minutes), "cards": cards}
+    return page("روايات %s — %s" % (fam, SITE_TITLE),
+                "روايات %s: %s قصيرة في %s، حوالي %s دقيقة قراءة. تأليف %s."
+                % (fam, novel_count(len(inside)), genres_txt, ar_digits(minutes), data["site"]["author"]),
+                body, active="genres", canonical=slug + ".html")
+
+
 def page_stats(data):
     novels = display_order(data["novels"])
     per_novel = []
@@ -1740,6 +1770,7 @@ def write_meta(data):
     urls = ["index.html", "genres.html", "quotes.html", "map.html", "stats.html",
             "my.html", "time.html", "find.html", "downloads.html", "lessons.html", "about.html",
             "suggest.html"] + \
+           [fam_slug(f) + ".html" for f, _i, _g in GENRE_FAMILIES] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
     items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
@@ -1987,6 +2018,10 @@ def build():
     for name, html_text in pages.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(html_text)
+
+    for i, (fam, icon, gs) in enumerate(GENRE_FAMILIES):
+        with open(os.path.join(ROOT, fam_slug(fam) + ".html"), "w", encoding="utf-8") as f:
+            f.write(page_family(data, fam, icon, gs, i))
 
     # 404
     recents = display_order(novels)[:4]

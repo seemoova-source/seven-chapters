@@ -1362,3 +1362,8 @@ html[data-readwide]{--measure:44rem}
 .dl-off-bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),#f0da9d);transition:width .3s}
 [data-theme="light"] .dl-off{background:linear-gradient(180deg,#fffdf7,#f4ecdc);border-color:rgba(120,95,35,.3)}
 [data-theme="light"] .dl-off p{color:#3d3323}
+
+/* عنوان العائلة في صفحة الأنواع بقى لينك لصفحة العائلة */
+.fam-h a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(201,164,76,.35)}
+.fam-h a:hover{color:var(--gold-hi);border-bottom-color:var(--gold)}
+.govcard h2{margin:0;font-family:var(--display);font-size:1.05rem;color:var(--gold-hi);font-weight:400}
