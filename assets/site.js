@@ -946,10 +946,16 @@
       return String(v).replace(/[0-9]/g, function (x) { return '٠١٢٣٤٥٦٧٨٩'[+x]; });
     };
     var started = 0;
+    var lastRead = store.get('sc-last', null);
     cardsAll.forEach(function (w) {
       var slug = w.getAttribute('data-slug');
       var cv = w.querySelector('.cover');
       if (!slug || !cv) return;
+      // لو وقفت في نص الرواية، الكارت يوديك على الفصل اللي وقفت عنده مش على أولها
+      var cardA = w.querySelector('.card');
+      if (cardA && lastRead && lastRead.slug === slug && lastRead.ch) {
+        cardA.setAttribute('href', 'n/' + slug + '.html#' + lastRead.ch);
+      }
       var read = stats[slug] && stats[slug].reads;
       var pct = 0;
       var p = store.get('sc-pos-' + slug, null);
