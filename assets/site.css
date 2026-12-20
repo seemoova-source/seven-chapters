@@ -1310,6 +1310,7 @@ html[data-readwide]{--measure:44rem}
 .fam-sec{margin:0 0 clamp(26px,4vw,38px)}
 .fam-sec[hidden]{display:none}
 .fam-h{margin:0 0 14px;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--gold);
-  display:block;line-height:2.05;padding:2px 0 8px;overflow:visible}
+  display:block;line-height:2.05;padding:2px 0 8px;overflow:visible;
+  font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.3rem}
 .fam-h span{font-size:1rem;color:var(--gold-deep);margin-inline-end:8px}
 .fam-h em{font-family:var(--ui);font-style:normal;font-size:.62rem;letter-spacing:.12em;color:var(--muted);margin-inline-start:10px}
