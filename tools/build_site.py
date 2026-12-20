@@ -287,6 +287,7 @@ def foot(prefix=""):
             '<a href="%stime.html">على قد وقتك</a>'
             '<a href="%slessons.html">الدروس</a>'
             '<a href="%sfind.html">بحث في النصوص</a>'
+            '<a href="%sdownloads.html">نزّل EPUB</a>'
             '<a href="%sstats.html">الأرقام</a>'
             '<a href="%smy.html">مكتبتي</a>'
             '<a href="%sabout.html">عن الكاتب</a>'
@@ -296,7 +297,7 @@ def foot(prefix=""):
             '<p class="foot-x"><a href="https://seemoova-source.github.io/siraj-web/">اقرا في التطبيق</a> — كل الأعمال في مكتبة السراج، تتثبت على الشاشة وتشتغل من غير نت</p>'
             '<p class="foot-x"><a href="https://seemoova-source.github.io/hamdy-apps/">باقي أعمالي</a> — التطبيقات والمواقع</p>'
             '<p class="offline" id="offline-note" hidden>بتقرأ من غير نت — الروايات اللي فتحتها قبل كده شغالة.</p>'
-            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
+            '</footer>' % (prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, prefix, SITE_TITLE))
 
 
 # ---------------------------------------------------------------- home
@@ -449,6 +450,7 @@ def page_index(data):
   <section class="shelf" id="shelf">
 %(cards)s
   </section>
+  <p class="dl-cta"><a class="act" href="downloads.html">نزّل الروايات EPUB — كل رواية لوحدها أو الكتاب الجامع</a></p>
   <p class="nores" id="nores" hidden>لا توجد رواية مطابقة</p>
 
   %(foot)s
@@ -1143,6 +1145,86 @@ def write_find_index(data):
                       ensure_ascii=False, separators=(",", ":"))
 
 
+# ---------------------------------------------------------------- downloads
+
+def human_size(n):
+    if n >= 1024 * 1024:
+        return ar_digits("%.1f" % (n / 1048576.0)).replace(".", "٫") + " ميجا"
+    return ar_digits("%d" % max(1, round(n / 1024.0))) + " كيلوبايت"
+
+
+DL_JS = """<script>
+(function () {
+  var q = document.getElementById('dlq'), res = document.getElementById('dlres'),
+      stat = document.getElementById('dlstat');
+  if (!q || !res) return;
+  var rows = [].slice.call(res.querySelectorAll('.dl-row'));
+  function norm(t) {
+    return (t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا')
+      .replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').toLowerCase();
+  }
+  q.addEventListener('input', function () {
+    var t = norm(q.value.trim()), n = 0;
+    rows.forEach(function (a) {
+      var ok = !t || norm(a.getAttribute('data-t')).indexOf(t) > -1;
+      a.hidden = !ok;
+      if (ok) n++;
+    });
+    if (stat) stat.textContent = n + ' ملف';
+  });
+})();
+</script>"""
+
+
+def page_downloads(data):
+    novels = data["novels"]
+    rows = []
+    total = 0
+    for n in novels:
+        path = os.path.join(ROOT, "epub", n["slug"] + ".epub")
+        size = os.path.getsize(path) if os.path.exists(path) else 0
+        total += size
+        genre = genre_label(n) or "رواية"
+        rows.append('<a class="fr dl-row" href="epub/%s.epub" download="%s.epub" data-t="%s %s">'
+                    '<b>%s</b><span>%s · %s</span></a>'
+                    % (n["slug"], n["slug"], esc(n["title"]), esc(genre),
+                       esc(n["title"]), esc(genre), human_size(size)))
+    allp = os.path.join(ROOT, "epub", "seven-chapters-all.epub")
+    allsize = os.path.getsize(allp) if os.path.exists(allp) else 0
+
+    body = """  <header class="page-head">
+    <p class="kicker">تنزيل</p>
+    <h1 class="page-title">نزّل الروايات</h1>
+    <p class="page-sub">%s كملفات EPUB تنفتح على أي قارئ كتب — كل رواية لوحدها، أو الكتاب الجامع كله في ملف واحد.</p>
+  </header>
+
+  <div class="dl-all">
+    <div>
+      <h2>الكتاب الجامع</h2>
+      <p>%s في ملف واحد · %s</p>
+    </div>
+    <a class="act primary" href="epub/seven-chapters-all.epub" download>نزّل الكتاب الجامع</a>
+  </div>
+
+  <div class="find-wrap">
+    <input id="dlq" type="search" placeholder="دوّر على رواية بالاسم أو النوع…" autocomplete="off" spellcheck="false" aria-label="ابحث في قائمة التنزيل">
+    <p class="find-stat" id="dlstat" role="status" aria-live="polite">%s ملف</p>
+  </div>
+
+  <div class="find-res" id="dlres">
+    %s
+  </div>
+
+  <p class="find-hint">ملف EPUB بينفتح على كوبو وأبل بوكس وتطبيقات القراءة على الموبايل، وكيندل بعد ما تبعته بأداة Send to Kindle. المجموع كله %s.</p>
+%s
+""" % (novel_count(len(novels)), novel_count(len(novels)), human_size(allsize),
+       ar_digits(len(novels) + 1), "\n    ".join(rows), human_size(total), DL_JS)
+
+    return page("نزّل الروايات EPUB — %s" % SITE_TITLE,
+                "نزّل روايات %s كملفات EPUB، كل رواية لوحدها أو الكتاب الجامع في ملف واحد." % data["site"]["author"],
+                body, active="", canonical="downloads.html")
+
+
 def page_find(data):
     body = """  <header class="page-head">
     <p class="kicker">بحث</p>
@@ -1781,6 +1863,7 @@ def build():
         "my.html": page_my(data),
         "time.html": page_time(data),
         "find.html": page_find(data),
+        "downloads.html": page_downloads(data),
         "lessons.html": page_lessons(data),
         "about.html": page_about(data),
         "suggest.html": page_suggest(data),

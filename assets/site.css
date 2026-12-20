@@ -1284,3 +1284,11 @@ html[data-readwide]{--measure:44rem}
 
 /* الجملة اللي جيت عليها من نتيجة البحث بتتعلم بلون الموقع مش بلون المتصفح الافتراضي */
 ::target-text{background:rgba(201,164,76,.38);color:inherit}
+
+/* صفحة التنزيل */
+.dl-all{max-width:640px;margin:0 auto 20px;padding:16px 18px;border:1px solid var(--gold-deep);border-radius:6px;
+  display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(201,164,76,.06)}
+.dl-all h2{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--gold)}
+.dl-all p{margin:0;font-family:var(--ui);font-size:.68rem;letter-spacing:.08em;color:var(--muted)}
+.dl-row[hidden]{display:none}
+.dl-cta{text-align:center;margin:22px auto 0}

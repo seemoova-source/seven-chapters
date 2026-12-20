@@ -175,6 +175,90 @@ def build_one(novel, site):
     return path, len(docs)
 
 
+def build_all(data, site):
+    """كتاب واحد فيه كل الروايات — للنزول مرة واحدة على أي قارئ كتب."""
+    novels = data["novels"]
+    author = site.get("author", "حمدي خالد")
+    bookid = "urn:uuid:%s" % uuid.uuid5(NS, "seven-chapters/all")
+    title = "كل روايات %s — %s" % (B.SITE_TITLE, author)
+
+    docs = [("titlepage", "title.xhtml", "البداية",
+             xhtml(title,
+                   '<h1>%s</h1><p class="meta">%d رواية قصيرة</p>'
+                   '<p class="meta">تأليف %s</p>'
+                   '<p class="meta">كل رواية من سبعة إلى ثمانية فصول ونهاية مكتملة ودرس.</p>'
+                   % (esc(title), len(novels), esc(author))))]
+
+    for i, n in enumerate(novels):
+        body = ['<h1>%s</h1>' % esc(n["title"]),
+                '<p class="meta">%s · تأليف %s</p>' % (esc(B.genre_label(n) or "رواية"), esc(author))]
+        for c in n["chapters"]:
+            sub = c.get("subtitle") or ""
+            body.append('<h2>%s</h2>' % esc(c["title"]))
+            if sub:
+                body.append('<p class="sub">%s</p>' % esc(sub))
+            body.append(paras(B.read_chapter(c["file"])))
+        for key in ("closing", "lesson"):
+            c = n.get(key)
+            if c:
+                body.append('<h2>%s</h2>' % esc(c["title"]))
+                body.append(paras(B.read_chapter(c["file"])))
+        docs.append(("n%d" % (i + 1), "n%d.xhtml" % (i + 1), n["title"],
+                     xhtml(n["title"], "\n".join(body))))
+
+    nav_items = "\n".join('<li><a href="%s">%s</a></li>' % (href, esc(t)) for _i, href, t, _x in docs[1:])
+    nav = xhtml("المحتويات",
+                '<nav epub:type="toc" id="toc" xmlns:epub="http://www.idpf.org/2007/ops">'
+                '<h1>المحتويات</h1><ol>%s</ol></nav>' % nav_items)
+    points = "\n".join(
+        '<navPoint id="np%d" playOrder="%d"><navLabel><text>%s</text></navLabel>'
+        '<content src="%s"/></navPoint>' % (i + 1, i + 1, esc(t), href)
+        for i, (_id, href, t, _x) in enumerate(docs))
+    ncx = ('<?xml version="1.0" encoding="utf-8"?>\n'
+           '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="ar">\n'
+           '<head><meta name="dtb:uid" content="%s"/></head>\n'
+           '<docTitle><text>%s</text></docTitle>\n<navMap>%s</navMap>\n</ncx>\n'
+           % (bookid, esc(title), points))
+
+    manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+                '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
+                '<item id="css" href="style.css" media-type="text/css"/>']
+    for _id, href, _t, _x in docs:
+        manifest.append('<item id="%s" href="%s" media-type="application/xhtml+xml"/>' % (_id, href))
+    spine = "\n".join('<itemref idref="%s"/>' % _id for _id, _h, _t, _x in docs)
+    desc = "كل روايات %s في كتاب واحد: %d رواية قصيرة، كل واحدة من سبعة إلى ثمانية فصول." % (author, len(novels))
+    opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
+           '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" '
+           'xml:lang="ar" dir="rtl">\n'
+           '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+           '<dc:identifier id="bookid">%s</dc:identifier>\n'
+           '<dc:title>%s</dc:title>\n<dc:creator>%s</dc:creator>\n'
+           '<dc:language>ar</dc:language>\n<dc:description>%s</dc:description>\n'
+           '<dc:subject>روايات قصيرة</dc:subject>\n<dc:publisher>%s</dc:publisher>\n'
+           '<meta property="dcterms:modified">%s</meta>\n'
+           '</metadata>\n<manifest>\n%s\n</manifest>\n'
+           '<spine toc="ncx" page-progression-direction="rtl">\n%s\n</spine>\n</package>\n'
+           % (bookid, esc(title), esc(author), esc(desc), esc(B.SITE_TITLE), STAMP,
+              "\n".join(manifest), spine))
+
+    container = ('<?xml version="1.0" encoding="utf-8"?>\n'
+                 '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n'
+                 '<rootfiles><rootfile full-path="OEBPS/content.opf" '
+                 'media-type="application/oebps-package+xml"/></rootfiles>\n</container>\n')
+
+    path = os.path.join(OUT, "seven-chapters-all.epub")
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip", compress_type=zipfile.ZIP_STORED)
+        z.writestr("META-INF/container.xml", container, compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/content.opf", opf, compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/nav.xhtml", nav, compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/toc.ncx", ncx, compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/style.css", CSS, compress_type=zipfile.ZIP_DEFLATED)
+        for _id, href, _t, x in docs:
+            z.writestr("OEBPS/" + href, x, compress_type=zipfile.ZIP_DEFLATED)
+    return path, len(docs)
+
+
 def main():
     data = B.load()
     site = data["site"]
@@ -183,7 +267,9 @@ def main():
     for n in data["novels"]:
         path, docs = build_one(n, site)
         total += os.path.getsize(path)
+    allpath, alldocs = build_all(data, site)
     print("اتعمل %d ملف EPUB — %d كيلوبايت" % (len(data["novels"]), total // 1024))
+    print("الكتاب الجامع: %d قسم — %d كيلوبايت" % (alldocs, os.path.getsize(allpath) // 1024))
 
 
 if __name__ == "__main__":
