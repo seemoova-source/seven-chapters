@@ -336,6 +336,29 @@
     setTimeout(function () { noteCh(false); }, 1600);
   }
 
+  /* ---------------- لينك الفصل: انسخ أو شارك من عند الفصل نفسه ---------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-chlink]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var id = b.getAttribute('data-chlink');
+    var url = location.origin + location.pathname + '#' + id;
+    var sec = document.getElementById(id);
+    var h = sec ? sec.querySelector('h2') : null;
+    var title = h ? h.textContent.trim() : '';
+    var docTitle = (document.querySelector('h1') || {}).textContent || document.title;
+    if (navigator.share) {
+      navigator.share({ title: docTitle + (title ? ' — ' + title : ''), url: url }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { toast('اتنسخ لينك الفصل'); },
+        function () { toast('مش قادر أنسخ، جرّب تاني'); });
+    } else {
+      toast('مش قادر أنسخ، جرّب تاني');
+    }
+  });
+
   /* ---------------- الشريط العلوي بيختفي وإنت بتنزل في القراءة ---------------- */
   if (here) {
     var hbLast = window.pageYOffset || 0;

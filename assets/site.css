@@ -1372,3 +1372,9 @@ html[data-readwide]{--measure:44rem}
 .shelf-h{margin:clamp(18px,3vw,28px) auto 14px;text-align:center;font-family:var(--ui);
   font-size:.74rem;font-weight:400;letter-spacing:.34em;color:var(--gold)}
 .shelf-h em{font-style:normal;color:var(--muted);letter-spacing:.1em}
+
+/* زرار لينك الفصل جنب «اسمع الفصل» */
+.ch-link{font-size:.9rem;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid var(--line-2);
+  background:transparent;color:var(--ink-2);cursor:pointer;transition:.25s}
+.ch-link:hover,.ch-link:focus-visible{color:#0b0a09;background:linear-gradient(180deg,#f0da9d,var(--gold));border-color:transparent}
+[data-theme="light"] .ch-link{color:#5a4a1f;border-color:rgba(120,95,35,.35)}
