@@ -690,6 +690,8 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         <button class="icon-btn" type="button" data-space aria-label="تباعد الأسطر" title="تباعد الأسطر">↕</button>
         <span>عرض</span>
         <button class="icon-btn" type="button" data-wide aria-label="عرض الصفحة" title="عرض الصفحة">⇔</button>
+        <span>سرعة الصوت</span>
+        <button class="icon-btn" type="button" data-rate aria-label="سرعة القراءة الصوتية" title="سرعة القراءة الصوتية">♪ ١×</button>
       </div>
     </div>
   </article>

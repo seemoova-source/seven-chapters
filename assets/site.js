@@ -506,7 +506,31 @@
     var synth = window.speechSynthesis || null;
     var activeSay = null, sayVoice = null, sayAuto = false;
     var saySlug = slugFromPath() || location.pathname;
-    var LAST_KEY = 'sc-listen-' + saySlug, VOICE_KEY = 'sc-voice';
+    var LAST_KEY = 'sc-listen-' + saySlug, VOICE_KEY = 'sc-voice', RATE_KEY = 'sc-rate';
+    var RATES = [0.95, 1.15, 1.35];
+    var RATE_TXT = { '0.95': '♪ ١×', '1.15': '♪ ١٫٢×', '1.35': '♪ ١٫٤×' };
+    var RATE_SAY = { '0.95': 'عادي', '1.15': 'أسرع شوية', '1.35': 'أسرع' };
+    var curRate = parseFloat(saved(RATE_KEY) || '0.95') || 0.95;
+    if (RATES.indexOf(curRate) < 0) curRate = 0.95;
+    var rateBtn = document.querySelector('[data-rate]');
+    var paintRate = function () {
+      if (!rateBtn) return;
+      var k = String(curRate);
+      rateBtn.textContent = RATE_TXT[k] || RATE_TXT['0.95'];
+      rateBtn.setAttribute('aria-label', 'سرعة القراءة الصوتية: ' + (RATE_SAY[k] || 'عادي'));
+      rateBtn.classList.toggle('on', curRate !== 0.95);
+    };
+    paintRate();
+    if (rateBtn) {
+      rateBtn.addEventListener('click', function () {
+        var i = RATES.indexOf(curRate);
+        curRate = RATES[(i + 1) % RATES.length];
+        keep(RATE_KEY, String(curRate));
+        paintRate();
+        toast('سرعة الصوت: ' + (RATE_SAY[String(curRate)] || 'عادي'));
+        if (activeSay) { var again = activeSay; stopSay(); startSay(again, true); }
+      });
+    }
 
     function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -608,7 +632,7 @@
       var u = new SpeechSynthesisUtterance(txt);
       u.lang = sayVoice.lang || 'ar-EG';
       try { u.voice = sayVoice; } catch (e) {}
-      u.rate = 0.95;
+      u.rate = curRate;
       u.onend = function () {
         if (!sayAuto) { stopSay(); return; }
         var nx = nextSay(btn);
