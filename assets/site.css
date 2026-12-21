@@ -1393,6 +1393,7 @@ html[data-readwide]{--measure:44rem}
   background:transparent;color:var(--ink-2);cursor:pointer;transition:.25s}
 .ch-link:hover,.ch-link:focus-visible{color:#0b0a09;background:linear-gradient(180deg,#f0da9d,var(--gold));border-color:transparent}
 [data-theme="light"] .ch-link{color:#5a4a1f;border-color:rgba(120,95,35,.35)}
+.ch-link.ch-fix{text-decoration:none;font-size:.82rem;line-height:1.1;display:inline-block}
 
 /* البحث في الاقتباسات */
 .qfind{max-width:640px;margin:0 auto 22px}

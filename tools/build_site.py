@@ -628,10 +628,13 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
             '<section class="chap reveal" style="--i:0" id="ch%d" data-chapter="%d">\n'
             '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em>'
             '<button class="say" type="button" data-say="ch%d" aria-label="اسمع الفصل بصوت">♪ اسمع الفصل</button>'
-            '<button class="ch-link" type="button" data-chlink="ch%d" aria-label="انسخ لينك الفصل" title="لينك الفصل">🔗</button></div>\n%s\n'
+            '<button class="ch-link" type="button" data-chlink="ch%d" aria-label="انسخ لينك الفصل" title="لينك الفصل">🔗</button>'
+            '<a class="ch-link ch-fix" href="https://wa.me/201003469020?text=%s" target="_blank" rel="noopener"'
+            ' aria-label="بلّغ عن غلطة في الفصل" title="غلطة في النص؟">⚑ غلطة</a></div>\n%s\n'
             '<nav class="chapnav" aria-label="التنقل بعد فصل %s">%s</nav>\n</section>'
-            % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, i + 1, ps,
-               esc(c["title"]), "".join(nav)))
+            % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, i + 1,
+               quote("في «%s» — %s (%s): لقيت غلطة في النص: " % (novel["title"], c.get("label", ""), c["title"])),
+               ps, esc(c["title"]), "".join(nav)))
     secs = "\n\n".join(secs)
 
     if novel.get("closing"):
