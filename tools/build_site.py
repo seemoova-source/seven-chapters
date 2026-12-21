@@ -1318,6 +1318,7 @@ def page_downloads(data):
   </header>
 
   <div class="dl-all">
+    <img class="dl-all-cover" src="assets/all-cover.jpg" alt="غلاف الكتاب الجامع" width="88" height="132" loading="lazy" decoding="async">
     <div>
       <h2>الكتاب الجامع</h2>
       <p>%s في ملف واحد · %s</p>

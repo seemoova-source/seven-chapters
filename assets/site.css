@@ -1402,3 +1402,9 @@ html[data-readwide]{--measure:44rem}
 /* شريحة المكان في صفحة الرواية: لينك لخريطة المحافظة */
 .chip-place{text-decoration:none;border-color:rgba(201,164,76,.45)}
 .chip-place:hover{color:var(--gold-hi);border-color:var(--gold)}
+
+/* غلاف الكتاب الجامع في صفحة التنزيل */
+.dl-all{align-items:center}
+.dl-all-cover{width:88px;height:132px;object-fit:cover;border-radius:4px;
+  box-shadow:0 0 0 1px rgba(201,164,76,.35),0 14px 26px -18px #000;flex:0 0 auto}
+@media (max-width:520px){.dl-all-cover{width:66px;height:99px}}
