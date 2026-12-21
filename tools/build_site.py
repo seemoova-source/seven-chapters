@@ -627,10 +627,10 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         secs.append(
             '<section class="chap reveal" style="--i:0" id="ch%d" data-chapter="%d">\n'
             '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em>'
-            '<button class="say" type="button" data-say="ch%d" aria-label="اسمع الفصل بصوت">♪ اسمع الفصل</button>'
-            '<button class="ch-link" type="button" data-chlink="ch%d" aria-label="انسخ لينك الفصل" title="لينك الفصل">🔗</button>'
+            '<button class="say" type="button" data-say="ch%d" aria-label="اسمع الفصل بصوت">اسمع الفصل</button>'
+            '<button class="ch-link" type="button" data-chlink="ch%d" aria-label="انسخ لينك الفصل" title="لينك الفصل">لينك</button>'
             '<a class="ch-link ch-fix" href="https://wa.me/201003469020?text=%s" target="_blank" rel="noopener"'
-            ' aria-label="بلّغ عن غلطة في الفصل" title="غلطة في النص؟">⚑ غلطة</a></div>\n%s\n'
+            ' aria-label="بلّغ عن غلطة في الفصل" title="غلطة في النص؟">غلطة</a></div>\n%s\n'
             '<nav class="chapnav" aria-label="التنقل بعد فصل %s">%s</nav>\n</section>'
             % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, i + 1,
                quote("في «%s» — %s (%s): لقيت غلطة في النص: " % (novel["title"], c.get("label", ""), c["title"])),
@@ -714,7 +714,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         <button class="icon-btn" type="button" data-wide aria-label="عرض الصفحة" title="عرض الصفحة">⇔</button>
         <span>سرعة الصوت</span>
         <button class="icon-btn" type="button" data-rate aria-label="سرعة القراءة الصوتية" title="سرعة القراءة الصوتية">♪ ١×</button>
-        <button class="icon-btn" type="button" data-sayall aria-label="اسمع الرواية كلها" title="اسمع الرواية كلها">♪ اسمع الرواية</button>
+        <button class="icon-btn" type="button" data-sayall aria-label="اسمع الرواية كلها" title="اسمع الرواية كلها">اسمع الرواية</button>
       </div>
     </div>
   </article>
