@@ -732,6 +732,8 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
     </ol>
   </nav>
 
+  <a class="toc-fab" id="toc-fab" href="#toc" aria-label="ارجع للفهرس">الفهرس</a>
+
 %(secs)s
 
   <div class="endmark">

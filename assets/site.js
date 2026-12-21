@@ -359,6 +359,26 @@
     }
   });
 
+  /* ---------------- زرار «الفهرس» العايم ---------------- */
+  var tocFab = document.getElementById('toc-fab');
+  if (tocFab) {
+    var fabToggle = function () {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      tocFab.classList.toggle('on', y > 700);
+    };
+    fabToggle();
+    window.addEventListener('scroll', fabToggle, { passive: true });
+    tocFab.addEventListener('click', function (e) {
+      var t = document.getElementById('toc');
+      if (!t) return;
+      e.preventDefault();
+      try { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+      catch (err) { t.scrollIntoView(); }
+      var q = document.getElementById('nfq');
+      if (q) setTimeout(function () { try { q.focus({ preventScroll: true }); } catch (err) {} }, 420);
+    });
+  }
+
   /* ---------------- الشريط العلوي بيختفي وإنت بتنزل في القراءة ---------------- */
   if (here) {
     var hbLast = window.pageYOffset || 0;

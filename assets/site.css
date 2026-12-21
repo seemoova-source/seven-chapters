@@ -1382,3 +1382,19 @@ html[data-readwide]{--measure:44rem}
 /* البحث في الاقتباسات */
 .qfind{max-width:640px;margin:0 auto 22px}
 .qcard[hidden]{display:none}
+
+/* زرار «الفهرس» العايم في صفحة الرواية */
+.toc-fab{
+  position:fixed;inset-inline-start:16px;bottom:70px;z-index:55;
+  padding:9px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line-2);background:rgba(12,10,9,.85);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:var(--gold-hi);font-family:var(--ui);font-size:.68rem;letter-spacing:.16em;
+  text-decoration:none;opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .35s,transform .35s,border-color .3s;
+}
+.toc-fab.on{opacity:1;transform:none;pointer-events:auto}
+.toc-fab:hover{border-color:var(--gold);color:var(--gold)}
+[data-theme="light"] .toc-fab{background:rgba(255,252,244,.92);color:#5a4a1f}
+@media print{.toc-fab{display:none}}
