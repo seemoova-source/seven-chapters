@@ -671,6 +671,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         <span class="chip">%(nch)s</span>
         <span class="chip">%(words)s كلمة</span>
         <span class="chip">%(mins)s دقائق قراءة</span>
+        %(place_chip)s
       </div>
       <div class="actions">
         <button class="act fav-btn" type="button" data-fav="%(slug)s">☆ المفضلة</button>
@@ -751,6 +752,8 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
 """ % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True, sizes="(max-width: 620px) 62vw, 320px"), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
+       "place_chip": (('<a class="chip chip-place" href="../map.html#gov-%s">أحداثها في %s</a>'
+                       % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),
        "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 

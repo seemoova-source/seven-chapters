@@ -1398,3 +1398,7 @@ html[data-readwide]{--measure:44rem}
 .toc-fab:hover{border-color:var(--gold);color:var(--gold)}
 [data-theme="light"] .toc-fab{background:rgba(255,252,244,.92);color:#5a4a1f}
 @media print{.toc-fab{display:none}}
+
+/* شريحة المكان في صفحة الرواية: لينك لخريطة المحافظة */
+.chip-place{text-decoration:none;border-color:rgba(201,164,76,.45)}
+.chip-place:hover{color:var(--gold-hi);border-color:var(--gold)}
