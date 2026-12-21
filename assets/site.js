@@ -507,7 +507,10 @@
   /* ---------------- مشاركة / PDF ---------------- */
   var shareBtn = document.querySelector('[data-share]');
   if (shareBtn) shareBtn.addEventListener('click', function () {
-    var data = { title: document.title, text: document.querySelector('meta[name="description"]').content, url: location.href };
+    var st = shareBtn.getAttribute('data-sharetext');
+    var data = { title: document.title,
+      text: st || document.querySelector('meta[name="description"]').content,
+      url: location.href };
     if (navigator.share) {
       navigator.share(data).catch(function () {});
     } else if (navigator.clipboard) {

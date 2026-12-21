@@ -657,7 +657,9 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
     end = novel.get("end") or ["تمت"]
     end_html = "".join('<p class="word">%s</p>' % esc(e) for e in end[:1])
     url = "%s/n/%s.html" % (BASE_URL, novel["slug"])
-    watext = quote("%s — %s لـ%s\n%s" % (novel["title"], (genre_label(novel) or "رواية قصيرة"), site["author"], url))
+    hook = "«%s» — %s تُقرأ في %s دقيقة، تأليف %s" % (
+        novel["title"], (genre_label(novel) or "رواية قصيرة"), ar_digits(minutes), site["author"])
+    watext = quote(hook + "\n" + url)
     desc = novel_desc(novel, site, chapters, words)
 
     body = """  <article class="hero">
@@ -675,7 +677,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
       </div>
       <div class="actions">
         <button class="act fav-btn" type="button" data-fav="%(slug)s">☆ المفضلة</button>
-        <button class="act" type="button" data-share>مشاركة</button>
+        <button class="act" type="button" data-share data-sharetext="%(sharetext)s">مشاركة</button>
         <button class="act" type="button" data-card>كارت مشاركة</button>
         <button class="act" type="button" data-print>حفظ PDF</button>
         <a class="act" href="../epub/%(slug)s.epub" download>نزّل EPUB</a>
@@ -754,7 +756,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "place_chip": (('<a class="chip chip-place" href="../map.html#gov-%s">أحداثها في %s</a>'
                        % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),
-       "slug": novel["slug"], "watext": watext, "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
+       "slug": novel["slug"], "watext": watext, "sharetext": esc(hook), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
     ld = {
