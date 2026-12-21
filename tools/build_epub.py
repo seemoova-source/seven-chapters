@@ -18,6 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_site as B  # noqa: E402
 
+
+def arn(n):
+    """أرقام عربية-هندية: كل رقم في الكتاب المصدَّر يطلع عربي زي الموقع."""
+    return B.ar_digits(n)
+
 OUT = os.path.join(B.ROOT, "epub")
 NS = uuid.UUID("6f9619ff-8b86-d011-b42d-00c04fc964ff")
 STAMP = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -189,10 +194,10 @@ def build_all(data, site):
              xhtml(title, '<div class="cover"><img src="cover.jpg" alt="%s"/></div>' % esc(title))),
             ("titlepage", "title.xhtml", "البداية",
              xhtml(title,
-                   '<h1>%s</h1><p class="meta">%d رواية قصيرة</p>'
+                   '<h1>%s</h1><p class="meta">%s رواية قصيرة</p>'
                    '<p class="meta">تأليف %s</p>'
                    '<p class="meta">كل رواية من سبعة إلى ثمانية فصول ونهاية مكتملة ودرس.</p>'
-                   % (esc(title), len(novels), esc(author))))]
+                   % (esc(title), arn(len(novels)), esc(author))))]
 
     for i, n in enumerate(novels):
         body = ['<h1>%s</h1>' % esc(n["title"]),
@@ -211,6 +216,14 @@ def build_all(data, site):
         docs.append(("n%d" % (i + 1), "n%d.xhtml" % (i + 1), n["title"],
                      xhtml(n["title"], "\n".join(body))))
 
+    docs.append(("about", "about.xhtml", "عن الموقع",
+                 xhtml("عن الموقع",
+                       '<h1>عن الموقع</h1>'
+                       '<p>هذا الكتاب جُمع من موقع <b>%s</b> — كل روايات %s في مكان واحد، '
+                       'تُقرأ على الموقع أو تُنزَّل كتابًا، وتشتغل من غير إنترنت بعد أول زيارة.</p>'
+                       '<p class="meta">%s</p>'
+                       '<p class="meta">إن وصلتك نسخة من هذا الملف، تقدر تلاقي الباقي على %s</p>'
+                       % (esc(B.SITE_TITLE), esc(author), esc(B.BASE_URL), esc(B.BASE_URL)))))
     nav_items = "\n".join('<li><a href="%s">%s</a></li>' % (href, esc(t)) for _i, href, t, _x in docs[1:])
     nav = xhtml("المحتويات",
                 '<nav epub:type="toc" id="toc" xmlns:epub="http://www.idpf.org/2007/ops">'
@@ -233,7 +246,7 @@ def build_all(data, site):
     if cover_data:
         manifest.append('<item id="cover-img" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>')
     spine = "\n".join('<itemref idref="%s"/>' % _id for _id, _h, _t, _x in docs)
-    desc = "كل روايات %s في كتاب واحد: %d رواية قصيرة، كل واحدة من سبعة إلى ثمانية فصول." % (author, len(novels))
+    desc = "كل روايات %s في كتاب واحد: %s رواية قصيرة، كل واحدة من سبعة إلى ثمانية فصول." % (author, arn(len(novels)))
     opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" '
            'xml:lang="ar" dir="rtl">\n'
