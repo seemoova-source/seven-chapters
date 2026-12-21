@@ -739,9 +739,17 @@ body.hide-topbar .progress{opacity:.9}
 
 /* طباعة / حفظ PDF */
 @media print{
+  @page{size:A4;margin:14mm 16mm}
+  html,body{width:auto!important;max-width:none!important}
+  .wrap{width:auto!important;max-width:none!important;padding:0!important;margin:0!important}
+  .hero{display:block!important}
+  .hero .hmeta{margin-top:10px}
+  .chap,.lesson,.toc-panel,.endmark,.fbx{max-width:none!important;width:auto!important}
+  img{max-width:100%!important;height:auto!important}
   body{background:#fff!important;color:#000!important}
   .topbar,.progress,.totop,.pager,.chapnav,.search,.genres,.sortbar,.latest,.most-read,.newstrip,
-  .actions,.reader-tools,.resume,.foot-nav,.cursor-light,#stars,.fav-btn,.toast{display:none!important}
+  .actions,.reader-tools,.resume,.foot-nav,.cursor-light,#stars,.fav-btn,.toast,
+  .toc-fab,.fbx,.cardmodal,.say,.ch-link,.say-note,.dl-off,.qacts,.nfind,.intro,.install{display:none!important}
   .wrap{max-width:none;padding:0}
   .hero{border:0;background:none;box-shadow:none;padding:0 0 18px;margin:0}
   .hero .cover{max-width:200px}
