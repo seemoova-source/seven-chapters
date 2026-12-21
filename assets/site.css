@@ -359,6 +359,9 @@ body.hide-topbar .progress{opacity:.9}
   transition:color .25s,padding .25s}
 .toc-list a::before{content:counter(ch,arabic-indic);font-family:var(--ui);font-size:.74rem;
   color:var(--gold-deep);min-width:1.5em}
+.toc-list .toc-t{flex:1 1 auto;min-width:0}
+.toc-list .toc-m{margin-inline-start:auto;font-family:var(--ui);font-size:.68rem;
+  letter-spacing:.04em;color:var(--muted);white-space:nowrap}
 .toc-list a:hover{color:var(--gold-hi);padding-inline-start:10px}
 .toc-list li:last-child a{border-bottom:0}
 

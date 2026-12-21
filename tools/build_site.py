@@ -577,19 +577,30 @@ def novel_desc(novel, site, chapters, words):
 def page_novel(novel, prev_n, next_n, site, pick=None):
     chapters = novel["chapters"]
     ded = "<br>".join(esc(d) for d in novel.get("dedication", []))
-    words = 0
-    for c in chapters:
-        words += len(" ".join(read_chapter(c["file"])).split())
+    def _mins(w):
+        return max(1, round(w / 190))
+
+    def _wcount(path):
+        return len(" ".join(read_chapter(path)).split())
+
+    ch_words = [_wcount(c["file"]) for c in chapters]
+    words = sum(ch_words)
     if novel.get("lesson"):
-        words += len(" ".join(read_chapter(novel["lesson"]["file"])).split())
+        words += _wcount(novel["lesson"]["file"])
     minutes = max(1, round(words / 190))
 
+    # دقايق القراءة جنب كل فصل في الفهرس: القارئ يعرف يختار على قد وقته
     toc_items = "\n".join(
-        '<li><a href="#ch%d">%s</a></li>' % (i + 1, esc(c["title"])) for i, c in enumerate(chapters))
+        '<li><a href="#ch%d"><span class="toc-t">%s</span><span class="toc-m">%s د</span></a></li>'
+        % (i + 1, esc(c["title"]), ar_digits(_mins(ch_words[i]))) for i, c in enumerate(chapters))
     if novel.get("closing"):
-        toc_items += '\n        <li><a href="#closing">الخاتمة</a></li>'
+        toc_items += ('\n        <li><a href="#closing"><span class="toc-t">الخاتمة</span>'
+                      '<span class="toc-m">%s د</span></a></li>'
+                      % ar_digits(_mins(_wcount(novel["closing"]["file"]))))
     if novel.get("lesson"):
-        toc_items += '\n        <li><a href="#lesson">%s</a></li>' % esc(novel["lesson"]["title"])
+        toc_items += ('\n        <li><a href="#lesson"><span class="toc-t">%s</span>'
+                      '<span class="toc-m">%s د</span></a></li>'
+                      % (esc(novel["lesson"]["title"]), ar_digits(_mins(_wcount(novel["lesson"]["file"])))))
 
     secs = []
     for i, c in enumerate(chapters):
