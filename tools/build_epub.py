@@ -32,6 +32,19 @@ def esc(t):
     return html.escape(t or "", quote=False)
 
 
+def mins(txt):
+    """دقايق قراية الفصل: ١٩٠ كلمة/دقيقة، نفس معيار الموقع."""
+    return max(1, round(len((txt or "").split()) / 190))
+
+
+def nav_label(i, t, x):
+    """دقايق القراية للفصول بس — مش للغلاف ولا صفحة العنوان ولا «عن الموقع»."""
+    key = str(i or "")
+    if key.startswith("ch") or key in ("closing", "lesson"):
+        return "%s · %s د" % (t, arn(mins(x)))
+    return t
+
+
 def xhtml(title, body, css="style.css"):
     return ('<?xml version="1.0" encoding="utf-8"?>\n'
             '<!DOCTYPE html>\n'
@@ -116,7 +129,8 @@ def build_one(novel, site):
                      xhtml(c["title"], '<h2>%s</h2>\n%s' % (esc(c["title"]), paras(B.read_chapter(c["file"]))))))
 
     # ---------- nav.xhtml
-    nav_items = "\n".join('<li><a href="%s">%s</a></li>' % (href, esc(t)) for _id, href, t, _x in docs[1:])
+    nav_items = "\n".join('<li><a href="%s">%s</a></li>' % (href, esc(nav_label(_id, t, _x)))
+                          for _id, href, t, _x in docs[1:])
     nav = xhtml("المحتويات",
                 '<nav epub:type="toc" id="toc" xmlns:epub="http://www.idpf.org/2007/ops">'
                 '<h1>المحتويات</h1><ol>%s</ol></nav>' % nav_items)
@@ -124,7 +138,7 @@ def build_one(novel, site):
     # ---------- toc.ncx (للقراء القديمة)
     points = "\n".join(
         '<navPoint id="np%d" playOrder="%d"><navLabel><text>%s</text></navLabel>'
-        '<content src="%s"/></navPoint>' % (i + 1, i + 1, esc(t), href)
+        '<content src="%s"/></navPoint>' % (i + 1, i + 1, esc(nav_label(_id, t, _x)), href)
         for i, (_id, href, t, _x) in enumerate(docs))
     ncx = ('<?xml version="1.0" encoding="utf-8"?>\n'
            '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="ar">\n'
@@ -224,13 +238,14 @@ def build_all(data, site):
                        '<p class="meta">%s</p>'
                        '<p class="meta">إن وصلتك نسخة من هذا الملف، تقدر تلاقي الباقي على %s</p>'
                        % (esc(B.SITE_TITLE), esc(author), esc(B.BASE_URL), esc(B.BASE_URL)))))
-    nav_items = "\n".join('<li><a href="%s">%s</a></li>' % (href, esc(t)) for _i, href, t, _x in docs[1:])
+    nav_items = "\n".join('<li><a href="%s">%s</a></li>' % (href, esc(nav_label(_i, t, _x)))
+                          for _i, href, t, _x in docs[1:])
     nav = xhtml("المحتويات",
                 '<nav epub:type="toc" id="toc" xmlns:epub="http://www.idpf.org/2007/ops">'
                 '<h1>المحتويات</h1><ol>%s</ol></nav>' % nav_items)
     points = "\n".join(
         '<navPoint id="np%d" playOrder="%d"><navLabel><text>%s</text></navLabel>'
-        '<content src="%s"/></navPoint>' % (i + 1, i + 1, esc(t), href)
+        '<content src="%s"/></navPoint>' % (i + 1, i + 1, esc(nav_label(_id, t, _x)), href)
         for i, (_id, href, t, _x) in enumerate(docs))
     ncx = ('<?xml version="1.0" encoding="utf-8"?>\n'
            '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="ar">\n'
