@@ -748,6 +748,14 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
     <p class="name">تأليف %(author)s</p>
   </div>
 
+  <section class="fbx" aria-label="رأيك في الرواية">
+    <p class="fbx-t">خلصت «%(title)s»؟ قول للكاتب رأيك في سطر، أو ابعتله فكرة رواية جديدة.</p>
+    <div class="fbx-a">
+      <a class="act" href="https://wa.me/201003469020?text=%(fbq)s" target="_blank" rel="noopener">رأيي على واتساب</a>
+      <a class="act" href="../suggest.html">اقترح فكرة رواية</a>
+    </div>
+  </section>
+
   <nav class="pager" aria-label="التنقل بين الروايات">
     %(pager)s
   </nav>
@@ -759,7 +767,8 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "place_chip": (('<a class="chip chip-place" href="../map.html#gov-%s">أحداثها في %s</a>'
                        % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),
-       "slug": novel["slug"], "watext": watext, "sharetext": esc(hook), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
+       "slug": novel["slug"], "watext": watext, "sharetext": esc(hook),
+       "fbq": quote("قرأت «%s» على موقعك وحبيت أقول رأيي: " % novel["title"]), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
     ld = {
