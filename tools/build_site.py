@@ -679,6 +679,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
         %(place_chip)s
       </div>
       <div class="actions">
+        <a class="act primary" href="#ch1">ابدأ القراءة</a>
         <button class="act fav-btn" type="button" data-fav="%(slug)s">☆ المفضلة</button>
         <button class="act" type="button" data-share data-sharetext="%(sharetext)s">مشاركة</button>
         <button class="act" type="button" data-card>كارت مشاركة</button>
