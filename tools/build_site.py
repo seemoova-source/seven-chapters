@@ -1084,10 +1084,11 @@ def page_quotes(data):
       </figcaption>
       <div class="qacts">
         <button class="act" type="button" data-qcard="%s" data-qtitle="%s">كارت المشاركة</button>
+        <button class="act" type="button" data-qcopy="%s">انسخ الاقتباس</button>
         <a class="act" href="n/%s.html">اقرأ الرواية</a>
       </div>
     </figure>""" % (i, esc(n["quote"]), n["slug"], esc(n["title"]),
-                    esc(genre_name(n.get("genre"))), n["slug"], esc(n["title"]), n["slug"]))
+                    esc(genre_name(n.get("genre"))), n["slug"], esc(n["title"]), n["slug"], n["slug"]))
     modal = """  <div class="cardmodal" id="cardmodal" hidden>
     <div class="cm-box" role="dialog" aria-modal="true" aria-label="كارت المشاركة">
       <button class="cm-x" type="button" data-card-close aria-label="إغلاق">✕</button>

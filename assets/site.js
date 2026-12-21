@@ -1032,6 +1032,26 @@
     });
   }
 
+  /* ---------------- انسخ الاقتباس بجملته ونسبته ولينكه ---------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-qcopy]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var fig = b.closest('.qcard');
+    var q = fig ? fig.querySelector('.qtext') : null;
+    var a = fig ? fig.querySelector('.qnovel') : null;
+    var slug = b.getAttribute('data-qcopy');
+    var txt = (q ? q.textContent.trim() : '') +
+      (a ? '\n— من رواية «' + a.textContent.trim() + '» لحمدي خالد' : '') +
+      '\n' + location.origin + location.pathname.replace(/[^/]*$/, '') + 'n/' + slug + '.html';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(function () { toast('اتنسخ الاقتباس مع اسم الرواية واللينك'); },
+        function () { toast('مش قادر أنسخ، جرّب تاني'); });
+    } else {
+      toast('مش قادر أنسخ، جرّب تاني');
+    }
+  });
+
   /* ---------------- البحث في الاقتباسات ---------------- */
   var qq = document.getElementById('qq');
   var qgrid = document.getElementById('qgrid');
