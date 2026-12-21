@@ -585,7 +585,7 @@
     var saySlug = slugFromPath() || location.pathname;
     var LAST_KEY = 'sc-listen-' + saySlug, VOICE_KEY = 'sc-voice', RATE_KEY = 'sc-rate';
     var RATES = [0.95, 1.15, 1.35];
-    var RATE_TXT = { '0.95': '♪ ١×', '1.15': '♪ ١٫٢×', '1.35': '♪ ١٫٤×' };
+    var RATE_TXT = { '0.95': '١×', '1.15': '١٫٢×', '1.35': '١٫٤×' };
     var RATE_SAY = { '0.95': 'عادي', '1.15': 'أسرع شوية', '1.35': 'أسرع' };
     var curRate = parseFloat(saved(RATE_KEY) || '0.95') || 0.95;
     if (RATES.indexOf(curRate) < 0) curRate = 0.95;
@@ -660,11 +660,11 @@
     var sayAllBtn = document.querySelector('[data-sayall]');
     function stopSay() {
       sayAuto = false;
-      if (sayAllBtn) sayAllBtn.textContent = '♪ اسمع الرواية';
+      if (sayAllBtn) sayAllBtn.textContent = 'اسمع الرواية';
       try { if (synth) synth.cancel(); } catch (e) {}
       if (activeSay) {
         activeSay.classList.remove('on');
-        activeSay.textContent = '♪ اسمع الفصل';
+        activeSay.textContent = 'اسمع الفصل';
         activeSay = null;
       }
     }
@@ -673,7 +673,7 @@
     var lastCh = saved(LAST_KEY);
     if (lastCh) {
       var back = sayBtns.filter(function (b) { return b.getAttribute('data-say') === lastCh; })[0];
-      if (back) { back.textContent = '♪ كمّل من هنا'; back.classList.add('resume'); }
+      if (back) { back.textContent = 'كمّل من هنا'; back.classList.add('resume'); }
     }
 
     function nextSay(btn) {
