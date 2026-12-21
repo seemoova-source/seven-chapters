@@ -749,7 +749,8 @@ body.hide-topbar .progress{opacity:.9}
   body{background:#fff!important;color:#000!important}
   .topbar,.progress,.totop,.pager,.chapnav,.search,.genres,.sortbar,.latest,.most-read,.newstrip,
   .actions,.reader-tools,.resume,.foot-nav,.cursor-light,#stars,.fav-btn,.toast,
-  .toc-fab,.fbx,.cardmodal,.say,.ch-link,.say-note,.dl-off,.qacts,.nfind,.intro,.install{display:none!important}
+  .toc-fab,.fbx,.cardmodal,.say,.ch-link,.say-note,.dl-off,.qacts,.nfind,.intro,.install,
+  .foot{display:none!important}
   .wrap{max-width:none;padding:0}
   .hero{border:0;background:none;box-shadow:none;padding:0 0 18px;margin:0}
   .hero .cover{max-width:200px}
@@ -1431,3 +1432,9 @@ html[data-readwide]{--measure:44rem}
 .toc-list a.cur::before{color:var(--gold);font-weight:700}
 .toc-list a.cur{background:linear-gradient(90deg,transparent,rgba(201,164,76,.10));border-radius:4px}
 [data-theme="light"] .toc-list a.cur{color:#7a5a12;background:linear-gradient(90deg,transparent,rgba(201,164,76,.16))}
+
+/* سطر لينك الموقع بيظهر في النسخة المطبوعة/الـPDF بس */
+.print-url{display:none}
+@media print{
+  .print-url{display:block;margin:18px 0 0;text-align:center;font-size:9pt;color:#666;direction:ltr}
+}

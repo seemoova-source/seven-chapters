@@ -762,6 +762,8 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
   </nav>
 
 %(nextstory)s
+
+  <p class="print-url">%(printurl)s</p>
   %(foot)s
 """ % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True, sizes="(max-width: 620px) 62vw, 320px"), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
@@ -769,7 +771,8 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
        "place_chip": (('<a class="chip chip-place" href="../map.html#gov-%s">أحداثها في %s</a>'
                        % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),
        "slug": novel["slug"], "watext": watext, "sharetext": esc(hook),
-       "fbq": quote("قرأت «%s» على موقعك وحبيت أقول رأيي: " % novel["title"]), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
+       "fbq": quote("قرأت «%s» على موقعك وحبيت أقول رأيي: " % novel["title"]),
+       "printurl": "%s — تأليف %s · %s" % (esc(site["title"]), esc(site["author"]), BASE_URL.replace("https://", "")), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
     ld = {
