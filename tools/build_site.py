@@ -1808,7 +1808,16 @@ def write_meta(data):
            [fam_slug(f) + ".html" for f, _i, _g in GENRE_FAMILIES] + \
            ["n/%s.html" % n["slug"] for n in display_order(novels)]
     today = max([n.get("added", "2026-12-13") for n in novels] or ["2026-12-13"])
-    items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, today) for u in urls)
+    dates = published_dates()
+
+    def lastmod_for(u):
+        if u.startswith("n/"):
+            slug = u[2:-5]
+            return (dates.get(slug) or today)[:10]
+        return today[:10]
+
+    items = "\n".join("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (BASE_URL, u, lastmod_for(u))
+                       for u in urls)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % items)
