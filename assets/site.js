@@ -359,6 +359,33 @@
     }
   });
 
+  /* ---------------- الفصل الحالي متعلّم في الفهرس ---------------- */
+  var tocList = document.querySelector('.toc-list');
+  if (tocList && here) {
+    var tocLinks = [].slice.call(tocList.querySelectorAll('a[href^="#"]'));
+    var tocCur = '';
+    var markToc = function () {
+      var y = window.pageYOffset || 0;
+      var cur = '';
+      tocLinks.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        var el = document.getElementById(id);
+        if (!el) return;
+        var top = el.getBoundingClientRect().top + y;
+        if (top <= y + 160) cur = id;
+      });
+      if (cur === tocCur) return;
+      tocCur = cur;
+      tocLinks.forEach(function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + cur); });
+    };
+    markToc();
+    var tocT = 0;
+    window.addEventListener('scroll', function () {
+      if (tocT) return;
+      tocT = setTimeout(function () { tocT = 0; markToc(); }, 180);
+    }, { passive: true });
+  }
+
   /* ---------------- زرار «الفهرس» العايم ---------------- */
   var tocFab = document.getElementById('toc-fab');
   if (tocFab) {

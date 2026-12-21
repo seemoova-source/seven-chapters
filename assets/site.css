@@ -1417,3 +1417,9 @@ html[data-readwide]{--measure:44rem}
 .fbx-a{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 [data-theme="light"] .fbx{background:linear-gradient(180deg,#fffdf7,#f4ecdc);border-color:rgba(120,95,35,.3)}
 [data-theme="light"] .fbx-t{color:#3d3323}
+
+/* الفصل اللي إنت فيه متعلّم في الفهرس */
+.toc-list a.cur{color:var(--gold-hi)}
+.toc-list a.cur::before{color:var(--gold);font-weight:700}
+.toc-list a.cur{background:linear-gradient(90deg,transparent,rgba(201,164,76,.10));border-radius:4px}
+[data-theme="light"] .toc-list a.cur{color:#7a5a12;background:linear-gradient(90deg,transparent,rgba(201,164,76,.16))}
