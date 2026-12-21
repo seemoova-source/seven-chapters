@@ -740,6 +740,9 @@ body.hide-topbar .progress{opacity:.9}
 /* طباعة / حفظ PDF */
 @media print{
   @page{size:A4;margin:14mm 16mm}
+  /* كروم بيضيّق تخطيط الطباعة لو اتجاه الجذر RTL: نخلي الجذر LTR والاتجاه العربي على .wrap */
+  html,body{direction:ltr!important}
+  .wrap{direction:rtl!important}
   html,body{width:auto!important;max-width:none!important}
   .wrap{width:auto!important;max-width:none!important;padding:0!important;margin:0!important}
   .hero{display:block!important}
