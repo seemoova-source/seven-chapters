@@ -219,12 +219,15 @@ def joinfix(body):
                   r'<span class="meta"><span class="jf">\1</span></span>', body)
 
 
-def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class="", overlay="", og_type="website"):
+def page(title, desc, body, prefix="", active="", og_image=None, canonical=None, extra_head="", body_class="", overlay="", og_type="website", og_w=2160, og_h=2700):
     body = joinfix(body)
     og = ""
     if og_image:
         og = ('<meta property="og:image" content="%s/%s">\n'
-              '<meta property="og:image:alt" content="غلاف رواية">\n' % (BASE_URL, og_image))
+              '<meta property="og:image:width" content="%d">\n'
+              '<meta property="og:image:height" content="%d">\n'
+              '<meta property="og:image:alt" content="%s">\n'
+              % (BASE_URL, og_image, og_w, og_h, esc(title)))
     else:
         # الصفحات اللي مش رواية: كارت الموقع العام
         og = ('<meta property="og:image" content="%s/assets/og-site-v2.jpg">\n'
@@ -482,7 +485,7 @@ def page_index(data):
 </div>""" % (esc(site["author"]), esc(site["title"])))
     return page("%s — تأليف %s" % (site["title"], site["author"]),
                 site["intro"], body, prefix="", active="home",
-                og_image=og_cover(ordered[0]) if ordered else None, canonical="index.html",
+                og_image=("assets/share/%s.jpg" % ordered[0]["slug"]) if ordered else None, canonical="index.html",
                 extra_head='<script type="application/ld+json">%s</script>\n' % json.dumps({
                     "@context": "https://schema.org", "@type": "WebSite",
                     "name": site["title"], "alternateName": "رواية ال7 فصول",
