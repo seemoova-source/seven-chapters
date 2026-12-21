@@ -772,7 +772,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
                        % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),
        "slug": novel["slug"], "watext": watext, "sharetext": esc(hook),
        "fbq": quote("قرأت «%s» على موقعك وحبيت أقول رأيي: " % novel["title"]),
-       "printurl": "%s — تأليف %s · %s" % (esc(site["title"]), esc(site["author"]), BASE_URL.replace("https://", "")), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
+       "printurl": "%s — تأليف %s<br><bdi dir=\"ltr\">%s</bdi>" % (esc(site["title"]), esc(site["author"]), BASE_URL.replace("https://", "")), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
     ld = {
