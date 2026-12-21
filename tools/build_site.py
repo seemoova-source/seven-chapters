@@ -624,6 +624,14 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
             nav.append('<a class="next off" href="#ch%d" aria-hidden="true"><span>الفصل التالي</span><b>—</b></a>' % (i + 1))
         sub = c.get("subtitle") or ""
         sub_html = '<p class="sub">%s</p>' % esc(sub) if sub else ""
+        # الوقت الباقي في الرواية بعد الفصل ده: يساعد القارئ يقرر يكمّل دلوقتي ولا لأ
+        rem = sum(ch_words[i + 1:])
+        if novel.get("closing"):
+            rem += _wcount(novel["closing"]["file"])
+        if novel.get("lesson"):
+            rem += _wcount(novel["lesson"]["file"])
+        left_html = ('<p class="chap-left">فاضل حوالي %s د في الرواية</p>' % ar_digits(max(1, round(rem / 190)))
+                     if rem > 0 else "")
         secs.append(
             '<section class="chap reveal" style="--i:0" id="ch%d" data-chapter="%d">\n'
             '<div class="h"><span>%s</span><h2>%s</h2>%s<em>%s</em>'
@@ -631,10 +639,10 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
             '<button class="ch-link" type="button" data-chlink="ch%d" aria-label="انسخ لينك الفصل" title="لينك الفصل">لينك</button>'
             '<a class="ch-link ch-fix" href="https://wa.me/201003469020?text=%s" target="_blank" rel="noopener"'
             ' aria-label="بلّغ عن غلطة في الفصل" title="غلطة في النص؟">غلطة</a></div>\n%s\n'
-            '<nav class="chapnav" aria-label="التنقل بعد فصل %s">%s</nav>\n</section>'
+            '<nav class="chapnav" aria-label="التنقل بعد فصل %s">%s</nav>\n%s</section>'
             % (i + 1, i + 1, esc(c.get("label", "")), esc(c["title"]), sub_html, ORNAMENT, i + 1, i + 1,
                quote("في «%s» — %s (%s): لقيت غلطة في النص: " % (novel["title"], c.get("label", ""), c["title"])),
-               ps, esc(c["title"]), "".join(nav)))
+               ps, esc(c["title"]), "".join(nav), left_html))
     secs = "\n\n".join(secs)
 
     if novel.get("closing"):

@@ -421,6 +421,8 @@ body.hide-topbar .progress{opacity:.9}
   color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .28s}
 .chapnav a:hover{border-color:var(--line-2);background:rgba(30,24,17,.8)}
 .chapnav a:hover b{color:var(--gold-hi)}
+.chap-left{margin:14px 0 0;text-align:center;font-family:var(--ui);font-size:.66rem;
+  letter-spacing:.08em;color:var(--muted)}
 .chapnav .next{text-align:end}
 .chapnav .off{visibility:hidden;pointer-events:none}
 
@@ -756,7 +758,7 @@ body.hide-topbar .progress{opacity:.9}
   .topbar,.progress,.totop,.pager,.chapnav,.search,.genres,.sortbar,.latest,.most-read,.newstrip,
   .actions,.reader-tools,.resume,.foot-nav,.cursor-light,#stars,.fav-btn,.toast,
   .toc-fab,.fbx,.cardmodal,.say,.ch-link,.say-note,.dl-off,.qacts,.nfind,.intro,.install,
-  .foot,section.more{display:none!important}
+  .foot,section.more,.chap-left{display:none!important}
   .wrap{max-width:none;padding:0}
   .hero{border:0;background:none;box-shadow:none;padding:0 0 18px;margin:0}
   .hero .cover{max-width:200px}
