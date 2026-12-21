@@ -182,7 +182,12 @@ def build_all(data, site):
     bookid = "urn:uuid:%s" % uuid.uuid5(NS, "seven-chapters/all")
     title = "كل روايات %s — %s" % (B.SITE_TITLE, author)
 
-    docs = [("titlepage", "title.xhtml", "البداية",
+    cover_path = os.path.join(B.ROOT, "assets", "all-cover.jpg")
+    cover_data = open(cover_path, "rb").read() if os.path.exists(cover_path) else None
+
+    docs = [("cover", "cover.xhtml", "الغلاف",
+             xhtml(title, '<div class="cover"><img src="cover.jpg" alt="%s"/></div>' % esc(title))),
+            ("titlepage", "title.xhtml", "البداية",
              xhtml(title,
                    '<h1>%s</h1><p class="meta">%d رواية قصيرة</p>'
                    '<p class="meta">تأليف %s</p>'
@@ -225,6 +230,8 @@ def build_all(data, site):
                 '<item id="css" href="style.css" media-type="text/css"/>']
     for _id, href, _t, _x in docs:
         manifest.append('<item id="%s" href="%s" media-type="application/xhtml+xml"/>' % (_id, href))
+    if cover_data:
+        manifest.append('<item id="cover-img" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>')
     spine = "\n".join('<itemref idref="%s"/>' % _id for _id, _h, _t, _x in docs)
     desc = "كل روايات %s في كتاب واحد: %d رواية قصيرة، كل واحدة من سبعة إلى ثمانية فصول." % (author, len(novels))
     opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
@@ -236,9 +243,11 @@ def build_all(data, site):
            '<dc:language>ar</dc:language>\n<dc:description>%s</dc:description>\n'
            '<dc:subject>روايات قصيرة</dc:subject>\n<dc:publisher>%s</dc:publisher>\n'
            '<meta property="dcterms:modified">%s</meta>\n'
+           '%s'
            '</metadata>\n<manifest>\n%s\n</manifest>\n'
            '<spine toc="ncx" page-progression-direction="rtl">\n%s\n</spine>\n</package>\n'
            % (bookid, esc(title), esc(author), esc(desc), esc(B.SITE_TITLE), STAMP,
+              ('<meta name="cover" content="cover-img"/>\n' if cover_data else ""),
               "\n".join(manifest), spine))
 
     container = ('<?xml version="1.0" encoding="utf-8"?>\n'
@@ -256,6 +265,8 @@ def build_all(data, site):
         z.writestr("OEBPS/style.css", CSS, compress_type=zipfile.ZIP_DEFLATED)
         for _id, href, _t, x in docs:
             z.writestr("OEBPS/" + href, x, compress_type=zipfile.ZIP_DEFLATED)
+        if cover_data:
+            z.writestr("OEBPS/cover.jpg", cover_data, compress_type=zipfile.ZIP_STORED)
     return path, len(docs)
 
 
