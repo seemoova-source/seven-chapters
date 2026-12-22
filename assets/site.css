@@ -726,6 +726,7 @@ body.hide-topbar .progress{opacity:.9}
 }
 [data-theme="light"] .act:hover,[data-theme="light"] .act.on{color:#fff}
 [data-theme="light"] .genres button.on,[data-theme="light"] .sortbar button.on{color:#2a2109}
+[data-theme="light"] .card .genre{color:#6f5518;text-shadow:none}
 [data-theme="light"] .fav-btn{background:rgba(255,252,244,.8)}
 [data-theme="light"] .progress{box-shadow:none}
 
