@@ -1108,6 +1108,76 @@
     }
   });
 
+  /* ---------------- صوّر الاقتباس (صورة جاهزة للمشاركة) ---------------- */
+  function quoteImage(txt, title, done) {
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#0b0a09'; x.fillRect(0, 0, W, H);
+    var g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(201,164,76,.10)'); g.addColorStop(1, 'rgba(201,164,76,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(201,164,76,.5)'; x.lineWidth = 3;
+    x.strokeRect(56, 56, W - 112, H - 112);
+    x.textAlign = 'center';
+    try { x.direction = 'rtl'; } catch (e) {}
+    var maxW = W - 240;
+    var words = txt.split(/\s+/), lines = [], line = '';
+    x.font = '400 56px "Amiri", serif';
+    words.forEach(function (w) {
+      var t = line ? line + ' ' + w : w;
+      if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; }
+      else { line = t; }
+    });
+    if (line) lines.push(line);
+    if (lines.length > 9) { lines = lines.slice(0, 9); lines[8] = lines[8] + '…'; }
+    var lh = 96;
+    var startY = H / 2 - ((lines.length - 1) * lh) / 2 - 40;
+    x.fillStyle = '#f1e7d2';
+    lines.forEach(function (l, i) { x.fillText(l, W / 2, startY + i * lh); });
+    var afterY = startY + lines.length * lh + 40;
+    x.font = '700 44px "Aref Ruqaa", serif';
+    x.fillStyle = '#d8b25c';
+    x.fillText('«' + title + '»', W / 2, afterY);
+    x.font = '400 28px "Cairo", sans-serif';
+    x.fillStyle = 'rgba(241,231,210,.55)';
+    x.fillText('تأليف حمدي خالد · رواية الـ٧ فصول', W / 2, H - 130);
+    done(c);
+  }
+  function qimgSave(c, title) {
+    c.toBlob(function (blob) {
+      if (!blob) { toast('مش قادر أعمل الصورة، جرّب تاني'); return; }
+      var name = 'quote-' + (title || 'novel').replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 40) + '.png';
+      var file = null;
+      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: title }).catch(function () {});
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      toast('اتنزلت الصورة — ابعتها زي ما تحب');
+    }, 'image/png');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-qimg]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var fig = b.closest('.qcard');
+    if (!fig) return;
+    var q = fig.querySelector('.qtext');
+    var a = fig.querySelector('.qnovel');
+    var txt = q ? q.textContent.trim() : '';
+    if (!txt) return;
+    var title = a ? a.textContent.trim() : '';
+    var run = function () { quoteImage(txt, title, function (c) { qimgSave(c, title); }); };
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); } else { run(); }
+  });
+
   /* ---------------- احفظ الاقتباس في «اقتباساتي» ---------------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-qsave]') : null;

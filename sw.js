@@ -1,7 +1,7 @@
 /* رواية الـ٧ فصول — service worker
    يخزّن الموقع وكل فصل يفتحه القارئ، عشان يكمّل قراءة من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
-const CACHE = 'seven-chapters-dfda7ed4';
+const CACHE = 'seven-chapters-92da6cac';
 const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
   './stats.html', './quotes.html', './map.html', './downloads.html', './find.html',
   './lessons.html', './my.html', './time.html', './manifest.webmanifest',

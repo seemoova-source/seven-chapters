@@ -817,6 +817,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
        "qblock": (('<figure class="qcard nquote"><blockquote class="qtext">%s</blockquote>'
                    '<figcaption class="qmeta"><span class="qnovel">%s</span>'
                    '<span class="qacts"><button class="act" type="button" data-qsave="1">احفظ</button>'
+                   '<button class="act" type="button" data-qimg="1">صوّر</button>'
                    '<button class="act" type="button" data-qcopy="%s">انسخ الاقتباس</button>'
                    '</span></figcaption></figure>') % (esc(novel["quote"]), esc(novel["title"]), esc(novel["slug"]))
                   if novel.get("quote") else ""),
