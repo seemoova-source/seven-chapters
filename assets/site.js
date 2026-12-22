@@ -1108,6 +1108,33 @@
     }
   });
 
+  /* ---------------- احفظ الاقتباس في «اقتباساتي» ---------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-qsave]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var fig = b.closest('.qcard');
+    if (!fig) return;
+    var q = fig.querySelector('.qtext');
+    var a = fig.querySelector('.qnovel');
+    var cp = fig.querySelector('[data-qcopy]');
+    var slug = cp ? (cp.getAttribute('data-qcopy') || '') : '';
+    var txt = q ? q.textContent.trim() : '';
+    if (!txt) return;
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('sc-quotes') || '[]') || []; } catch (err) { list = []; }
+    var key = (slug || 'x') + '|' + txt.slice(0, 60);
+    if (list.some(function (x) { return x && x.k === key; })) {
+      toast('الاقتباس ده محفوظ عندك بالفعل');
+      return;
+    }
+    list.push({ s: slug, t: a ? a.textContent.trim() : '', c: '', ct: '', q: txt, k: key, at: Date.now() });
+    try {
+      localStorage.setItem('sc-quotes', JSON.stringify(list.slice(-200)));
+      toast('اتحفظ في مكتبتي — هتلاقيه في «اقتباساتي»');
+    } catch (err) { toast('مش قادر أحفظ — يمكن مساحة المتصفح مليانة'); }
+  });
+
   /* ---------------- البحث في الاقتباسات ---------------- */
   var qq = document.getElementById('qq');
   var qgrid = document.getElementById('qgrid');

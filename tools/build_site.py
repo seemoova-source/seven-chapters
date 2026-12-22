@@ -414,6 +414,7 @@ def page_index(data):
       <blockquote class="qtext" id="dq-text"></blockquote>
       <figcaption class="qmeta"><span class="qnovel" id="dq-title"></span>
         <span class="qacts"><a class="act" id="dq-link" href="index.html">اقرا الرواية</a>
+        <button class="act" type="button" data-qsave="1">احفظ</button>
         <button class="act" type="button" id="dq-copy" data-qcopy="">انسخ الاقتباس</button></span>
       </figcaption>
     </figure>
@@ -815,7 +816,8 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
                        % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),
        "qblock": (('<figure class="qcard nquote"><blockquote class="qtext">%s</blockquote>'
                    '<figcaption class="qmeta"><span class="qnovel">%s</span>'
-                   '<span class="qacts"><button class="act" type="button" data-qcopy="%s">انسخ الاقتباس</button>'
+                   '<span class="qacts"><button class="act" type="button" data-qsave="1">احفظ</button>'
+                   '<button class="act" type="button" data-qcopy="%s">انسخ الاقتباس</button>'
                    '</span></figcaption></figure>') % (esc(novel["quote"]), esc(novel["title"]), esc(novel["slug"]))
                   if novel.get("quote") else ""),
        "slug": novel["slug"], "watext": watext, "sharetext": esc(hook),
