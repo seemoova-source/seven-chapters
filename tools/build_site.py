@@ -406,6 +406,22 @@ def page_index(data):
 
 """ % new_items) if newest else ""
 
+    dq_pool = [{"s": n["slug"], "t": n["title"], "q": n["quote"]}
+               for n in ordered if (n.get("quote") or "").strip()]
+    dailyq = """  <section class="dq" id="dq" aria-labelledby="dq-h">
+    <h2 id="dq-h">اقتباس النهارده</h2>
+    <figure class="qcard" id="dq-card" hidden>
+      <blockquote class="qtext" id="dq-text"></blockquote>
+      <figcaption class="qmeta"><span class="qnovel" id="dq-title"></span>
+        <span class="qacts"><a class="act" id="dq-link" href="index.html">اقرا الرواية</a>
+        <button class="act" type="button" id="dq-copy" data-qcopy="">انسخ الاقتباس</button></span>
+      </figcaption>
+    </figure>
+  </section>
+  <script type="application/json" id="dq-data">%s</script>
+
+""" % json.dumps(dq_pool, ensure_ascii=False, separators=(",", ":"))
+
     body = new_strip + """  <header class="mast">
     <p class="kicker">تأليف %(author)s</p>
     <h1 class="site-title">%(site)s</h1>
@@ -433,7 +449,7 @@ def page_index(data):
     <div class="latest-row">%(latest)s</div>
   </section>
 
-%(week)s  <section class="latest resume-home" id="resume-home" aria-labelledby="rh-h" hidden>
+%(week)s%(dailyq)s  <section class="latest resume-home" id="resume-home" aria-labelledby="rh-h" hidden>
     <h2 id="rh-h">كمّل القراءة</h2>
     <div class="latest-row" id="resume-row"></div>
   </section>
@@ -474,7 +490,7 @@ def page_index(data):
   %(foot)s
 """ % {"author": esc(site["author"]), "site": esc(site["title"]), "intro": esc(site["intro"]),
        "count": esc(novel_count(len(novels))), "latest": latest_cards, "tabs": tabs, "week": week_block,
-       "cards": cards, "foot": foot("")}
+       "cards": cards, "foot": foot(""), "dailyq": dailyq}
 
     intro = ("""<div class="intro" id="intro" hidden aria-hidden="true">
   <div class="intro-in">

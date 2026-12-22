@@ -838,6 +838,13 @@ body.hide-topbar .progress{opacity:.9}
 .nquote .qacts{flex:0 0 auto}
 .nquote .qacts .act{font-size:.72rem;padding:6px 12px}
 
+/* كارت الاقتباس في الوضع النهاري: الخلفية الداكنة كانت بتخلي النص الداكن مش مقروء */
+[data-theme="light"] .qcard{background:linear-gradient(180deg,#fffdf7,#f7f1e3);border-color:rgba(122,90,18,.28)}
+[data-theme="light"] .qcard .qtext{color:#241d14}
+[data-theme="light"] .qcard .qmeta{border-top-color:rgba(122,90,18,.18)}
+[data-theme="light"] .qcard .qnovel{color:#7a5a12}
+[data-theme="light"] .qcard::before{opacity:.14}
+
 /* ---------- زر رواية عشوائية ---------- */
 .hero-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 #random-btn{letter-spacing:.04em}
@@ -1457,3 +1464,10 @@ html[data-readwide]{--measure:44rem}
 @media print{
   .print-url{display:block;margin:18px 0 0;text-align:center;font-size:9pt;color:#666;line-height:1.8}
 }
+
+/* اقتباس النهارده في الرئيسية */
+.dq{max-width:640px;margin:0 auto clamp(24px,4vw,36px)}
+.dq>h2{margin:0 0 14px;font-family:var(--ui);font-size:.66rem;font-weight:400;letter-spacing:.34em;color:var(--muted);text-align:center}
+.dq .qcard{margin:0}
+.dq .qacts .act{font-size:.72rem;padding:6px 12px}
+@media print{.dq{display:none!important}}

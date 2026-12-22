@@ -1357,6 +1357,27 @@
   }
 
 
+  /* ---------------- اقتباس النهارده ---------------- */
+  var dqData = document.getElementById('dq-data'), dqCard = document.getElementById('dq-card');
+  if (dqData && dqCard) {
+    var dqPool = [];
+    try { dqPool = JSON.parse(dqData.textContent) || []; } catch (e) { dqPool = []; }
+    var dqFavs = [];
+    try { dqFavs = JSON.parse(localStorage.getItem('sc-favs') || '[]') || []; } catch (e) { dqFavs = []; }
+    var dqRest = dqPool.filter(function (x) { return dqFavs.indexOf(x.s) < 0; });
+    if (!dqRest.length) dqRest = dqPool;
+    if (dqRest.length) {
+      var dd = new Date();
+      var dqSeed = dd.getFullYear() * 372 + (dd.getMonth() + 1) * 31 + dd.getDate();
+      var dqPick = dqRest[dqSeed % dqRest.length];
+      document.getElementById('dq-text').textContent = dqPick.q;
+      document.getElementById('dq-title').textContent = dqPick.t;
+      document.getElementById('dq-link').setAttribute('href', 'n/' + dqPick.s + '.html');
+      document.getElementById('dq-copy').setAttribute('data-qcopy', dqPick.s);
+      dqCard.hidden = false;
+    }
+  }
+
   /* ---------------- رواية عشوائية ---------------- */
   var rndBtn = document.getElementById('random-btn');
   if (rndBtn) rndBtn.addEventListener('click', function () {
