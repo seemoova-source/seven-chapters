@@ -1384,6 +1384,24 @@
     }
   }
 
+  /* ---------------- شارك إنك خلّصت الرواية ---------------- */
+  [].forEach.call(document.querySelectorAll('[data-nshare]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var t = (document.querySelector('.n-title') || {}).textContent || document.title.split('—')[0].trim();
+      var url = location.origin + location.pathname;
+      var txt = 'خلصت رواية «' + t.replace(/[«»]/g, '').trim() + '» لحمدي خالد. ' + url;
+      if (navigator.share) {
+        navigator.share({ title: t.trim(), text: txt, url: url }).catch(function () {});
+        return;
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function () {
+          toast('اتنسخ — ابعته لأي حد');
+        }, function () { toast('مش قادر أنسخ، جرّب تاني'); });
+      } else { toast('مش قادر أنسخ، جرّب تاني'); }
+    });
+  });
+
   /* ---------------- تنقّل بالكيبورد بين الفصول (كمبيوتر) ---------------- */
   (function () {
     var chaps = [].slice.call(document.querySelectorAll('section.chap'));

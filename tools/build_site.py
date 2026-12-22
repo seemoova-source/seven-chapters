@@ -795,6 +795,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
     <div class="fbx-a">
       <a class="act" href="https://wa.me/201003469020?text=%(fbq)s" target="_blank" rel="noopener">رأيي على واتساب</a>
       <a class="act" href="../suggest.html">اقترح فكرة رواية</a>
+      <button class="act" type="button" data-nshare="%(slug)s">شارك إنك خلّصتها</button>
     </div>
   </section>
 
@@ -818,6 +819,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
                   if novel.get("quote") else ""),
        "slug": novel["slug"], "watext": watext, "sharetext": esc(hook),
        "fbq": quote("قرأت «%s» على موقعك وحبيت أقول رأيي: " % novel["title"]),
+       "slug": novel["slug"],
        "printurl": "%s — تأليف %s<br><bdi dir=\"ltr\">%s</bdi>" % (esc(site["title"]), esc(site["author"]), BASE_URL.replace("https://", "")), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
        "pager": "".join(pager), "nextstory": next_story_html(pick), "foot": foot("../")}
 
