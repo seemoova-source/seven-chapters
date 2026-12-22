@@ -1071,9 +1071,13 @@
     var q = fig ? fig.querySelector('.qtext') : null;
     var a = fig ? fig.querySelector('.qnovel') : null;
     var slug = b.getAttribute('data-qcopy');
+    var here = location.origin + location.pathname;
+    var inNovel = here.match(/^(.*\/n\/)[^\/]+\.html$/);
+    var qurl = inNovel ? inNovel[1] + slug + '.html'
+      : here.replace(/[^\/]*$/, '') + 'n/' + slug + '.html';
     var txt = (q ? q.textContent.trim() : '') +
       (a ? '\n— من رواية «' + a.textContent.trim() + '» لحمدي خالد' : '') +
-      '\n' + location.origin + location.pathname.replace(/[^/]*$/, '') + 'n/' + slug + '.html';
+      '\n' + qurl;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(txt).then(function () { toast('اتنسخ الاقتباس مع اسم الرواية واللينك'); },
         function () { toast('مش قادر أنسخ، جرّب تاني'); });
