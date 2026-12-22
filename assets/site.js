@@ -953,7 +953,13 @@
   function applySort(mode) {
     if (!cardsAll.length) return;
     var arr = cardsAll.slice();
-    if (mode === 'alpha') {
+    if (mode === 'short' || mode === 'long') {
+      arr.sort(function (a, b) {
+        var ma = +a.getAttribute('data-min') || 0, mb = +b.getAttribute('data-min') || 0;
+        if (ma !== mb) return mode === 'short' ? ma - mb : mb - ma;
+        return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '', 'ar');
+      });
+    } else if (mode === 'alpha') {
       arr.sort(function (a, b) {
         return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '', 'ar');
       });

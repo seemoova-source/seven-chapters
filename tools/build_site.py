@@ -307,7 +307,7 @@ def foot(prefix=""):
 
 def card_html(n, idx):
     return ('<div class="card-wrap reveal" style="--i:%d" data-added="%s" data-order="%d" '
-            'data-title="%s" data-genre="%s" data-slug="%s" data-topics="%s">\n'
+            'data-title="%s" data-genre="%s" data-slug="%s" data-topics="%s" data-min="%d">\n'
             '  <a class="card" href="n/%s.html">\n'
             '    %s\n'
             '    <h3>%s</h3>\n'
@@ -319,7 +319,7 @@ def card_html(n, idx):
             'aria-pressed="false" title="المفضلة">☆</button>\n'
             '</div>' % (idx, n.get("added", ""), n.get("order", 0), esc(n["title"]),
                         esc((n.get("genre") or "").strip()), n["slug"],
-                        esc(" ".join(TOPICS.get(n["slug"], []))), n["slug"],
+                        esc(" ".join(TOPICS.get(n["slug"], []))), novel_minutes(n)[0], n["slug"],
                         cover_block(n, eager=idx < 4, vt=True), esc(n["title"]),
                         esc(genre_label(n)), esc(n.get("tagline", "")),
                         chapter_count(len(n["chapters"])), n["slug"]))
@@ -467,6 +467,8 @@ def page_index(data):
     <button type="button" data-sort="newest" class="on">الأحدث</button>
     <button type="button" data-sort="oldest">الأقدم</button>
     <button type="button" data-sort="alpha">أبجدي</button>
+    <button type="button" data-sort="short">الأقصر</button>
+    <button type="button" data-sort="long">الأطول</button>
   </div>
 
   <section class="notify reveal" id="notify">
