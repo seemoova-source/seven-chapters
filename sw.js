@@ -1,11 +1,11 @@
 /* رواية الـ٧ فصول — service worker
    يخزّن الموقع وكل فصل يفتحه القارئ، عشان يكمّل قراءة من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
-const CACHE = 'seven-chapters-f1d4569c';
+const CACHE = 'seven-chapters-01090294';
 const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
   './stats.html', './quotes.html', './map.html', './downloads.html', './find.html',
   './lessons.html', './my.html', './time.html', './manifest.webmanifest',
-  './assets/site.css', './assets/site.js', './assets/fonts.css',
+  './assets/site.css', './assets/site.js', './assets/fonts.css', './assets/dq.json',
   './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png'];
 
 self.addEventListener('install', function (e) {

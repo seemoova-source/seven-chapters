@@ -419,9 +419,10 @@ def page_index(data):
       </figcaption>
     </figure>
   </section>
-  <script type="application/json" id="dq-data">%s</script>
 
-""" % json.dumps(dq_pool, ensure_ascii=False, separators=(",", ":"))
+"""
+    with open(os.path.join(ROOT, "assets", "dq.json"), "w", encoding="utf-8") as _f:
+        json.dump(dq_pool, _f, ensure_ascii=False, separators=(",", ":"))
 
     body = new_strip + """  <header class="mast">
     <p class="kicker">تأليف %(author)s</p>
@@ -1923,7 +1924,7 @@ const CACHE = 'seven-chapters-%(build_id)s';
 const CORE = ['./', './index.html', './genres.html', './about.html', './suggest.html',
   './stats.html', './quotes.html', './map.html', './downloads.html', './find.html',
   './lessons.html', './my.html', './time.html', './manifest.webmanifest',
-  './assets/site.css', './assets/site.js', './assets/fonts.css',
+  './assets/site.css', './assets/site.js', './assets/fonts.css', './assets/dq.json',
   './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png'];
 
 self.addEventListener('install', function (e) {

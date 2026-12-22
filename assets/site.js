@@ -1482,6 +1482,406 @@
 
 
   /* ---------------- اقتباس النهارده ---------------- */
+  (function () {
+    var dqCard = document.getElementById('dq-card');
+    if (!dqCard) return;
+    var pick = function (pool) {
+      var favs = [];
+      try { favs = JSON.parse(localStorage.getItem('sc-favs') || '[]') || []; } catch (e) { favs = []; }
+      var rest = pool.filter(function (x) { return favs.indexOf(x.s) < 0; });
+      if (!rest.length) rest = pool;
+      if (!rest.length) return;
+      var dd = new Date();
+      var seed = dd.getFullYear() * 372 + (dd.getMonth() + 1) * 31 + dd.getDate();
+      var p = rest[seed % rest.length];
+      document.getElementById('dq-text').textContent = p.q;
+      document.getElementById('dq-title').textContent = p.t;
+      document.getElementById('dq-link').setAttribute('href', 'n/' + p.s + '.html');
+      document.getElementById('dq-copy').setAttribute('data-qcopy', p.s);
+      dqCard.hidden = false;
+    };
+    if (window.fetch) {
+      fetch('assets/dq.json', { credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (pool) { if (pool && pool.length) pick(pool); })
+        .catch(function () {});
+    }
+  })();
+
+  /* ---------------- صوّر الاقتباس (صورة جاهزة للمشاركة) ---------------- */
+  function quoteImage(txt, title, done) {
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#0b0a09'; x.fillRect(0, 0, W, H);
+    var g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(201,164,76,.10)'); g.addColorStop(1, 'rgba(201,164,76,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(201,164,76,.5)'; x.lineWidth = 3;
+    x.strokeRect(56, 56, W - 112, H - 112);
+    x.textAlign = 'center';
+    try { x.direction = 'rtl'; } catch (e) {}
+    var maxW = W - 240;
+    var words = txt.split(/\s+/), lines = [], line = '';
+    x.font = '400 56px "Amiri", serif';
+    words.forEach(function (w) {
+      var t = line ? line + ' ' + w : w;
+      if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; }
+      else { line = t; }
+    });
+    if (line) lines.push(line);
+    if (lines.length > 9) { lines = lines.slice(0, 9); lines[8] = lines[8] + '…'; }
+    var lh = 96;
+    var startY = H / 2 - ((lines.length - 1) * lh) / 2 - 40;
+    x.fillStyle = '#f1e7d2';
+    lines.forEach(function (l, i) { x.fillText(l, W / 2, startY + i * lh); });
+    var afterY = startY + lines.length * lh + 40;
+    x.font = '700 44px "Aref Ruqaa", serif';
+    x.fillStyle = '#d8b25c';
+    x.fillText('«' + title + '»', W / 2, afterY);
+    x.font = '400 28px "Cairo", sans-serif';
+    x.fillStyle = 'rgba(241,231,210,.55)';
+    x.fillText('تأليف حمدي خالد · رواية الـ٧ فصول', W / 2, H - 150);
+    x.font = '400 23px "Cairo", sans-serif';
+    x.fillStyle = 'rgba(241,231,210,.30)';
+    try { x.direction = 'ltr'; } catch (e) {}
+    x.fillText('seemoova-source.github.io/seven-chapters', W / 2, H - 100);
+    try { x.direction = 'rtl'; } catch (e) {}
+    done(c);
+  }
+  function qimgSave(c, title) {
+    c.toBlob(function (blob) {
+      if (!blob) { toast('مش قادر أعمل الصورة، جرّب تاني'); return; }
+      var name = 'quote-' + (title || 'novel').replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 40) + '.png';
+      var file = null;
+      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: title }).catch(function () {});
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      toast('اتنزلت الصورة — ابعتها زي ما تحب');
+    }, 'image/png');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-qimg]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var fig = b.closest('.qcard');
+    if (!fig) return;
+    var q = fig.querySelector('.qtext');
+    var a = fig.querySelector('.qnovel');
+    var txt = q ? q.textContent.trim() : '';
+    if (!txt) return;
+    var title = a ? a.textContent.trim() : '';
+    var run = function () { quoteImage(txt, title, function (c) { qimgSave(c, title); }); };
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); } else { run(); }
+  });
+
+  /* ---------------- احفظ الاقتباس في «اقتباساتي» ---------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-qsave]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var fig = b.closest('.qcard');
+    if (!fig) return;
+    var q = fig.querySelector('.qtext');
+    var a = fig.querySelector('.qnovel');
+    var cp = fig.querySelector('[data-qcopy]');
+    var slug = cp ? (cp.getAttribute('data-qcopy') || '') : '';
+    var txt = q ? q.textContent.trim() : '';
+    if (!txt) return;
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('sc-quotes') || '[]') || []; } catch (err) { list = []; }
+    var key = (slug || 'x') + '|' + txt.slice(0, 60);
+    if (list.some(function (x) { return x && x.k === key; })) {
+      toast('الاقتباس ده محفوظ عندك بالفعل');
+      return;
+    }
+    list.push({ s: slug, t: a ? a.textContent.trim() : '', c: '', ct: '', q: txt, k: key, at: Date.now() });
+    try {
+      localStorage.setItem('sc-quotes', JSON.stringify(list.slice(-200)));
+      toast('اتحفظ في مكتبتي — هتلاقيه في «اقتباساتي»');
+    } catch (err) { toast('مش قادر أحفظ — يمكن مساحة المتصفح مليانة'); }
+  });
+
+  /* ---------------- البحث في الاقتباسات ---------------- */
+  var qq = document.getElementById('qq');
+  var qgrid = document.getElementById('qgrid');
+  if (qq && qgrid) {
+    var qcards = [].slice.call(qgrid.querySelectorAll('.qcard'));
+    var qstat = document.getElementById('qstat');
+    var qnone = document.getElementById('qnone');
+    var qnorm = function (t) {
+      return (t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا')
+        .replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ').trim().toLowerCase();
+    };
+    qq.addEventListener('input', function () {
+      var t = qnorm(qq.value.trim()), n = 0;
+      qcards.forEach(function (c) {
+        var ok = !t || qnorm(c.textContent).indexOf(t) > -1;
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      if (qstat) qstat.textContent = arNum(n) + ' اقتباس';
+      if (qnone) qnone.hidden = n > 0;
+    });
+  }
+
+  /* ---------------- اقتراحات البحث الفوري ---------------- */
+  var suggBox = document.getElementById('sugg');
+  if (q && suggBox && cardsAll.length) {
+    var sq = function (s) {
+      return norm(s).replace(/(^|\s)ال(?=\S)/g, '$1');
+    };
+    var index = cardsAll.map(function (c) {
+      var slug = c.getAttribute('data-slug') || '';
+      var gEl = c.querySelector('.genre');
+      return {
+        slug: slug,
+        title: (c.getAttribute('data-title') || '').trim(),
+        genre: gEl ? gEl.textContent.trim() : '',
+        nTitle: sq(c.getAttribute('data-title') || ''),
+        nGenre: sq(gEl ? gEl.textContent : ''),
+        topics: (c.getAttribute('data-topics') || '').split(' ').filter(Boolean)
+      };
+    });
+    var active = -1;
+
+    function closeSugg() {
+      suggBox.hidden = true;
+      suggBox.innerHTML = '';
+      active = -1;
+      q.setAttribute('aria-expanded', 'false');
+    }
+
+    function paintActive() {
+      var links = [].slice.call(suggBox.querySelectorAll('a'));
+      links.forEach(function (a, i) { a.classList.toggle('on', i === active); });
+    }
+
+    function openSugg() {
+      var term = sq(q.value);
+      if (term.length < 2) { closeSugg(); return; }
+      var words = term.split(' ').filter(Boolean);
+      var hits = [];
+      index.forEach(function (o) {
+        var hay = o.nTitle + ' ' + o.nGenre;
+        var hayAll = hay + ' ' + o.topics.map(sq).join(' ');
+        var all = words.every(function (w) { return hayAll.indexOf(w) > -1; });
+        if (!all) return;
+        var score = o.nTitle.indexOf(term) === 0 ? 0 : (o.nTitle.indexOf(term) > -1 ? 1 :
+          (hay.indexOf(term) > -1 ? 2 : 3));
+        var why = [];
+        if (score > 2) {
+          o.topics.forEach(function (t) {
+            var nt = sq(t);
+            if (words.some(function (w) { return nt.indexOf(w) > -1; })) why.push(t);
+          });
+        }
+        hits.push({ o: o, score: score, why: why.slice(0, 3) });
+      });
+      hits.sort(function (a, b) { return a.score - b.score || a.o.nTitle.length - b.o.nTitle.length; });
+      hits = hits.slice(0, 6);
+      if (!hits.length) { closeSugg(); return; }
+      suggBox.innerHTML = hits.map(function (h) {
+        return '<li role="option"><a href="n/' + h.o.slug + '.html">' +
+          '<img src="covers/thumbs/' + h.o.slug + '-320.webp" alt="" loading="lazy" decoding="async" width="320" height="480">' +
+          '<span class="s-t">' + h.o.title + '</span>' +
+          '<span class="s-g">' + h.o.genre +
+          (h.why && h.why.length ? ' · فيه: ' + h.why.join('، ') : '') + '</span></a></li>';
+      }).join('');
+      suggBox.hidden = false;
+      active = -1;
+      q.setAttribute('aria-expanded', 'true');
+    }
+
+    q.addEventListener('input', openSugg);
+    q.addEventListener('focus', function () { if (q.value.trim().length >= 2) openSugg(); });
+    q.addEventListener('keydown', function (e) {
+      var links = [].slice.call(suggBox.querySelectorAll('a'));
+      if (e.key === 'Escape') { closeSugg(); q.blur(); return; }
+      if (suggBox.hidden || !links.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = e.key === 'ArrowDown' ? (active + 1) % links.length : (active <= 0 ? links.length - 1 : active - 1);
+        paintActive();
+      } else if (e.key === 'Enter' && active > -1) {
+        e.preventDefault();
+        location.href = links[active].getAttribute('href');
+      }
+    });
+    suggBox.addEventListener('click', function () { closeSugg(); });
+    document.addEventListener('click', function (e) {
+      if (suggBox.hidden) return;
+      if (e.target === q || suggBox.contains(e.target)) return;
+      closeSugg();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !suggBox.hidden) closeSugg();
+    });
+  }
+  /* ?genre= من صفحة الأنواع */
+  var gp = new URLSearchParams(location.search).get('genre');
+  if (gp && genresBox) {
+    var target = [].slice.call(genresBox.querySelectorAll('button')).filter(function (b) {
+      return b.getAttribute('data-genre') === gp;
+    })[0];
+    if (target) target.click();
+  }
+
+  /* ---------------- فورم الاقتراح: واتساب + إيميل ---------------- */
+  var form = document.getElementById('suggest-form');
+  if (form) {
+    /* ?report=1 — الصفحة دي كمان بتستقبل بلاغات الغلطات من جوه الفصل */
+    var rp = new URLSearchParams(location.search);
+    if (rp.get('report') === '1') {
+      var kick = document.querySelector('.kicker');
+      var h1 = document.querySelector('.page-title');
+      var sub = document.querySelector('.page-sub');
+      if (kick) kick.textContent = 'تصحيح';
+      if (h1) h1.textContent = 'بلّغ عن غلطة';
+      if (sub) sub.textContent = 'لو لقيت غلطة مطبعية أو جملة مش مظبوطة، ابعت مكانها وهنصلّحها. الرسالة بتروح للكاتب على واتساب.';
+      var ta = document.getElementById('sg-idea');
+      if (ta) {
+        ta.value = 'غلطة في رواية ' + (rp.get('novel') || '') +
+          '\nالفصل: ' + (rp.get('ch') || '') +
+          '\nالنص: «' + (rp.get('q') || '') + '»' +
+          '\nالغلطة: ';
+        setTimeout(function () { ta.focus(); }, 300);
+      }
+      var lab = ta && ta.closest ? ta.closest('label') : null;
+      if (lab && lab.firstChild && lab.firstChild.nodeType === 3) lab.firstChild.nodeValue = 'الغلطة';
+      var sb = form.querySelector('button[type="submit"]');
+      if (sb) sb.textContent = 'ابعت البلاغ على واتساب';
+    }
+    var WA_PHONE = '201003469020';
+    var note = document.getElementById('form-note');
+    var mailLink = document.getElementById('sg-mail');
+    function buildText() {
+      var name = (document.getElementById('sg-name').value || '').trim();
+      var idea = (document.getElementById('sg-idea').value || '').trim();
+      if (!idea) return null;
+      var head = 'اقترح فكرة رواية' + (name ? ' — ' + name : '') + ':';
+      return head + '\n' + idea;
+    }
+    function waUrl(text) {
+      return 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text).replace(/%20/g, '+');
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var text = buildText();
+      if (!text) {
+        note.className = 'form-note err';
+        note.textContent = 'اكتب فكرتك الأول.';
+        document.getElementById('sg-idea').focus();
+        return;
+      }
+      var url = waUrl(text);
+      var a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      note.className = 'form-note ok';
+      note.textContent = 'اتفتح واتساب والرسالة جاهزة — اضغط إرسال في المحادثة.';
+    });
+    var ideaEl = document.getElementById('sg-idea');
+    var nameEl = document.getElementById('sg-name');
+    var syncMail = function () {
+      var text = buildText();
+      if (mailLink && text) {
+        mailLink.href = 'mailto:tonto45610@gmail.com?subject=' +
+          encodeURIComponent('اقتراح فكرة رواية') + '&body=' + encodeURIComponent(text);
+      }
+    };
+    if (ideaEl) ideaEl.addEventListener('input', syncMail);
+    if (nameEl) nameEl.addEventListener('input', syncMail);
+  }
+
+
+
+  /* ---------------- كارت المشاركة ---------------- */
+  var cardBtn = document.querySelector('[data-card]');
+  var cardModal = document.getElementById('cardmodal');
+  if (cardBtn && cardModal) {
+    var cardImg = cardModal.querySelector('img');
+    var openCard = function () {
+      cardModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var x = cardModal.querySelector('[data-card-close]');
+      if (x) x.focus();
+    };
+    var closeCard = function () {
+      cardModal.hidden = true;
+      document.body.style.overflow = '';
+      cardBtn.focus();
+    };
+    cardBtn.addEventListener('click', openCard);
+    cardModal.addEventListener('click', function (e) {
+      if (e.target === cardModal || e.target.hasAttribute('data-card-close')) closeCard();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !cardModal.hidden) closeCard();
+    });
+    var shareCard = cardModal.querySelector('[data-card-share]');
+    if (shareCard) shareCard.addEventListener('click', function () {
+      var url = cardImg ? cardImg.src : location.href;
+      var title = document.title;
+      var go = function () {
+        if (navigator.share) {
+          navigator.share({ title: title, url: location.href }).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () { toast('اتنسخ لينك الرواية'); },
+            function () { toast('انسخ اللينك من شريط العنوان'); });
+        } else { toast('انسخ اللينك من شريط العنوان'); }
+      };
+      if (navigator.canShare && window.fetch && window.File) {
+        fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
+          var f = new File([b], 'card.jpg', { type: b.type || 'image/jpeg' });
+          if (navigator.canShare({ files: [f] })) {
+            return navigator.share({ files: [f], title: title, text: title }).catch(function () {});
+          }
+          go();
+        }).catch(go);
+      } else { go(); }
+    });
+  }
+
+  /* ---------------- كروت الاقتباسات ---------------- */
+  var qBtns = document.querySelectorAll('[data-qcard]');
+  if (qBtns.length && cardModal) {
+    var mImg = cardModal.querySelector('img');
+    var mDl = cardModal.querySelector('[data-card-dl]');
+    var mWa = cardModal.querySelector('[data-card-wa]');
+    Array.prototype.forEach.call(qBtns, function (b) {
+      b.addEventListener('click', function () {
+        var slug = b.getAttribute('data-qcard');
+        var title = b.getAttribute('data-qtitle') || document.title;
+        var url = 'assets/share/' + slug + '.jpg';
+        if (mImg) { mImg.src = url; mImg.alt = 'كارت مشاركة رواية ' + title; }
+        if (mDl) { mDl.href = url; mDl.setAttribute('download', slug + '-card.jpg'); }
+        if (mWa) {
+          mWa.href = 'https://wa.me/?text=' + encodeURIComponent(title + ' — رواية قصيرة لـحمدي خالد\n' + location.origin + location.pathname.replace(/quotes\.html$/, '') + 'n/' + slug + '.html');
+        }
+        cardModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        var x = cardModal.querySelector('[data-card-close]');
+        if (x) x.focus();
+      });
+    });
+  }
+
+
+  /* ---------------- اقتباس النهارده ---------------- */
   var dqData = document.getElementById('dq-data'), dqCard = document.getElementById('dq-card');
   if (dqData && dqCard) {
     var dqPool = [];
