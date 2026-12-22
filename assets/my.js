@@ -240,4 +240,35 @@
       var box = document.getElementById('lib-error');
       if (box) box.hidden = false;
     });
+
+  /* مسح كل بيانات المكتبة من الجهاز */
+  var wipe = document.getElementById('lib-wipe');
+  if (!wipe) {
+    var exp = document.getElementById('lib-export');
+    if (exp && exp.parentNode) {
+      wipe = document.createElement('button');
+      wipe.type = 'button';
+      wipe.className = 'act';
+      wipe.id = 'lib-wipe';
+      wipe.textContent = 'امسح بياناتي من الجهاز ده';
+      exp.parentNode.appendChild(wipe);
+    }
+  }
+  if (wipe) {
+    wipe.addEventListener('click', function () {
+      var ok = window.confirm('هيتشال من الجهاز ده: المفضلة، اللي خلّصته، مكانك في الروايات، واقتباساتك. متأكد؟');
+      if (!ok) return;
+      var keys = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf('sc-') === 0) keys.push(k);
+        }
+        keys.forEach(function (k) { localStorage.removeItem(k); });
+      } catch (e) {}
+      var st = document.getElementById('lib-io-status');
+      if (st) { st.textContent = 'اتمسحت بيانات المكتبة من الجهاز ده.'; st.className = 'lib-note ok'; }
+      setTimeout(function () { location.reload(); }, 900);
+    });
+  }
 })();
