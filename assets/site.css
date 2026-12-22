@@ -757,7 +757,7 @@ body.hide-topbar .progress{opacity:.9}
   body{background:#fff!important;color:#000!important}
   .topbar,.progress,.totop,.pager,.chapnav,.search,.genres,.sortbar,.latest,.most-read,.newstrip,
   .actions,.reader-tools,.resume,.foot-nav,.cursor-light,#stars,.fav-btn,.toast,
-  .toc-fab,.fbx,.cardmodal,.say,.ch-link,.say-note,.dl-off,.qacts,.nfind,.intro,.install,
+  .toc-fab,.fbx,.cardmodal,.say,.ch-link,.say-note,.dl-off,.qacts,.nquote,.qcard,.nfind,.intro,.install,
   .foot,section.more,.chap-left{display:none!important}
   .wrap{max-width:none;padding:0}
   .hero{border:0;background:none;box-shadow:none;padding:0 0 18px;margin:0}
