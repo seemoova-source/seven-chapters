@@ -2168,14 +2168,21 @@ def build():
         url = "%s/n/%s.html" % (BASE_URL, n["slug"])
         stamp = rfc822(dates.get(n["slug"], "")) if dates.get(n["slug"]) else ""
         pub = "      <pubDate>%s</pubDate>\n" % stamp if stamp else ""
+        mins = novel_minutes(n)[0]
+        nch = chapter_count(len(n["chapters"]))
+        desc = "%s · %s دقيقة قراءة · %s" % (n.get("tagline") or n["title"],
+                                            ar_digits(mins), nch)
+        thumb = thumb_path(n, 480)
+        enc = ('      <enclosure url="%s/%s" type="image/webp" length="0"/>\n' % (BASE_URL, thumb)) if thumb else ""
         items.append("    <item>\n"
                      "      <title>%s</title>\n"
                      "      <link>%s</link>\n"
                      "      <guid isPermaLink=\"true\">%s</guid>\n"
                      "%s"
+                     "%s"
                      "      <description>%s</description>\n"
                      "    </item>"
-                     % (esc(n["title"]), url, url, pub, esc(n.get("tagline") or n["title"])))
+                     % (esc(n["title"]), url, url, pub, enc, esc(desc)))
     feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
             '  <channel>\n'
