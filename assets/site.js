@@ -376,7 +376,12 @@
       });
       if (cur === tocCur) return;
       tocCur = cur;
-      tocLinks.forEach(function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + cur); });
+      var curIdx = -1;
+      tocLinks.forEach(function (a, i) { if (a.getAttribute('href') === '#' + cur) curIdx = i; });
+      tocLinks.forEach(function (a, i) {
+        a.classList.toggle('cur', i === curIdx);
+        a.classList.toggle('done', curIdx > 0 && i < curIdx);
+      });
     };
     markToc();
     var tocT = 0;

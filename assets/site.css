@@ -1471,3 +1471,8 @@ html[data-readwide]{--measure:44rem}
 .dq .qcard{margin:0}
 .dq .qacts .act{font-size:.72rem;padding:6px 12px}
 @media print{.dq{display:none!important}}
+
+/* الفصول اللي عدّيتها متعلّمة في الفهرس */
+.toc-list a.done .toc-t{opacity:.72}
+.toc-list a.done .toc-t::after{content:" ✓";color:var(--gold);font-size:.85em}
+.toc-list a.done .toc-m{opacity:.55}
