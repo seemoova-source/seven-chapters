@@ -1016,6 +1016,76 @@
     if (shelf) setTimeout(function () { try { shelf.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 250);
   })();
 
+  /* ---------------- على مزاجك: اقتراح من نفس نوع اللي في مفضلتك ---------------- */
+  (function () {
+    if (here) return;
+    var shelf = document.getElementById('shelf');
+    var anchorEl = document.getElementById('resume-home');
+    if (!shelf || !anchorEl || !anchorEl.parentNode) return;
+    var cards = [].slice.call(shelf.querySelectorAll('.card-wrap'));
+    if (!cards.length) return;
+    var favs = [];
+    try { favs = JSON.parse(localStorage.getItem('sc-favs') || '[]') || []; } catch (e) { favs = []; }
+    if (!favs.length) return;
+    var count = {}, order = [];
+    cards.forEach(function (c) {
+      var s = c.getAttribute('data-slug'), g = c.getAttribute('data-genre');
+      if (!g || favs.indexOf(s) < 0) return;
+      if (!count[g]) { count[g] = 0; order.push(g); }
+      count[g]++;
+    });
+    var best = null;
+    order.forEach(function (g) { if (!best || count[g] > count[best]) best = g; });
+    if (!best) return;
+    var done = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('sc-fin-') === 0) done[k.slice(7)] = 1;
+      }
+    } catch (e2) {}
+    var pick = null;
+    cards.forEach(function (c) {
+      if (pick) return;
+      var s = c.getAttribute('data-slug');
+      if (c.getAttribute('data-genre') !== best) return;
+      if (favs.indexOf(s) > -1 || done[s]) return;
+      pick = c;
+    });
+    if (!pick) return;
+    var slug = pick.getAttribute('data-slug');
+    var title = pick.getAttribute('data-title') || slug;
+    var mins = pick.getAttribute('data-min');
+    var arn = function (v) {
+      return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    };
+    var sec = document.createElement('section');
+    sec.className = 'latest resume-home';
+    sec.id = 'taste-pick';
+    var h = document.createElement('h2');
+    h.textContent = 'على مزاجك';
+    var row = document.createElement('div');
+    row.className = 'latest-row';
+    var a = document.createElement('a');
+    a.className = 'mini rmini';
+    a.href = 'n/' + slug + '.html';
+    var img = document.createElement('img');
+    img.className = 'cover';
+    img.src = 'covers/thumbs/' + slug + '-320.webp';
+    img.alt = '';
+    img.setAttribute('loading', 'lazy');
+    img.setAttribute('decoding', 'async');
+    img.width = 320; img.height = 480;
+    var sp = document.createElement('span');
+    sp.textContent = title;
+    var em = document.createElement('em');
+    em.textContent = mins ? arn(mins) + ' د' : 'اقتراح';
+    a.appendChild(img); a.appendChild(sp); a.appendChild(em);
+    row.appendChild(a);
+    sec.appendChild(h); sec.appendChild(row);
+    anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling);
+  })();
+
   /* ---------------- علامة القراءة على أغلفة الرف + فلتر «بدأتها» ---------------- */
   (function () {
     if (!cardsAll.length) return;
