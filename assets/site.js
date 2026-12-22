@@ -1378,6 +1378,36 @@
     }
   }
 
+  /* ---------------- تنقّل بالكيبورد بين الفصول (كمبيوتر) ---------------- */
+  (function () {
+    var chaps = [].slice.call(document.querySelectorAll('section.chap'));
+    if (chaps.length < 2) return;
+    var hinted = false;
+    try { hinted = localStorage.getItem('sc-kbhint') === '1'; } catch (e) {}
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (document.querySelector('.cardmodal:not([hidden])')) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var cur = 0;
+      for (var i = 0; i < chaps.length; i++) {
+        if (chaps[i].getBoundingClientRect().top + y - 140 <= y) cur = i;
+      }
+      var next = e.key === 'ArrowLeft' ? cur + 1 : cur - 1;
+      if (next < 0 || next >= chaps.length) return;
+      e.preventDefault();
+      try { chaps[next].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (err) { chaps[next].scrollIntoView(); }
+      if (!hinted) {
+        hinted = true;
+        try { localStorage.setItem('sc-kbhint', '1'); } catch (e2) {}
+        toast('← الفصل اللي بعده · → الفصل اللي قبله');
+      }
+    });
+  })();
+
   /* ---------------- رواية عشوائية ---------------- */
   var rndBtn = document.getElementById('random-btn');
   if (rndBtn) rndBtn.addEventListener('click', function () {
