@@ -1142,7 +1142,12 @@
     x.fillText('«' + title + '»', W / 2, afterY);
     x.font = '400 28px "Cairo", sans-serif';
     x.fillStyle = 'rgba(241,231,210,.55)';
-    x.fillText('تأليف حمدي خالد · رواية الـ٧ فصول', W / 2, H - 130);
+    x.fillText('تأليف حمدي خالد · رواية الـ٧ فصول', W / 2, H - 150);
+    x.font = '400 23px "Cairo", sans-serif';
+    x.fillStyle = 'rgba(241,231,210,.30)';
+    try { x.direction = 'ltr'; } catch (e) {}
+    x.fillText('seemoova-source.github.io/seven-chapters', W / 2, H - 100);
+    try { x.direction = 'rtl'; } catch (e) {}
     done(c);
   }
   function qimgSave(c, title) {
