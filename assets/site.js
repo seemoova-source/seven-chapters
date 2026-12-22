@@ -839,6 +839,7 @@
   /* ---------------- تحدي الفصول ---------------- */
   var chBox = document.getElementById('challenge');
   if (chBox) {
+    chBox.hidden = false;   /* الظهور بيتحكم فيه كلاس .on (شفافية)، مش الخاصية hidden */
     var chSecs = [].slice.call(document.querySelectorAll('.chap[data-chapter]'));
     var chTotal = chSecs.length || parseInt(chBox.getAttribute('data-total'), 10) || 0;
     var chNow = document.getElementById('ch-now');
