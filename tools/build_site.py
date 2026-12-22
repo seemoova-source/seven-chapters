@@ -693,6 +693,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
       <h1 class="n-title">%(title)s</h1>
       <p class="ded">%(ded)s</p>
       <p class="by">تأليف %(author)s</p>
+      %(qblock)s
       <div class="chips">
         <span class="chip">%(genre)s</span>
         <span class="chip">%(nch)s</span>
@@ -792,6 +793,11 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "place_chip": (('<a class="chip chip-place" href="../map.html#gov-%s">أحداثها في %s</a>'
                        % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),
+       "qblock": (('<figure class="qcard nquote"><blockquote class="qtext">%s</blockquote>'
+                   '<figcaption class="qmeta"><span class="qnovel">%s</span>'
+                   '<span class="qacts"><button class="act" type="button" data-qcopy="%s">انسخ الاقتباس</button>'
+                   '</span></figcaption></figure>') % (esc(novel["quote"]), esc(novel["title"]), esc(novel["slug"]))
+                  if novel.get("quote") else ""),
        "slug": novel["slug"], "watext": watext, "sharetext": esc(hook),
        "fbq": quote("قرأت «%s» على موقعك وحبيت أقول رأيي: " % novel["title"]),
        "printurl": "%s — تأليف %s<br><bdi dir=\"ltr\">%s</bdi>" % (esc(site["title"]), esc(site["author"]), BASE_URL.replace("https://", "")), "toc": toc_items, "secs": secs, "orn": ORNAMENT, "end": end_html,
