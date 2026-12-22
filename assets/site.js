@@ -1557,6 +1557,47 @@
   }
 
 
+  /* ---------------- اللي فاتك من آخر زيارة ---------------- */
+  (function () {
+    var box = document.getElementById('nt-seen');
+    if (!box) return;
+    var KEY = 'sc-visit';
+    var prev = 0;
+    try { prev = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { prev = 0; }
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e2) {}
+    if (!prev) return;
+    var fresh = [].slice.call(document.querySelectorAll('.card-wrap')).filter(function (c) {
+      var a = c.getAttribute('data-added');
+      if (!a) return false;
+      var t = Date.parse(a);
+      return t && t > prev;
+    });
+    if (!fresh.length) return;
+    var arn = function (v) {
+      return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    };
+    var cnt = document.getElementById('nt-count');
+    var lst = document.getElementById('nt-list');
+    if (cnt) {
+      var nf = fresh.length;
+      var word = nf === 1 ? 'رواية واحدة' : nf === 2 ? 'روايتين' : (nf >= 3 && nf <= 10) ? 'روايات' : 'رواية';
+      cnt.textContent = nf === 1 || nf === 2 ? word : arn(nf) + ' ' + word;
+    }
+    if (lst) {
+      lst.innerHTML = '';
+      fresh.slice(0, 3).forEach(function (c, i) {
+        var s = c.getAttribute('data-slug') || '';
+        var t = c.getAttribute('data-title') || s;
+        if (i) lst.appendChild(document.createTextNode(' · '));
+        var a = document.createElement('a');
+        a.href = 'n/' + s + '.html';
+        a.textContent = t;
+        lst.appendChild(a);
+      });
+    }
+    box.hidden = false;
+  })();
+
   /* ---------------- اقتباس النهارده ---------------- */
   (function () {
     var dqCard = document.getElementById('dq-card');
