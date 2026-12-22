@@ -713,7 +713,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
       <p class="by">تأليف %(author)s</p>
       %(qblock)s
       <div class="chips">
-        <span class="chip">%(genre)s</span>
+        <a class="chip" href="../index.html?genre=%(genre_q)s">%(genre)s</a>
         <span class="chip">%(nch)s</span>
         <span class="chip">%(words)s كلمة</span>
         <span class="chip">%(mins)s دقائق قراءة</span>
@@ -809,6 +809,7 @@ def page_novel(novel, prev_n, next_n, site, pick=None):
   %(foot)s
 """ % {"cover": cover_block(novel, "../", "hero-cover", eager=True, vt=True, sizes="(max-width: 620px) 62vw, 320px"), "title": esc(novel["title"]),
        "ded": ded, "author": esc(site["author"]), "genre": esc(genre_label(novel)),
+       "genre_q": quote((novel.get("genre") or "").strip()),
        "nch": chapter_count(len(chapters)) + (" وخاتمة" if novel.get("closing") else ""), "nch_raw": len(chapters), "nch_ar": ar_digits(len(chapters)), "words": ar_digits(words), "mins": ar_digits(minutes),
        "place_chip": (('<a class="chip chip-place" href="../map.html#gov-%s">أحداثها في %s</a>'
                        % (quote(novel["place"]), esc(novel["place"]))) if novel.get("place") else ""),

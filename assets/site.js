@@ -995,6 +995,22 @@
     q.addEventListener('input', function () { state.text = norm(q.value); applyFilter(); });
   }
 
+  /* فلتر النوع من لينك: index.html?genre=... (جاي من صفحة الرواية) */
+  (function () {
+    var want = '';
+    try { want = (new URLSearchParams(location.search)).get('genre') || ''; } catch (e) { want = ''; }
+    if (!want || !cardsAll.length) return;
+    state.genre = want;
+    if (genresBox) {
+      [].forEach.call(genresBox.querySelectorAll('button[data-genre]'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-genre') === want);
+      });
+    }
+    applyFilter();
+    var shelf = document.getElementById('shelf');
+    if (shelf) setTimeout(function () { try { shelf.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 250);
+  })();
+
   /* ---------------- علامة القراءة على أغلفة الرف + فلتر «بدأتها» ---------------- */
   (function () {
     if (!cardsAll.length) return;
