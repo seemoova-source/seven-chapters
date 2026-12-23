@@ -1259,6 +1259,19 @@
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); } else { run(); }
   });
 
+  /* زرار «احفظ» على كروت الاقتباسات في صفحة الاقتباسات */
+  [].forEach.call(document.querySelectorAll('#qgrid .qcard'), function (fig) {
+    if (fig.querySelector('[data-qsave]')) return;
+    var acts = fig.querySelector('.qacts');
+    if (!acts) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'act';
+    b.setAttribute('data-qsave', '1');
+    b.textContent = 'احفظ';
+    acts.insertBefore(b, acts.firstChild);
+  });
+
   /* ---------------- احفظ الاقتباس في «اقتباساتي» ---------------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-qsave]') : null;
