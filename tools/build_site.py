@@ -2148,6 +2148,13 @@ def write_redirects(novels):
 
 
 def build():
+    # فحص نصوص الروايات الأول: لو فيه حرف تالف أو «\n» حرفية، البناء بيقف
+    try:
+        import check_text
+        if check_text.main() != 0:
+            raise SystemExit("البناء وقف: فيه مشكلة في نصوص الروايات (شوف الرسالة فوق).")
+    except ImportError:
+        pass
     data = load()
     site = data["site"]
     novels = data["novels"]
