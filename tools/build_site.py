@@ -2241,18 +2241,30 @@ def build():
         desc = "%s · %s دقيقة قراءة · %s" % (n.get("tagline") or n["title"],
                                             ar_digits(mins), nch)
         thumb = thumb_path(n, 480)
-        enc = ('      <enclosure url="%s/%s" type="image/webp" length="0"/>\n' % (BASE_URL, thumb)) if thumb else ""
+        # الـ enclosure بيبقى ملف الـ EPUB عشان اللي بيقرا الخلاصة في قارئ RSS
+        # يقدر ينزّل الرواية نفسها؛ الغلاف بيتحط في media:content.
+        epub_rel = "epub/%s.epub" % n["slug"]
+        epub_abs = os.path.join(ROOT, epub_rel)
+        enc = ""
+        if os.path.exists(epub_abs):
+            enc = ('      <enclosure url="%s/%s" type="application/epub+zip" length="%d"/>\n'
+                   % (BASE_URL, epub_rel, os.path.getsize(epub_abs)))
+        med = ""
+        if thumb:
+            med = ('      <media:content url="%s/%s" medium="image" type="image/webp"/>\n'
+                   % (BASE_URL, thumb))
         items.append("    <item>\n"
                      "      <title>%s</title>\n"
                      "      <link>%s</link>\n"
                      "      <guid isPermaLink=\"true\">%s</guid>\n"
                      "%s"
                      "%s"
+                     "%s"
                      "      <description>%s</description>\n"
                      "    </item>"
-                     % (esc(n["title"]), url, url, pub, enc, esc(desc)))
+                     % (esc(n["title"]), url, url, pub, enc, med, esc(desc)))
     feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n'
             '  <channel>\n'
             '    <title>%s</title>\n'
             '    <link>%s/</link>\n'

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>رواية الـ٧ فصول</title>
     <link>https://seemoova-source.github.io/seven-chapters/</link>
@@ -13,7 +13,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/107-emraa-alf-bayt.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/107-emraa-alf-bayt.html</guid>
       <pubDate>Mon, 14 Dec 2026 14:29:52 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/107-emraa-alf-bayt-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/107-emraa-alf-bayt.epub" type="application/epub+zip" length="64555"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/107-emraa-alf-bayt-480.webp" medium="image" type="image/webp"/>
       <description>القاهرة ١٩٩٣: صندوق، وقابلة، وأربعون ورقة · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -21,7 +22,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/105-alelba.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/105-alelba.html</guid>
       <pubDate>Mon, 14 Dec 2026 14:04:08 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/105-alelba-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/105-alelba.epub" type="application/epub+zip" length="67131"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/105-alelba-480.webp" medium="image" type="image/webp"/>
       <description>القاهرة ١٩٩٥: معمل، ورقم، وثلاثون في المئة · ٥٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -29,7 +31,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/116-arbain.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/116-arbain.html</guid>
       <pubDate>Mon, 14 Dec 2026 13:27:24 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/116-arbain-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/116-arbain.epub" type="application/epub+zip" length="68637"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/116-arbain-480.webp" medium="image" type="image/webp"/>
       <description>القاهرة اليوم: مطبخ، وقدر، ووصفة رجل مات · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -37,7 +40,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/114-rawi-kadab.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/114-rawi-kadab.html</guid>
       <pubDate>Mon, 14 Dec 2026 13:04:06 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/114-rawi-kadab-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/114-rawi-kadab.epub" type="application/epub+zip" length="66304"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/114-rawi-kadab-480.webp" medium="image" type="image/webp"/>
       <description>القاهرة ١٩٦٥: مقهى، وحكاية، واسم في فم الناس · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -45,7 +49,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/112-asmaa-wrists.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/112-asmaa-wrists.html</guid>
       <pubDate>Mon, 14 Dec 2026 11:41:06 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/112-asmaa-wrists-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/112-asmaa-wrists.epub" type="application/epub+zip" length="68868"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/112-asmaa-wrists-480.webp" medium="image" type="image/webp"/>
       <description>القاهرة ١٩٧٣: مستشفى، وورقة، واسم بلا صاحبه · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -53,7 +58,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/110-rasael-address.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/110-rasael-address.html</guid>
       <pubDate>Mon, 14 Dec 2026 11:41:06 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/110-rasael-address-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/110-rasael-address.epub" type="application/epub+zip" length="72437"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/110-rasael-address-480.webp" medium="image" type="image/webp"/>
       <description>القاهرة ١٩٨٧: ظرف، ومكتب بريد، وامرأة لم تردّ · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -61,7 +67,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/108-qayd.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/108-qayd.html</guid>
       <pubDate>Mon, 14 Dec 2026 10:28:02 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/108-qayd-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/108-qayd.epub" type="application/epub+zip" length="65762"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/108-qayd-480.webp" medium="image" type="image/webp"/>
       <description>القاهرة ١٩٤٢: بنت، وشنطة، وورقة · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -69,7 +76,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/106-naghma.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/106-naghma.html</guid>
       <pubDate>Mon, 14 Dec 2026 09:56:59 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/106-naghma-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/106-naghma.epub" type="application/epub+zip" length="66245"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/106-naghma-480.webp" medium="image" type="image/webp"/>
       <description>غرفة على السطح، وصوت يفتح، وصوت ينكسر · ٥٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -77,7 +85,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/104-smoke.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/104-smoke.html</guid>
       <pubDate>Mon, 14 Dec 2026 08:53:52 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/104-smoke-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/104-smoke.epub" type="application/epub+zip" length="70997"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/104-smoke-480.webp" medium="image" type="image/webp"/>
       <description>ثلاثة أجيال، وفرقة واحدة، وكرّاسة سوداء · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -85,7 +94,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/96-santimetrat.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/96-santimetrat.html</guid>
       <pubDate>Mon, 14 Dec 2026 07:52:15 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/96-santimetrat-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/96-santimetrat.epub" type="application/epub+zip" length="77342"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/96-santimetrat-480.webp" medium="image" type="image/webp"/>
       <description>الضوء الذي لا يكفي للجميع · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -93,7 +103,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/95-hissa-binaia.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/95-hissa-binaia.html</guid>
       <pubDate>Mon, 14 Dec 2026 07:52:15 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/95-hissa-binaia-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/95-hissa-binaia.epub" type="application/epub+zip" length="70343"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/95-hissa-binaia-480.webp" medium="image" type="image/webp"/>
       <description>أربعة عشر بيتًا، وخزان واحد، وحساب مكتوب · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -101,7 +112,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/94-estudio.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/94-estudio.html</guid>
       <pubDate>Mon, 14 Dec 2026 02:02:59 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/94-estudio-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/94-estudio.epub" type="application/epub+zip" length="74752"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/94-estudio-480.webp" medium="image" type="image/webp"/>
       <description>أربعون سنة من الأصوات، وليلة واحدة ليسمعها أحد · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -109,7 +121,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/98-rasif.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/98-rasif.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:44:36 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/98-rasif-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/98-rasif.epub" type="application/epub+zip" length="65168"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/98-rasif-480.webp" medium="image" type="image/webp"/>
       <description>ناظر محطة في آخر أسبوع له، ورجل اختفى من قطار، وحادثة لم تُكتب · ٦٥ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -117,7 +130,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/96-kota.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/96-kota.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:43:32 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/96-kota-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/96-kota.epub" type="application/epub+zip" length="130941"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/96-kota-480.webp" medium="image" type="image/webp"/>
       <description>ستة أفدنة، وشحنة واحدة، ورجل يملك الطريق · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -125,7 +139,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/94-elsawel.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/94-elsawel.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:38:14 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/94-elsawel-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/94-elsawel.epub" type="application/epub+zip" length="65830"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/94-elsawel-480.webp" medium="image" type="image/webp"/>
       <description>بستان ليمون على حد المدينة، وشريكان، وماء ليس لهما · ٦٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -133,7 +148,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/92-aqmesha.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/92-aqmesha.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:36:07 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/92-aqmesha-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/92-aqmesha.epub" type="application/epub+zip" length="122518"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/92-aqmesha-480.webp" medium="image" type="image/webp"/>
       <description>دكانٌ في سوق الجملة، وابنٌ يريد أن يخرج، ولافتةٌ لا تريد أن تُغيَّر · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -141,7 +157,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/90-aqaba.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/90-aqaba.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:35:31 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/90-aqaba-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/90-aqaba.epub" type="application/epub+zip" length="106467"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/90-aqaba-480.webp" medium="image" type="image/webp"/>
       <description>ما يدفعه الجبل حين يُشقّ فيه طريق · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -149,7 +166,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/91-sarir.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/91-sarir.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:31:41 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/91-sarir-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/91-sarir.epub" type="application/epub+zip" length="68828"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/91-sarir-480.webp" medium="image" type="image/webp"/>
       <description>طبيب في أول ليلة، وعشرة مصابين، وغرفة عمليات واحدة · ٦٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -157,7 +175,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/88-jalsa.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/88-jalsa.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:30:58 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/88-jalsa-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/88-jalsa.epub" type="application/epub+zip" length="99149"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/88-jalsa-480.webp" medium="image" type="image/webp"/>
       <description>قضيةٌ واحدة، ومحامٍ ليس بطلًا، وشاهدٌ لا يصحّ · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -165,7 +184,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/86-amina.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/86-amina.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:28:25 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/86-amina-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/86-amina.epub" type="application/epub+zip" length="116821"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/86-amina-480.webp" medium="image" type="image/webp"/>
       <description>مركبٌ تُباع، ورجلٌ لا يُشترى · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -173,7 +193,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/84-ghorfa-14.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/84-ghorfa-14.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:26:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/84-ghorfa-14-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/84-ghorfa-14.epub" type="application/epub+zip" length="67695"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/84-ghorfa-14-480.webp" medium="image" type="image/webp"/>
       <description>فندقٌ يُباع، وسبعُ ورقات، وليلةٌ واحدة · ٦٢ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -181,7 +202,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/89-leila-safeya.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/89-leila-safeya.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:26:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/89-leila-safeya-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/89-leila-safeya.epub" type="application/epub+zip" length="70522"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/89-leila-safeya-480.webp" medium="image" type="image/webp"/>
       <description>طالب في أسيوط يرصد نجمًا، وأستاذه يريد أن يكون اسمه أولًا · ٦٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -189,7 +211,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/87-kheima.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/87-kheima.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:22:54 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/87-kheima-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/87-kheima.epub" type="application/epub+zip" length="65248"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/87-kheima-480.webp" medium="image" type="image/webp"/>
       <description>فرقة مسرح متنقل تبحث عن قرية تصفق · ٧٤ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -197,7 +220,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/85-hessa.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/85-hessa.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:19:42 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/85-hessa-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/85-hessa.epub" type="application/epub+zip" length="109139"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/85-hessa-480.webp" medium="image" type="image/webp"/>
       <description>ما يتبقى من الأرض حين يشحّ الماء · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -205,7 +229,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/82-lawh.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/82-lawh.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:17:13 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/82-lawh-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/82-lawh.epub" type="application/epub+zip" length="101099"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/82-lawh-480.webp" medium="image" type="image/webp"/>
       <description>ورشةٌ مدرسية، وأربعة أولاد، ودفترٌ فيه أخطاء · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -213,7 +238,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/83-dalil.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/83-dalil.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:14:05 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/83-dalil-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/83-dalil.epub" type="application/epub+zip" length="59741"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/83-dalil-480.webp" medium="image" type="image/webp"/>
       <description>رجل يعبر الصحراء ثلاثين مرة، وفي المرة الأخيرة يضلّ · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -221,7 +247,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/80-watar.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/80-watar.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:14:05 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/80-watar-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/80-watar.epub" type="application/epub+zip" length="67402"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/80-watar-480.webp" medium="image" type="image/webp"/>
       <description>دكانٌ صغير، وآلةٌ في الأمانة، وأذنٌ تذهب · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -229,7 +256,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/74-qafaz.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/74-qafaz.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:10:58 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/74-qafaz-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/74-qafaz.epub" type="application/epub+zip" length="103979"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/74-qafaz-480.webp" medium="image" type="image/webp"/>
       <description>ما تعجز عنه اليد تكتبه الغرزة · ٦٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -237,7 +265,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/81-sada.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/81-sada.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:06:52 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/81-sada-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/81-sada.epub" type="application/epub+zip" length="61874"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/81-sada-480.webp" medium="image" type="image/webp"/>
       <description>ولد يدخل ورشة دراجات في الثالثة عشرة ويخرج منها رجلًا · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -245,7 +274,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/78-yoqas.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/78-yoqas.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:06:18 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/78-yoqas-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/78-yoqas.epub" type="application/epub+zip" length="69274"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/78-yoqas-480.webp" medium="image" type="image/webp"/>
       <description>ثلاثون عاملة، ووردية ليل، وسجل واحد · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -253,7 +283,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/79-harara.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/79-harara.html</guid>
       <pubDate>Mon, 14 Dec 2026 01:02:25 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/79-harara-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/79-harara.epub" type="application/epub+zip" length="61630"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/79-harara-480.webp" medium="image" type="image/webp"/>
       <description>فرن زجاج لا يُطفأ منذ أحد عشر سنة، ورجل يقف أمامه كل ليلة · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -261,7 +292,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/77-ardey.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/77-ardey.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:55:46 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/77-ardey-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/77-ardey.epub" type="application/epub+zip" length="62432"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/77-ardey-480.webp" medium="image" type="image/webp"/>
       <description>بوّاب يكتب سجلًا كل ليلة ولا أحد يقرأه · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -269,7 +301,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/75-moallema.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/75-moallema.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:52:01 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/75-moallema-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/75-moallema.epub" type="application/epub+zip" length="63330"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/75-moallema-480.webp" medium="image" type="image/webp"/>
       <description>باحث يجمع ثلاثين شهادة عن امرأة واحدة · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -277,7 +310,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/71-rasael.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/71-rasael.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:45:16 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/71-rasael-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/71-rasael.epub" type="application/epub+zip" length="64493"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/71-rasael-480.webp" medium="image" type="image/webp"/>
       <description>موظفة بريد تُرجع خطابًا، فيبدأ مراسلة سنة كاملة · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -285,7 +319,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/76-shehada.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/76-shehada.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:41:13 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/76-shehada-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/76-shehada.epub" type="application/epub+zip" length="93501"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/76-shehada-480.webp" medium="image" type="image/webp"/>
       <description>كاتب محاضر، وقاعة صغيرة، وجملة لم تُكتب · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -293,7 +328,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/69-meftah.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/69-meftah.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:39:19 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/69-meftah-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/69-meftah.epub" type="application/epub+zip" length="60606"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/69-meftah-480.webp" medium="image" type="image/webp"/>
       <description>ضابطة بيانو تُصلح آلةً قبل أن تُغلق القاعة · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -301,7 +337,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/67-qaaet.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/67-qaaet.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:18:44 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/67-qaaet-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/67-qaaet.epub" type="application/epub+zip" length="62904"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/67-qaaet-480.webp" medium="image" type="image/webp"/>
       <description>محامية في أول قضية، ورصيف يحاكم مدينة · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -309,7 +346,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/72-aqfas.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/72-aqfas.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:02:10 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/72-aqfas-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/72-aqfas.epub" type="application/epub+zip" length="114685"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/72-aqfas-480.webp" medium="image" type="image/webp"/>
       <description>حارس في حديقة حيوان، وحديقة تُفرَّغ، وليلة واحدة · ٦٢ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -317,7 +355,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/65-saet.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/65-saet.html</guid>
       <pubDate>Sun, 13 Dec 2026 23:50:06 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/65-saet-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/65-saet.epub" type="application/epub+zip" length="62836"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/65-saet-480.webp" medium="image" type="image/webp"/>
       <description>طبيبة مناوبة، ومولد يسكت في منتصف الليل · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -325,7 +364,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/70-mowajjih.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/70-mowajjih.html</guid>
       <pubDate>Sun, 13 Dec 2026 23:32:31 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/70-mowajjih-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/70-mowajjih.epub" type="application/epub+zip" length="68524"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/70-mowajjih-480.webp" medium="image" type="image/webp"/>
       <description>فتاة في مقدمة القارب، وثمانية رجال يجدّفون خلفها · ٦٢ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -333,7 +373,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/63-sheraa.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/63-sheraa.html</guid>
       <pubDate>Sun, 13 Dec 2026 23:17:19 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/63-sheraa-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/63-sheraa.epub" type="application/epub+zip" length="62022"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/63-sheraa-480.webp" medium="image" type="image/webp"/>
       <description>رئيس مركب يرفض أن يبيع، وابن يريد أن يسافر · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -341,7 +382,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/68-maq3ad.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/68-maq3ad.html</guid>
       <pubDate>Sun, 13 Dec 2026 23:08:16 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/68-maq3ad-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/68-maq3ad.epub" type="application/epub+zip" length="69253"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/68-maq3ad-480.webp" medium="image" type="image/webp"/>
       <description>رحلة إلى قرية علّمت رجلًا أن يُعلّم · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -349,7 +391,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/66-arbah.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/66-arbah.html</guid>
       <pubDate>Sun, 13 Dec 2026 23:02:06 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/66-arbah-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/66-arbah.epub" type="application/epub+zip" length="102481"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/66-arbah-480.webp" medium="image" type="image/webp"/>
       <description>ورشة صغيرة، ووصية، ورجل تعلّم أن يحسب ما لا يُحسب · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -357,7 +400,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/61-hesab.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/61-hesab.html</guid>
       <pubDate>Sun, 13 Dec 2026 22:51:59 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/61-hesab-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/61-hesab.epub" type="application/epub+zip" length="64796"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/61-hesab-480.webp" medium="image" type="image/webp"/>
       <description>مهندس يعدّ ساعات انقطاع الماء، وقرية لا تشتكي · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -365,7 +409,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/59-zaffa.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/59-zaffa.html</guid>
       <pubDate>Sun, 13 Dec 2026 22:47:46 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/59-zaffa-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/59-zaffa.epub" type="application/epub+zip" length="62320"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/59-zaffa-480.webp" medium="image" type="image/webp"/>
       <description>فرقة مزمار ترفض أن تعزف، وشارع يريد أن يرقص · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -373,7 +418,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/57-arabet.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/57-arabet.html</guid>
       <pubDate>Sun, 13 Dec 2026 22:17:53 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/57-arabet-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/57-arabet.epub" type="application/epub+zip" length="63178"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/57-arabet-480.webp" medium="image" type="image/webp"/>
       <description>أب وابن، ورصيف واحد، وحساب لا يعرفه أحد · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -381,7 +427,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/64-sadd.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/64-sadd.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:53:44 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/64-sadd-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/64-sadd.epub" type="application/epub+zip" length="118986"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/64-sadd-480.webp" medium="image" type="image/webp"/>
       <description>قرية كانت ستغرق، فبُنيت على غير ما قُدّر لها · ٦٤ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -389,7 +436,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/62-anwar.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/62-anwar.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:48:21 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/62-anwar-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/62-anwar.epub" type="application/epub+zip" length="95685"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/62-anwar-480.webp" medium="image" type="image/webp"/>
       <description>أسرة تنتقل إلى بيت يُشترط أن يبقى فيه النور دائمًا · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -397,7 +445,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/60-melh.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/60-melh.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:35:07 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/60-melh-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/60-melh.epub" type="application/epub+zip" length="100460"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/60-melh-480.webp" medium="image" type="image/webp"/>
       <description>امرأة تبيع بيت أمها، ورجل يُصلح مراكب ليست له · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -405,7 +454,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/58-hares.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/58-hares.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:26:45 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/58-hares-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/58-hares.epub" type="application/epub+zip" length="67330"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/58-hares-480.webp" medium="image" type="image/webp"/>
       <description>مدينة تُسلّم ظلالها عند البوابة كل فجر · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -413,7 +463,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/56-korsi-sitr.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/56-korsi-sitr.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:18:07 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/56-korsi-sitr-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/56-korsi-sitr.epub" type="application/epub+zip" length="109047"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/56-korsi-sitr-480.webp" medium="image" type="image/webp"/>
       <description>مشّاطة في حيّ صغير تعرف أسرار النساء قبل أزواجهن · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -421,7 +472,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/55-saba.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/55-saba.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:17:26 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/55-saba-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/55-saba.epub" type="application/epub+zip" length="64269"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/55-saba-480.webp" medium="image" type="image/webp"/>
       <description>حارس واحد، وماكينة تُفكّ كل ليلة · ٦٤ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -429,7 +481,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/54-habl-jabal.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/54-habl-jabal.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:10:31 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/54-habl-jabal-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/54-habl-jabal.epub" type="application/epub+zip" length="67588"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/54-habl-jabal-480.webp" medium="image" type="image/webp"/>
       <description>امرأة تعود إلى قريتها لتُعيد حبل العبور قبل الشتاء · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -437,7 +490,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/53-habl.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/53-habl.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:06:21 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/53-habl-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/53-habl.epub" type="application/epub+zip" length="67881"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/53-habl-480.webp" medium="image" type="image/webp"/>
       <description>سبع شقق، وحبل واحد، ولغة لا يعرفها الرجال · ٦٤ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -445,7 +499,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/52-masna3.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/52-masna3.html</guid>
       <pubDate>Sun, 13 Dec 2026 21:02:53 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/52-masna3-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/52-masna3.epub" type="application/epub+zip" length="68653"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/52-masna3-480.webp" medium="image" type="image/webp"/>
       <description>مهندس في مصنع يعرف أن المطر يُصنع، ويكتشف أنه يُسرق · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -453,7 +508,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/51-mafsalat.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/51-mafsalat.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:56:21 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/51-mafsalat-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/51-mafsalat.epub" type="application/epub+zip" length="67888"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/51-mafsalat-480.webp" medium="image" type="image/webp"/>
       <description>رجل يعيد الأشياء، وصندوق لا يعود صاحبه · ٦٤ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -461,7 +517,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/44-leqaa.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/44-leqaa.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:46:45 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/44-leqaa-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/44-leqaa.epub" type="application/epub+zip" length="66081"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/44-leqaa-480.webp" medium="image" type="image/webp"/>
       <description>دعوتان كل جمعة، وواحدة لا تُرسل · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -469,7 +526,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/50-balagh.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/50-balagh.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:36:25 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/50-balagh-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/50-balagh.epub" type="application/epub+zip" length="66551"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/50-balagh-480.webp" medium="image" type="image/webp"/>
       <description>أربعة بلاغات غياب، ورجل واحد يفتحها ويُغلقها · ٥٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -477,7 +535,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/43-taram.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/43-taram.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:36:25 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/43-taram-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/43-taram.epub" type="application/epub+zip" length="66270"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/43-taram-480.webp" medium="image" type="image/webp"/>
       <description>إسكندرية، وخطٌّ يقسم المدينة نصفين · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -485,7 +544,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/42-ard-sada.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/42-ard-sada.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:25:59 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/42-ard-sada-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/42-ard-sada.epub" type="application/epub+zip" length="64193"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/42-ard-sada-480.webp" medium="image" type="image/webp"/>
       <description>حين صار الصدى ملكًا لأحد · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -493,7 +553,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/41-korsi.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/41-korsi.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:22:42 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/41-korsi-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/41-korsi.epub" type="application/epub+zip" length="96274"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/41-korsi-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -501,7 +562,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/49-mokalma.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/49-mokalma.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:22:42 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/49-mokalma-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/49-mokalma.epub" type="application/epub+zip" length="94966"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/49-mokalma-480.webp" medium="image" type="image/webp"/>
       <description>امرأة تعمل في تحرير الصوت، ومكالمة صامتة كل ليلة · ٥٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -509,7 +571,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/40-ta5yeer.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/40-ta5yeer.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:18:13 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/40-ta5yeer-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/40-ta5yeer.epub" type="application/epub+zip" length="77382"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/40-ta5yeer-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -517,7 +580,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/25-shughlana.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/25-shughlana.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:18:13 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/25-shughlana-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/25-shughlana.epub" type="application/epub+zip" length="69277"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/25-shughlana-480.webp" medium="image" type="image/webp"/>
       <description>مكتب يبدّل حياة الناس ليوم واحد · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -525,7 +589,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/39-merath.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/39-merath.html</guid>
       <pubDate>Sun, 13 Dec 2026 20:11:06 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/39-merath-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/39-merath.epub" type="application/epub+zip" length="103147"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/39-merath-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -533,7 +598,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/19-nashra.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/19-nashra.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:59:55 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/19-nashra-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/19-nashra.epub" type="application/epub+zip" length="93677"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/19-nashra-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -541,7 +607,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/38-bayt-yom.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/38-bayt-yom.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:59:55 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/38-bayt-yom-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/38-bayt-yom.epub" type="application/epub+zip" length="93308"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/38-bayt-yom-480.webp" medium="image" type="image/webp"/>
       <description>حيٌّ يتبادل أهله البيوت يومًا في السنة، ورجلٌ واحد يرفض أن يخرج · ٥٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -549,7 +616,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/24-waqt.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/24-waqt.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:49:45 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/24-waqt-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/24-waqt.epub" type="application/epub+zip" length="66887"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/24-waqt-480.webp" medium="image" type="image/webp"/>
       <description>آخر مباراة في صالة تُهدَم · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -557,7 +625,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/18-mehal.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/18-mehal.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:29:51 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/18-mehal-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/18-mehal.epub" type="application/epub+zip" length="89995"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/18-mehal-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -565,7 +634,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/37-hedoom.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/37-hedoom.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:23:31 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/37-hedoom-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/37-hedoom.epub" type="application/epub+zip" length="71963"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/37-hedoom-480.webp" medium="image" type="image/webp"/>
       <description>مغسلةٌ في محطة قطر، وشنطةٌ لم يعرف لها صاحب · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -573,7 +643,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/23-kilo.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/23-kilo.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:20:05 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/23-kilo-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/23-kilo.epub" type="application/epub+zip" length="66594"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/23-kilo-480.webp" medium="image" type="image/webp"/>
       <description>ما يفعله فرق صغير بيقين الناس · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -581,7 +652,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/17-bronze.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/17-bronze.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:18:47 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/17-bronze-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/17-bronze.epub" type="application/epub+zip" length="101734"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/17-bronze-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -589,7 +661,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/47-nahr.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/47-nahr.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:17:00 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/47-nahr-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/47-nahr.epub" type="application/epub+zip" length="106442"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/47-nahr-480.webp" medium="image" type="image/webp"/>
       <description>يقف حمزة على رصيف الترعة في الخامسة صباحًا، وفي يده ورقة، وعلى الورقة جدول،… · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -597,7 +670,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/46-raseed.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/46-raseed.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:12:10 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/46-raseed-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/46-raseed.epub" type="application/epub+zip" length="94487"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/46-raseed-480.webp" medium="image" type="image/webp"/>
       <description>اسمي نادية عبد الحميد، وأنا مدرّسة لغة عربية في مدرسة الحرية الإعدادية، ولي عشر غلطات في السنة. · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -605,7 +679,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/22-jazeera.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/22-jazeera.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:11:14 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/22-jazeera-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/22-jazeera.epub" type="application/epub+zip" length="69719"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/22-jazeera-480.webp" medium="image" type="image/webp"/>
       <description>حين تصير الخريطة أرضًا · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -613,7 +688,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/45-e3zar.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/45-e3zar.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:11:14 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/45-e3zar-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/45-e3zar.epub" type="application/epub+zip" length="81618"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/45-e3zar-480.webp" medium="image" type="image/webp"/>
       <description>في السابعة والنصف صباحًا، وقف سامي عبد اللطيف أمام شباك سبعة، ووضع أمامه ثلاثة أقلام،… · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -621,7 +697,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/29-soar.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/29-soar.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:03:43 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/29-soar-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/29-soar.epub" type="application/epub+zip" length="95728"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/29-soar-480.webp" medium="image" type="image/webp"/>
       <description>في الأعراس، كل شيء يحدث مرتين: مرة في الواقع، ومرة في الصور. · ٥٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -629,7 +706,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/28-rasm.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/28-rasm.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:03:43 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/28-rasm-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/28-rasm.epub" type="application/epub+zip" length="87503"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/28-rasm-480.webp" medium="image" type="image/webp"/>
       <description>أول ما يراه التلميذ في حصة الرسم هو الورقة الفارغة، وهذا أسوأ ما في الحصة. · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -637,7 +715,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/27-daqayeq.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/27-daqayeq.html</guid>
       <pubDate>Sun, 13 Dec 2026 19:03:43 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/27-daqayeq-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/27-daqayeq.epub" type="application/epub+zip" length="88948"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/27-daqayeq-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -645,7 +724,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/26-qat3a.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/26-qat3a.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/26-qat3a-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/26-qat3a.epub" type="application/epub+zip" length="84503"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/26-qat3a-480.webp" medium="image" type="image/webp"/>
       <description>فرقةٌ صامتة، ومترجمةٌ بين لغتين · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -653,7 +733,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/25-riha.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/25-riha.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/25-riha-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/25-riha.epub" type="application/epub+zip" length="104664"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/25-riha-480.webp" medium="image" type="image/webp"/>
       <description>رائحة المطر على التراب الساخن ليست رائحة واحدة، بل أربع رائحة تتوالى: تراب جافّ يبتلّ، ثم غبار يثقل،… · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -661,7 +742,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/20-shaft.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/20-shaft.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/20-shaft-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/20-shaft.epub" type="application/epub+zip" length="106582"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/20-shaft-480.webp" medium="image" type="image/webp"/>
       <description>مصنعٌ يعرف كل شيء إلا الاسم · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -669,7 +751,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/22-sheta.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/22-sheta.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/22-sheta-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/22-sheta.epub" type="application/epub+zip" length="112808"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/22-sheta-480.webp" medium="image" type="image/webp"/>
       <description>الترمومتر لا يقول كل شيء · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -677,7 +760,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/21-khetab.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/21-khetab.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/21-khetab-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/21-khetab.epub" type="application/epub+zip" length="90191"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/21-khetab-480.webp" medium="image" type="image/webp"/>
       <description>ورقةٌ تُقرأ بالأصابع قبل الفجر · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -685,7 +769,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/19-arabiya.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/19-arabiya.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/19-arabiya-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/19-arabiya.epub" type="application/epub+zip" length="68088"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/19-arabiya-480.webp" medium="image" type="image/webp"/>
       <description>ليلة تغيّرت فيها مواعيد القطر · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -693,7 +778,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/18-ayyam.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/18-ayyam.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/18-ayyam-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/18-ayyam.epub" type="application/epub+zip" length="73181"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/18-ayyam-480.webp" medium="image" type="image/webp"/>
       <description>حين يصمت الاسم ويبقى الاعتذار · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -701,7 +787,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/24-dawr.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/24-dawr.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/24-dawr-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/24-dawr.epub" type="application/epub+zip" length="98870"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/24-dawr-480.webp" medium="image" type="image/webp"/>
       <description>سجلُّ صيانةٍ لمصعدٍ عاش ستين سنة · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -709,7 +796,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/23-taman.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/23-taman.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/23-taman-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/23-taman.epub" type="application/epub+zip" length="131856"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/23-taman-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٥٩ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -717,7 +805,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/17-wasla.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/17-wasla.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/17-wasla-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/17-wasla.epub" type="application/epub+zip" length="99993"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/17-wasla-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -725,7 +814,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/16-matar.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/16-matar.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/16-matar-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/16-matar.epub" type="application/epub+zip" length="106024"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/16-matar-480.webp" medium="image" type="image/webp"/>
       <description>شارعٌ واحد، وسبعُ عيونٍ تنظر إليه · ٦١ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -733,7 +823,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/15-hagar.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/15-hagar.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:56:12 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/15-hagar-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/15-hagar.epub" type="application/epub+zip" length="98168"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/15-hagar-480.webp" medium="image" type="image/webp"/>
       <description>حجرٌ ومدينةٌ وطبعةٌ لم تُطلب · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -741,7 +832,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/14-athr.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/14-athr.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:42:14 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/14-athr-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/14-athr.epub" type="application/epub+zip" length="94465"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/14-athr-480.webp" medium="image" type="image/webp"/>
       <description>حكاية معطف على خشبة مسرح · ٦٠ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -749,7 +841,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/13-shaqqa.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/13-shaqqa.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/13-shaqqa-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/13-shaqqa.epub" type="application/epub+zip" length="83373"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/13-shaqqa-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -757,7 +850,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/12-maqad.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/12-maqad.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/12-maqad-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/12-maqad.epub" type="application/epub+zip" length="90340"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/12-maqad-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -765,7 +859,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/01-sawt.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/01-sawt.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/01-sawt-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/01-sawt.epub" type="application/epub+zip" length="125578"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/01-sawt-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٣ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -773,7 +868,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/02-tabaq.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/02-tabaq.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/02-tabaq-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/02-tabaq.epub" type="application/epub+zip" length="124333"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/02-tabaq-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -781,7 +877,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/03-jumhur.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/03-jumhur.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/03-jumhur-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/03-jumhur.epub" type="application/epub+zip" length="73857"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/03-jumhur-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -789,7 +886,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/04-miqas.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/04-miqas.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/04-miqas-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/04-miqas.epub" type="application/epub+zip" length="114805"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/04-miqas-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -797,7 +895,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/05-tasfeeq.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/05-tasfeeq.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/05-tasfeeq-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/05-tasfeeq.epub" type="application/epub+zip" length="68678"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/05-tasfeeq-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -805,7 +904,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/06-mizan.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/06-mizan.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/06-mizan-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/06-mizan.epub" type="application/epub+zip" length="82236"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/06-mizan-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٧ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -813,7 +913,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/07-bard.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/07-bard.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/07-bard-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/07-bard.epub" type="application/epub+zip" length="63430"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/07-bard-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -821,7 +922,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/08-tarabeza.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/08-tarabeza.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/08-tarabeza-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/08-tarabeza.epub" type="application/epub+zip" length="93654"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/08-tarabeza-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٦ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -829,7 +931,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/09-mandoub.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/09-mandoub.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/09-mandoub-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/09-mandoub.epub" type="application/epub+zip" length="95610"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/09-mandoub-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -837,7 +940,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/10-suwar.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/10-suwar.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/10-suwar-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/10-suwar.epub" type="application/epub+zip" length="87314"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/10-suwar-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٨ دقيقة قراءة · ٧ فصول</description>
     </item>
     <item>
@@ -845,7 +949,8 @@
       <link>https://seemoova-source.github.io/seven-chapters/n/11-bayt.html</link>
       <guid isPermaLink="true">https://seemoova-source.github.io/seven-chapters/n/11-bayt.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:37:48 +0200</pubDate>
-      <enclosure url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/11-bayt-480.webp" type="image/webp" length="0"/>
+      <enclosure url="https://seemoova-source.github.io/seven-chapters/epub/11-bayt.epub" type="application/epub+zip" length="118639"/>
+      <media:content url="https://seemoova-source.github.io/seven-chapters/covers/thumbs/11-bayt-480.webp" medium="image" type="image/webp"/>
       <description>تأليف حمدي خالد · ٤٨ دقيقة قراءة · ٧ فصول</description>
     </item>
   </channel>
