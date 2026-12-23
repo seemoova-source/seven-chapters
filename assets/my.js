@@ -176,7 +176,10 @@
         '<blockquote>' + esc(q.q) + '</blockquote>' +
         '<figcaption><a href="n/' + esc(q.s) + '.html#' + esc(q.c || 'ch1') + '">' + esc(title) +
         (q.ct ? ' · ' + esc(q.ct) : '') + '</a>' +
+        '<span class="qbtns">' +
+        '<button type="button" class="qcopy" data-i="' + i + '" aria-label="انسخ الاقتباس مع اسم الرواية واللينك">انسخ</button>' +
         '<button type="button" class="qdel" data-i="' + i + '" aria-label="احذف الاقتباس">حذف</button>' +
+        '</span>' +
         '</figcaption></figure>';
     }).join('');
     var n = document.getElementById('lib-quotes-n');
@@ -199,7 +202,28 @@
     }
     var qf = document.getElementById('lib-quotes-q');
     if (qf && qf.value) qf.dispatchEvent(new Event('input'));
-    box.addEventListener('click', function (e) {
+    if (box._qh) box.removeEventListener('click', box._qh);
+    box._qh = function (e) {
+      var cp = e.target.closest ? e.target.closest('.qcopy') : null;
+      if (cp) {
+        var it = list[+cp.getAttribute('data-i')];
+        if (!it) return;
+        var mm = MAP[it.s] || {};
+        var ttl = mm.title || it.t || it.s;
+        var link = location.origin + location.pathname.replace(/[^\/]*$/, '') +
+          'n/' + it.s + '.html#' + (it.c || 'ch1');
+        var txt = it.q + '\n— من رواية «' + ttl + '» لحمدي خالد\n' + link;
+        var done = function (ok) {
+          var was = cp.textContent;
+          cp.textContent = ok ? 'اتنسخ ✓' : 'مش قادر';
+          cp.classList.toggle('ok', !!ok);
+          setTimeout(function () { cp.textContent = was; cp.classList.remove('ok'); }, 1700);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+        } else { done(false); }
+        return;
+      }
       var b = e.target.closest ? e.target.closest('.qdel') : null;
       if (!b) return;
       var i = +b.getAttribute('data-i');
@@ -208,7 +232,8 @@
       var out = cur.filter(function (x) { return !(x && item && x.k === item.k); });
       try { localStorage.setItem('sc-quotes', JSON.stringify(out)); } catch (err) { return; }
       renderQuotes();
-    });
+    };
+    box.addEventListener('click', box._qh);
   }
 
   function fill(id, list, empty) {

@@ -1286,6 +1286,11 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .qdel{border:1px solid rgba(201,164,76,.3);background:none;color:var(--muted);border-radius:999px;
   padding:5px 11px;font-family:var(--ui);font-size:.64rem;cursor:pointer}
 .qdel:hover{color:var(--gold-hi);border-color:var(--gold-deep)}
+.qbtns{display:flex;gap:6px;flex-shrink:0}
+.qcopy{border:1px solid rgba(201,164,76,.45);background:none;color:var(--gold-deep);border-radius:999px;
+  padding:5px 11px;font-family:var(--ui);font-size:.64rem;cursor:pointer}
+.qcopy:hover{color:var(--gold-hi);border-color:var(--gold-deep);background:rgba(201,164,76,.08)}
+.qcopy.ok{color:var(--ink);border-color:var(--gold-deep);background:rgba(201,164,76,.16)}
 
 /* ---------- نسخة احتياطية من المكتبة ---------- */
 .lib-io{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
