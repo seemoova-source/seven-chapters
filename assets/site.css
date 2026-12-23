@@ -1483,3 +1483,11 @@ html[data-readwide]{--measure:44rem}
 
 /* محافظات مفيش فيها روايات — باهتة عشان القارئ يعرف قبل ما يدوس */
 .mapwrap [data-gov].empty{opacity:.42}
+
+/* بحث جوه اقتباساتي */
+.lib-qsearch{display:block;width:100%;max-width:420px;box-sizing:border-box;margin:0 auto 16px;
+  padding:11px 14px;border-radius:6px;border:1px solid var(--line);
+  background:rgba(0,0,0,.32);color:var(--ink);font-family:var(--ui);font-size:.9rem}
+.lib-qsearch::placeholder{color:rgba(201,164,76,.55)}
+.lib-qsearch:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 2px rgba(201,164,76,.13)}
+.lib-qsearch::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}

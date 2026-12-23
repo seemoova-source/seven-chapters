@@ -182,6 +182,23 @@
     var n = document.getElementById('lib-quotes-n');
     if (n) n.textContent = word(list.length);
     sec.hidden = false;
+    if (list.length > 6 && !document.getElementById('lib-quotes-q')) {
+      var qi = document.createElement('input');
+      qi.type = 'search';
+      qi.id = 'lib-quotes-q';
+      qi.className = 'lib-qsearch';
+      qi.setAttribute('placeholder', 'دوّر في اقتباساتك…');
+      qi.setAttribute('aria-label', 'ابحث في اقتباساتك');
+      box.parentNode.insertBefore(qi, box);
+      qi.addEventListener('input', function () {
+        var t = qi.value.trim();
+        [].forEach.call(box.querySelectorAll('.qitem'), function (it) {
+          it.style.display = (!t || it.textContent.indexOf(t) > -1) ? '' : 'none';
+        });
+      });
+    }
+    var qf = document.getElementById('lib-quotes-q');
+    if (qf && qf.value) qf.dispatchEvent(new Event('input'));
     box.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.qdel') : null;
       if (!b) return;
