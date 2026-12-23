@@ -1496,6 +1496,8 @@ def page_find(data):
     <p class="find-stat" id="fstat" role="status" aria-live="polite"></p>
   </div>
 
+  <div class="recent" id="frec" hidden aria-label="آخر عمليات البحث"></div>
+
   <div class="find-res" id="fres"></div>
 
   <p class="find-hint">مش لاقي اللي بتدوّر عليه؟ جرّب كلمة واحدة بس، أو شوف <a href="time.html">الروايات على قد وقتك</a>.</p>

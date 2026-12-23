@@ -1496,3 +1496,14 @@ html[data-readwide]{--measure:44rem}
 .lib-qsearch::placeholder{color:rgba(201,164,76,.55)}
 .lib-qsearch:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 2px rgba(201,164,76,.13)}
 .lib-qsearch::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+/* آخر عمليات البحث */
+.recent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  max-width:560px;margin:-10px auto 18px;font-family:var(--ui)}
+.recent .rec-k{font-size:.66rem;letter-spacing:.08em;color:var(--muted)}
+.rec-q{border:1px solid rgba(201,164,76,.3);background:none;color:var(--gold-deep);border-radius:999px;
+  padding:5px 12px;font-family:var(--ui);font-size:.72rem;cursor:pointer;max-width:46vw;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-q:hover{color:var(--gold-hi);border-color:var(--gold-deep);background:rgba(201,164,76,.08)}
+.rec-x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:.72rem;padding:4px 6px}
+.rec-x:hover{color:var(--gold-hi)}

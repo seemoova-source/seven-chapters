@@ -97,6 +97,7 @@
 
   function finish() {
     searching = false;
+    remember(q.value);
     if (!stat) return;
     stat.textContent = body.length >= 40 ?
       ('لاقينا ' + ar(headCount + total) + ' نتيجة — بنعرض أول ' + ar(headCount + body.length) +
@@ -172,6 +173,45 @@
     });
     pump();
     if (!queue.length && !running) finish();
+  }
+
+  /* آخر عمليات البحث — تفضل على الجهاز عشان القارئ يرجع لكلمة دوّر عليها قبل كده */
+  var recEl = document.getElementById('frec');
+  function getRecent() {
+    try { return JSON.parse(localStorage.getItem('sc-lastq') || '[]') || []; } catch (e) { return []; }
+  }
+  function drawRecent() {
+    if (!recEl) return;
+    var list = getRecent();
+    if (!list.length) { recEl.hidden = true; recEl.innerHTML = ''; return; }
+    recEl.innerHTML = '<span class="rec-k">آخر بحث:</span>' + list.map(function (t) {
+      return '<button type="button" class="rec-q" data-q="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('') + '<button type="button" class="rec-x" aria-label="امسح آخر عمليات البحث">✕</button>';
+    recEl.hidden = false;
+  }
+  function remember(t) {
+    t = String(t || '').trim();
+    if (t.length < 3) return;
+    var list = getRecent().filter(function (x) { return x !== t; });
+    list.unshift(t);
+    try { localStorage.setItem('sc-lastq', JSON.stringify(list.slice(0, 4))); } catch (e) {}
+    drawRecent();
+  }
+  if (recEl) {
+    recEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.rec-q') : null;
+      if (b) {
+        q.value = b.getAttribute('data-q');
+        run();
+        q.focus();
+        return;
+      }
+      if (e.target.closest && e.target.closest('.rec-x')) {
+        try { localStorage.removeItem('sc-lastq'); } catch (err) {}
+        drawRecent();
+      }
+    });
+    drawRecent();
   }
 
   var timer = null;
