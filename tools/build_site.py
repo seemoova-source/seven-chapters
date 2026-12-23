@@ -123,6 +123,46 @@ def read_chapter(rel):
         return [ln.rstrip("\n") for ln in f if ln.strip()]
 
 
+def ar_norm(s):
+    s = re.sub(r"[\u064b-\u0652\u0670\u0640]", "", s or "")
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ئ", "ي"), ("ؤ", "و"), ("ة", "ه")):
+        s = s.replace(a, b)
+    s = re.sub(r"[^\u0621-\u064a0-9 ]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+_QUOTE_CH = {}
+
+
+def quote_chapter(novel):
+    """مكان الاقتباس في الرواية (chN أو closing/lesson) عشان اللينك يودّي على الجملة نفسها."""
+    key = (novel.get("slug"), novel.get("quote"))
+    if key in _QUOTE_CH:
+        return _QUOTE_CH[key]
+    _QUOTE_CH[key] = ""
+    res = _quote_chapter(novel)
+    _QUOTE_CH[key] = res
+    return res
+
+
+def _quote_chapter(novel):
+    q = ar_norm(novel.get("quote"))
+    if not q:
+        return ""
+    for i, c in enumerate(novel.get("chapters") or []):
+        f = c.get("file")
+        if not f or not os.path.exists(os.path.join(ROOT, f)):
+            continue
+        if q in ar_norm(" ".join(read_chapter(f))):
+            return "ch%d" % (i + 1)
+    for key in ("closing", "lesson"):
+        c = novel.get(key) or {}
+        f = c.get("file")
+        if f and os.path.exists(os.path.join(ROOT, f)) and q in ar_norm(" ".join(read_chapter(f))):
+            return key
+    return ""
+
+
 def cover_path(novel):
     c = novel.get("cover") or ""
     if not c:
@@ -406,7 +446,7 @@ def page_index(data):
 
 """ % new_items) if newest else ""
 
-    dq_pool = [{"s": n["slug"], "t": n["title"], "q": n["quote"]}
+    dq_pool = [{"s": n["slug"], "t": n["title"], "q": n["quote"], "c": quote_chapter(n)}
                for n in ordered if (n.get("quote") or "").strip()]
     dailyq = """  <section class="dq" id="dq" aria-labelledby="dq-h">
     <h2 id="dq-h">اقتباس النهارده</h2>
@@ -1148,21 +1188,26 @@ def page_map(data):
 
 def page_quotes(data):
     novels = [n for n in display_order(data["novels"]) if (n.get("quote") or "").strip()]
+    def anchor_of(n):
+        a = quote_chapter(n)
+        return ("#" + a) if a else ""
     cards = []
     for i, n in enumerate(novels):
+        anc = anchor_of(n)
         cards.append("""<figure class="qcard reveal" style="--i:%d">
       <blockquote class="qtext">%s</blockquote>
       <figcaption class="qmeta">
-        <a class="qnovel" href="n/%s.html">%s</a>
+        <a class="qnovel" href="n/%s.html%s">%s</a>
         <span class="qgenre">%s</span>
       </figcaption>
       <div class="qacts">
         <button class="act" type="button" data-qcard="%s" data-qtitle="%s">كارت المشاركة</button>
         <button class="act" type="button" data-qcopy="%s">انسخ الاقتباس</button>
-        <a class="act" href="n/%s.html">اقرأ الرواية</a>
+        <a class="act" href="n/%s.html%s">%s</a>
       </div>
-    </figure>""" % (i, esc(n["quote"]), n["slug"], esc(n["title"]),
-                    esc(genre_name(n.get("genre"))), n["slug"], esc(n["title"]), n["slug"], n["slug"]))
+    </figure>""" % (i, esc(n["quote"]), n["slug"], anc, esc(n["title"]),
+                    esc(genre_name(n.get("genre"))), n["slug"], esc(n["title"]), n["slug"], n["slug"], anc,
+                    "اقرأ مكان الاقتباس" if anc else "اقرأ الرواية"))
     modal = """  <div class="cardmodal" id="cardmodal" hidden>
     <div class="cm-box" role="dialog" aria-modal="true" aria-label="كارت المشاركة">
       <button class="cm-x" type="button" data-card-close aria-label="إغلاق">✕</button>

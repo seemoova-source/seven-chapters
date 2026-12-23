@@ -1645,7 +1645,7 @@
       var p = rest[seed % rest.length];
       document.getElementById('dq-text').textContent = p.q;
       document.getElementById('dq-title').textContent = p.t;
-      document.getElementById('dq-link').setAttribute('href', 'n/' + p.s + '.html');
+      document.getElementById('dq-link').setAttribute('href', 'n/' + p.s + '.html' + (p.c ? '#' + p.c : ''));
       document.getElementById('dq-copy').setAttribute('data-qcopy', p.s);
       dqCard.hidden = false;
     };
