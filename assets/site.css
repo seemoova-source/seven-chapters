@@ -1480,3 +1480,6 @@ html[data-readwide]{--measure:44rem}
 .toc-list a.done .toc-t{opacity:.72}
 .toc-list a.done .toc-t::after{content:" ✓";color:var(--gold);font-size:.85em}
 .toc-list a.done .toc-m{opacity:.55}
+
+/* محافظات مفيش فيها روايات — باهتة عشان القارئ يعرف قبل ما يدوس */
+.mapwrap [data-gov].empty{opacity:.42}

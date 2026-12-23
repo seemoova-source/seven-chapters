@@ -1570,6 +1570,25 @@
   }
 
 
+  /* ---------------- خريطة المحافظات: تمييز اللي مفيش فيها روايات ---------------- */
+  (function () {
+    var wrap = document.querySelector('.mapwrap');
+    if (!wrap) return;
+    var pins = [].slice.call(wrap.querySelectorAll('[data-gov]'));
+    pins.forEach(function (p) {
+      var name = p.getAttribute('data-gov');
+      if (name && !document.getElementById('gov-' + name)) p.classList.add('empty');
+    });
+    wrap.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-gov]') : null;
+      if (!t) return;
+      var name = t.getAttribute('data-gov');
+      if (name && !document.getElementById('gov-' + name)) {
+        toast('مفيش روايات أحداثها في ' + name + ' لحد دلوقتي');
+      }
+    });
+  })();
+
   /* ---------------- اللي فاتك من آخر زيارة ---------------- */
   (function () {
     var box = document.getElementById('nt-seen');
