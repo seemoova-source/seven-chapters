@@ -1647,6 +1647,16 @@
       document.getElementById('dq-title').textContent = p.t;
       document.getElementById('dq-link').setAttribute('href', 'n/' + p.s + '.html' + (p.c ? '#' + p.c : ''));
       document.getElementById('dq-copy').setAttribute('data-qcopy', p.s);
+      var imgBtn = document.getElementById('dq-img');
+      if (imgBtn && !imgBtn.__wired) {
+        imgBtn.__wired = 1;
+        imgBtn.addEventListener('click', function () {
+          var t = document.getElementById('dq-text').textContent.trim();
+          var nm = document.getElementById('dq-title').textContent.trim();
+          if (!t) return;
+          quoteImage(t, nm, function (c) { qimgSave(c, nm); });
+        });
+      }
       dqCard.hidden = false;
     };
     if (window.fetch) {
